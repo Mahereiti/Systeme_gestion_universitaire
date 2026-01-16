@@ -12,7 +12,21 @@
 			<br>
 			<label>Password :</label>
 			<input type="password" name="password" required>
-			<br>			
+			<br>
+			<label>Role :</label>
+			<div>
+				<input type="radio" name="role" value="admin" required>
+				<label>Admin</label>
+				<br>
+				
+				<input type="radio" name="role" value="etudiant" required>
+				<label>Etudiant</label>
+				<br>
+				
+				<input type="radio" name="role" value="enseignant" required>
+				<label>Enseignant</label>
+				<br>
+			</div>
 			<input type="submit" name="submit" value="connexion" formaction="Servlet">
 		</form>
 	
