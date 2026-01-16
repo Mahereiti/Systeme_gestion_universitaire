@@ -5,6 +5,10 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+import javabeans.Etudiant;
+import javabeans.Users;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -16,9 +20,9 @@ import java.util.Arrays;
 public class Servlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	
-	static ArrayList<ArrayList<String>> admins = new ArrayList<ArrayList<String>>();
-	static ArrayList<ArrayList<String>> etudiants = new ArrayList<ArrayList<String>>();
-	static ArrayList<ArrayList<String>> enseignants = new ArrayList<ArrayList<String>>();
+	static ArrayList<Users> admins = new ArrayList<Users>();
+	static ArrayList<Users> etudiants = new ArrayList<Users>();
+	static ArrayList<Users> enseignants = new ArrayList<Users>();
 	
 
     /**
@@ -34,23 +38,70 @@ public class Servlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// Comptes inscrits
 		if (admins.size()==0) {
-			admins.add(new ArrayList<String>(Arrays.asList("admin1", "admin1")));
-			etudiants.add(new ArrayList<String>(Arrays.asList("etu1", "etu1")));
-			enseignants.add(new ArrayList<String>(Arrays.asList("enseignant1", "enseignant1")));
+			// Inscription des comptes de base
+			Users admin1 = new Users();
+			admin1.setPrenom("admin");
+			admin1.setNom("1");
+			admin1.setPwd("admin1");
+			
+			Users enseignant1 = new Users();
+			enseignant1.setPrenom("enseignant");
+			enseignant1.setNom("1");
+			enseignant1.setPwd("enseignant1");
+			
+			Users etu1 = new Etudiant();
+			etu1.setPrenom("etu");
+			etu1.setNom("1");
+			etu1.setPwd("etu1");
+			
+			admins.add(admin1);
+			etudiants.add(etu1);
+			enseignants.add(enseignant1);
 		}
-		
-		ArrayList<String> user = new ArrayList<String>(Arrays.asList(request.getParameter("login"), request.getParameter("password")));
-		
-		// Redirige l'utilisateur selon son rôle et s'il est inscrit
-		if (admins.contains(user)) {
-			response.sendRedirect("page_admin.html");
-		} else if (etudiants.contains(user)) {
-			response.sendRedirect("page_etudiant.html");
-		} else if (enseignants.contains(user)) {
-			response.sendRedirect("page_enseignant.html");
-		} else {
+				
+		// recuperer nom, prenom selon le login de type : prenom.nom
+		String nom = "";
+		String prenom = "";
+		String pwd = "";
+		try {
+			String[] login = request.getParameter("login").split("\\.");		
+			prenom = login[0];
+			nom = login[1];
+			pwd = request.getParameter("password");
+		} catch (ArrayIndexOutOfBoundsException e) {
 			response.getWriter().println("<html><body><h1>Erreur de connexion</h1></body></html>");
 		}
+		
+		
+		// Redirige l'utilisateur selon son rôle et s'il est inscrit
+		boolean trouveOk = false;
+		for (Users u : admins) {
+			if (u.getPrenom().equals(prenom)&& u.getNom().equals(nom) && u.getPwd().equals(pwd)) {
+				response.sendRedirect("page_admin.html");
+				trouveOk = true;
+				break;
+			}
+		}
+		if (!trouveOk) {
+			for (Users u : etudiants) {
+				if (u.getPrenom().equals(prenom)&& u.getNom().equals(nom) && u.getPwd().equals(pwd)) {
+					response.sendRedirect("page_etudiant.html");
+					trouveOk = true;
+					break;
+				}
+			}
+		}
+		if (!trouveOk) {
+			for (Users u : enseignants) {
+				if (u.getPrenom().equals(prenom)&& u.getNom().equals(nom) && u.getPwd().equals(pwd)) {
+					response.sendRedirect("page_enseignant.html");
+					trouveOk = true;
+					break;
+				}
+			}
+		}
+		
+		if (!trouveOk) response.getWriter().println("<html><body><h1>Erreur de connexion</h1></body></html>");
 	}
 
 	/**
