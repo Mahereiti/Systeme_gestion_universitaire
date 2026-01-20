@@ -1,10 +1,8 @@
 package backend;
 
-import java.io.InputStream;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.util.Properties;
 
 // Classe qui gere la connexion à la bdd SQLite
 public class MySQLConnect {
