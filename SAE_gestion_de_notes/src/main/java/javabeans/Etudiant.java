@@ -89,12 +89,12 @@ public class Etudiant extends Utilisateur {
 	static public Etudiant trouver(int id) {
 		// Recupere connexion bdd
 		Connection connexion = MySQLConnect.getConnection();
-		String sql = "SELECT * FROM Utilisateur INNER JOIN Etudiant USING(idUser) WHERE idUser=?";
+		String sql = "SELECT * FROM Utilisateur JOIN Etudiant USING(idUser) WHERE idUser=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
 			ps.setInt(1, id);
-			ResultSet rs = ps.executeQuery(sql);
+			ResultSet rs = ps.executeQuery();
 			
 			// on cree un Etudiant
 			if (rs.next()) {

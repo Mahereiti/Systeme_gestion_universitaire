@@ -103,4 +103,38 @@ public abstract class Utilisateur {
 			e.printStackTrace();
 		}
 	}
+	
+	// methodes specifiques
+	public static Utilisateur seConnecter(String login, String pwd) {
+		// Recupere connexion bdd
+		Connection connexion = MySQLConnect.getConnection();
+		String sql = "SELECT * FROM Utilisateur WHERE username=? AND password=?";
+		
+		// cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+			ps.setString(1, login);
+			ps.setString(2, pwd);
+			ResultSet rs = ps.executeQuery();
+			
+			if (rs.next()) {
+				int id = rs.getInt("idUser");
+				String role = rs.getString("role");
+				String nom = rs.getString("nom");
+				String prenom = rs.getString("prenom");
+				
+				switch(role) {
+				case ("admin"):
+					return new Admin(id, nom, prenom, login, pwd);
+				case ("enseignant"):
+					return new Enseignant(id, nom, prenom, login, pwd);
+				case ("etudiant"):
+					return Etudiant.trouver(id);
+				}
+			}
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+        return null;
+	}
 }
