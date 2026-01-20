@@ -9,7 +9,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import javabeans.*;
 
 import java.io.IOException;
-import java.util.ArrayList;
 
 /**
  * Servlet implementation class Servlet
