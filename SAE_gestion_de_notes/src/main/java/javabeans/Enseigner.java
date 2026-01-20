@@ -1,0 +1,87 @@
+package javabeans;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+
+import backend.MySQLConnect;
+
+public class Enseigner {
+	private int idUser;		// id enseignant
+	private int idMod;
+	
+	// constructeurs
+	public Enseigner() {}
+	
+	public Enseigner(int idUser, int idMod) {
+		this.idUser = idUser;
+		this.idMod = idMod;
+	}
+	
+	// getters/setters
+	public int getIdUser() {return this.idUser;}
+	public int getIdMod() {return this.idMod;}
+	
+	public void setIdUser(int id) {this.idUser = id;}
+	public void setIdMod(int id) {this.idMod = id;}
+	
+	// operations CRUD : active record
+	public void insert() {
+		// Recupere connexion bdd
+		Connection connexion = MySQLConnect.getConnection();
+		String sql = "INSERT INTO Enseigner VALUES (?, ?)";
+		
+		// cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+			ps.setInt(1, this.idUser);
+			ps.setInt(2, this.idMod);
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void delete() {
+		// Recupere connexion bdd
+		Connection connexion = MySQLConnect.getConnection();
+		String sql = "DELETE FROM Enseigner WHERE idUser = ? AND idMod = ?";
+
+		// cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+			ps.setInt(1, this.idUser);
+			ps.setInt(2, this.idMod);
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	// methodes specifiques
+	static public ArrayList<Module> trouverModuleEnseigne(int id) {
+		ArrayList<Module> listeMod = new ArrayList<Module>();
+		
+		// Recupere connexion bdd
+		Connection connexion = MySQLConnect.getConnection();
+		String sql = "SELECT * FROM Enseigner JOIN Module USING(idMod) WHERE idUser=?";
+		
+		// cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+			ps.setInt(1, id);
+			ResultSet rs = ps.executeQuery(sql);
+			
+			while (rs.next()) {
+				Module mod = new Module();
+				mod.setIdMod(rs.getInt("idMod"));
+				mod.setNom(rs.getString("nom"));
+				mod.setSemestre(rs.getString("semestre"));
+			}
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return listeMod;
+	}
+
+}
