@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-import backend.MySQLConnect;
+import backend.DbConnect;
 
 public class Enseignant extends Utilisateur {
 	// constructeurs
@@ -24,7 +24,7 @@ public class Enseignant extends Utilisateur {
 		ArrayList<Module> listeModule = new ArrayList<Module>();
 		
 		// Recupere connexion bdd
-        Connection connexion = MySQLConnect.getConnection();
+        Connection connexion = DbConnect.getConnection();
         String sql = "SELECT * FROM Module JOIN Enseigner USING(idMod) WHERE idUser = ?";
                      
         // cree Preparedstatement, modifie les parametres et exécute la requete
@@ -46,7 +46,7 @@ public class Enseignant extends Utilisateur {
         double moyenne = 0;
         
         // Recupere connexion bdd
-        Connection connexion = MySQLConnect.getConnection();
+        Connection connexion = DbConnect.getConnection();
         String sql = "SELECT AVG(valeur) AS res FROM Note WHERE idMod = ?";
         
         // cree Preparedstatement, modifie les parametres et exécute la requete

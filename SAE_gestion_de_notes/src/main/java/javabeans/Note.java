@@ -5,7 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import backend.MySQLConnect;
+import backend.DbConnect;
 
 public class Note {
 	private int idUser;	// id etudiant
@@ -33,7 +33,7 @@ public class Note {
 	// operations CRUD : active record
 	public void insertNote() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "INSERT INTO Note VALUES(?, ?, ?);";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -49,7 +49,7 @@ public class Note {
 	
 	public void updateNote() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "UPDATE Note SET valeur=? WHERE idUser=? AND idMod=?;";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -66,7 +66,7 @@ public class Note {
 	
 	public void deleteNote() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "DELETE FROM Note WHERE idUser=? AND idMod=?;";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -83,7 +83,7 @@ public class Note {
 	// methodes specifiques
 	static public Note trouverNote(int idUser, int idMod) {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "SELECT valeur FROM Note WHERE idUser=? AND idMod=?;";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete

@@ -6,7 +6,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
-import backend.MySQLConnect;
+import backend.DbConnect;
 
 public class Admin extends Utilisateur {
 	// constructeurs
@@ -33,7 +33,7 @@ public class Admin extends Utilisateur {
 		ArrayList<Etudiant> listeEtu = new ArrayList<Etudiant>();
 		
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "SELECT idUser FROM Etudiant";
 		
 		// cree Statement et exécute la requete

@@ -13,7 +13,7 @@ import java.io.IOException;
 /**
  * Servlet implementation class Servlet
  */
-@WebServlet("/Servlet")
+@WebServlet("/connexion")
 public class Servlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
@@ -28,7 +28,7 @@ public class Servlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
+		request.getRequestDispatcher("page_connexion.jsp").forward(request, response);
 	}
 
 	/**
@@ -36,7 +36,6 @@ public class Servlet extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
-		doGet(request, response);
 		String login = request.getParameter("login");
 		String pwd = request.getParameter("password");
 		
@@ -49,7 +48,10 @@ public class Servlet extends HttpServlet {
 			} else if (user instanceof Enseignant) {
 				response.sendRedirect("page_enseignant.html");
 			} else response.sendRedirect("page_etudiant.html");
-		} else response.getWriter().println("<html><body><h1>Erreur de connexion</h1></body></html>");
+		} else {
+			request.setAttribute("msgErreur", "Identifiants incorrects");
+			request.getRequestDispatcher("page_connexion.jsp").forward(request, response);
+		}
 	}
 
 }

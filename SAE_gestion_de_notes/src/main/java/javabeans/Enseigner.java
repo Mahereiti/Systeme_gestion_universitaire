@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-import backend.MySQLConnect;
+import backend.DbConnect;
 
 public class Enseigner {
 	private int idUser;		// id enseignant
@@ -30,7 +30,7 @@ public class Enseigner {
 	// operations CRUD : active record
 	public void insert() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "INSERT INTO Enseigner VALUES (?, ?)";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -45,7 +45,7 @@ public class Enseigner {
 	
 	public void delete() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "DELETE FROM Enseigner WHERE idUser = ? AND idMod = ?";
 
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -63,7 +63,7 @@ public class Enseigner {
 		ArrayList<Module> listeMod = new ArrayList<Module>();
 		
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "SELECT * FROM Enseigner JOIN Module USING(idMod) WHERE idUser=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete

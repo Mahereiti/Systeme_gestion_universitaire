@@ -7,7 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import backend.MySQLConnect;
+import backend.DbConnect;
 
 public abstract class Utilisateur {
 	protected int idUser;
@@ -47,7 +47,7 @@ public abstract class Utilisateur {
 	// operations CRUD : active record
 	public void insert() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "INSERT INTO Utilisateur(nom, prenom, username, password, role) VALUES (?, ?, ?, ?, ?)";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -71,7 +71,7 @@ public abstract class Utilisateur {
 	
 	public void update() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "UPDATE Utilisateur SET nom=?, prenom=?, username=?, password=?, role=? WHERE idUser=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -91,7 +91,7 @@ public abstract class Utilisateur {
 	
 	public void delete() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "DELETE FROM Utilisateur WHERE idUser=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -107,7 +107,7 @@ public abstract class Utilisateur {
 	// methodes specifiques
 	public static Utilisateur seConnecter(String login, String pwd) {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "SELECT * FROM Utilisateur WHERE username=? AND password=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete

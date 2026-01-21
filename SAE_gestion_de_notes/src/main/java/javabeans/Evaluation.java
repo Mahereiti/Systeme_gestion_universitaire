@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
-import backend.MySQLConnect;
+import backend.DbConnect;
 
 // Classe des évaluations effectuées par les étudiants
 public class Evaluation {
@@ -55,7 +55,7 @@ public class Evaluation {
 	// operations CRUD : active record
 	public void insert() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "INSERT INTO Evaluation VALUES(?, ?, ?, ?, ?, ?)";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -74,7 +74,7 @@ public class Evaluation {
 	
 	public void update() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "UPDATE Evaluation SET qualiteSupport=? AND qualiteEquipe=? AND tempsTravail=? "
 				+ "AND tempsTravail=?  WHERE idUser=? AND idMod=?";
 		
@@ -95,7 +95,7 @@ public class Evaluation {
 	
 	public void delete() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "DELETE FROM Evaluation WHERE idUser=? AND idMod=?";
 
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -114,7 +114,7 @@ public class Evaluation {
 		ArrayList<Evaluation> listeEval = new ArrayList<Evaluation>();
 		
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "SELECT * FROM Evaluation WHERE idMod=?";
 		
 		// cree statement et exécute la requete

@@ -3,7 +3,7 @@ package javabeans;
 import java.sql.*;
 import java.util.ArrayList;
 
-import backend.MySQLConnect;
+import backend.DbConnect;
 
 public class Specialite {
 	private int idSpe;
@@ -27,7 +27,7 @@ public class Specialite {
 	// operations CRUD : active record
 	public void insert() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "INSERT INTO Specialite(nom) VALUES(?)";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -47,7 +47,7 @@ public class Specialite {
 	
 	public void update() {		
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "UPDATE Specialite SET nom=? WHERE idSpe=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -63,7 +63,7 @@ public class Specialite {
 	
 	public void delete() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "DELETE FROM Specialite WHERE idSpe=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -81,7 +81,7 @@ public class Specialite {
 		ArrayList<Specialite> listeSpe = new ArrayList<Specialite>();
 		
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "SELECT * FROM Specialite";
 		
 		// cree statement et exécute la requete

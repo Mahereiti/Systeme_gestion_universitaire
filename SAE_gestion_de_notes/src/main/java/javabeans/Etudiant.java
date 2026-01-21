@@ -5,7 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import backend.MySQLConnect;
+import backend.DbConnect;
 
 public class Etudiant extends Utilisateur {
 	private String ine;
@@ -35,7 +35,7 @@ public class Etudiant extends Utilisateur {
 		super.insert();	// insere dans la table Utilisateur et genere idUser
 		
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "INSERT INTO Etudiant VALUES(?, ?, ?)";
 
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -54,7 +54,7 @@ public class Etudiant extends Utilisateur {
 		super.update();	// met à jour table Utilisateur
 		
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "UPDATE Etudiant SET ine=?, idSpe=? WHERE idUser=?";
 
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -71,7 +71,7 @@ public class Etudiant extends Utilisateur {
 	
 	public void delete() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "DELETE FROM Etudiant WHERE idUser=?";
 
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -88,7 +88,7 @@ public class Etudiant extends Utilisateur {
 	
 	static public Etudiant trouver(int id) {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "SELECT * FROM Utilisateur JOIN Etudiant USING(idUser) WHERE idUser=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete

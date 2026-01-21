@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
-import backend.MySQLConnect;
+import backend.DbConnect;
 
 public class Module {
 	private int idMod;
@@ -35,7 +35,7 @@ public class Module {
 	// operations CRUD : active record
 	public void insert() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "INSERT INTO Module(nom, semestre) VALUES(?, ?);";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -56,7 +56,7 @@ public class Module {
 	
 	public void update() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "UPDATE Module SET nom=?, semestre=? WHERE idMod=?;";
 
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -73,7 +73,7 @@ public class Module {
 	
 	public void delete() {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "DELETE FROM Module WHERE idMod=?;";
 
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -88,7 +88,7 @@ public class Module {
 	
 	public static Module trouver(int id) {
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "SELECT * FROM Module WHERE idMod=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
@@ -109,7 +109,7 @@ public class Module {
 		ArrayList<Module> listeMod = new ArrayList<Module>();
 		
 		// Recupere connexion bdd
-		Connection connexion = MySQLConnect.getConnection();
+		Connection connexion = DbConnect.getConnection();
 		String sql = "SELECT * FROM Module";
 		
 		// cree statement et exécute la requete

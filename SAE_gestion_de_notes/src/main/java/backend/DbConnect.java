@@ -5,7 +5,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 
 // Classe qui gere la connexion à la bdd SQLite
-public class MySQLConnect {
+public class DbConnect {
 	private static Connection connexion = null;
 	
 	public static Connection getConnection() {
@@ -16,7 +16,7 @@ public class MySQLConnect {
 	        	Class.forName("org.sqlite.JDBC");
 	            
 	            // on recupere la localisation du fichier sae.db
-	            URL url = MySQLConnect.class.getClassLoader().getResource("sae.db");
+	            URL url = DbConnect.class.getClassLoader().getResource("sae.db");
 	            if (url == null) return null;
 
 	            // recupere chemin de la bdd et on se connecte
