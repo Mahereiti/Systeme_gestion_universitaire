@@ -13,7 +13,7 @@ import java.io.IOException;
 /**
  * Servlet implementation class Servlet
  */
-@WebServlet("/connexion")
+@WebServlet({"/connexion", "/admin", "/enseignant", "/etudiant"})
 public class Servlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
@@ -28,7 +28,60 @@ public class Servlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.getRequestDispatcher("login.jsp").forward(request, response);
+		String path = request.getServletPath();
+		String action = request.getParameter("action");
+		
+		switch(path) {
+		case "/connexion":
+			request.getRequestDispatcher("login.jsp").forward(request, response);
+			break;
+		case "/admin":
+			// si on fait une action specifique (clic sur barre de navigation)
+			if (action != null) {
+				switch(action) {
+				case "inscrire_etudiant":
+					request.getRequestDispatcher("page_admin_inscrire_etudiant.html").forward(request, response);
+					break;
+				case "saisir_note":
+					request.getRequestDispatcher("page_admin_saisir_note.html").forward(request, response);
+					break;
+				case "modules":
+					request.getRequestDispatcher("page_admin_modules.html").forward(request, response);
+					break;
+				case "statistiques":
+					request.getRequestDispatcher("page_admin_statistiques.html").forward(request, response);
+					break;
+				case "logout":
+					request.getRequestDispatcher("logout.html").forward(request, response);
+					break;
+				}
+			}
+			break;
+		case "/enseignant":
+			if (action != null) {
+				switch(action) {
+				case "inscrire_etudiant":
+					request.getRequestDispatcher("page_admin_inscrire_etudiant.html").forward(request, response);
+					break;
+				case "saisir_note":
+					request.getRequestDispatcher("page_admin_saisir_note.html").forward(request, response);
+					break;
+				case "modules":
+					request.getRequestDispatcher("page_admin_modules.html").forward(request, response);
+					break;
+				case "statistiques":
+					request.getRequestDispatcher("page_admin_statistiques.html").forward(request, response);
+					break;
+				case "logout":
+					request.getRequestDispatcher("logout.html").forward(request, response);
+					break;
+				}
+			}
+			break;
+		case "/etudiant":
+			break;
+		}
+		
 	}
 
 	/**
@@ -44,7 +97,7 @@ public class Servlet extends HttpServlet {
 		// Redirige l'utilisateur selon son rôle et s'il est inscrit
 		if (user!=null) {
 			if (user instanceof Admin) {
-				response.sendRedirect("page_admin_dashbord.html");
+				response.sendRedirect("page_admin_dashboard.html");
 			} else if (user instanceof Enseignant) {
 				response.sendRedirect("page_enseignant_dashboard.html");
 			} else response.sendRedirect("page_etudiant_dashboard.html");
