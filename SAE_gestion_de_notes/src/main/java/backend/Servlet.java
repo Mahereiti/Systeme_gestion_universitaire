@@ -28,7 +28,7 @@ public class Servlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.getRequestDispatcher("page_connexion.jsp").forward(request, response);
+		request.getRequestDispatcher("login.jsp").forward(request, response);
 	}
 
 	/**
@@ -44,13 +44,13 @@ public class Servlet extends HttpServlet {
 		// Redirige l'utilisateur selon son rôle et s'il est inscrit
 		if (user!=null) {
 			if (user instanceof Admin) {
-				response.sendRedirect("page_admin.html");
+				response.sendRedirect("page_admin_dashbord.html");
 			} else if (user instanceof Enseignant) {
 				response.sendRedirect("page_enseignant.html");
 			} else response.sendRedirect("page_etudiant.html");
 		} else {
 			request.setAttribute("msgErreur", "Identifiants incorrects");
-			request.getRequestDispatcher("page_connexion.jsp").forward(request, response);
+			request.getRequestDispatcher("login.jsp").forward(request, response);
 		}
 	}
 
