@@ -1,5 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+    
+<!-- Importer bibliotheques -->
+<%@ page import="java.util.*" %>
+<%@ page import="javabeans.Note" %>
+<%@ page import="javabeans.Etudiant" %>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -378,6 +384,8 @@
     </style>
 </head>
 <body>
+<!-- Recupere utilisateur (javabean) -->
+<%Etudiant etu = (Etudiant) session.getAttribute("user");%>
 <div class="sidebar">
     <div class="sidebar-header">
         <div class="logo">
@@ -405,7 +413,7 @@
         <div class="user-card">
             <div class="user-avatar">JD</div>
             <div class="user-info">
-                <h4>Jean Dupont</h4>
+                <h4><%= etu.getPrenom()+" "+etu.getNom()%></h4>
                 <p>Étudiant</p>
             </div>
         </div>
@@ -414,32 +422,36 @@
 
 <div class="main-content">
     <div class="header">
-        <h1>Bonjour Jean</h1>
-        <p>Licence 3 Informatique - Semestre 3</p>
+        <h1>Bonjour <%= etu.getPrenom()%></h1>
+        <p><%=etu.getSpe().getNom()+" - "+etu.getSpe().getAnnee() %></p>
     </div>
 
     <div class="top-grid">
         <div class="moyenne-card">
-            <div class="moyenne-value">14.2</div>
+            <div class="moyenne-value">
+            	<%=request.getAttribute("moyenne")%>
+            </div>
             <div class="moyenne-label">Moyenne générale</div>
         </div>
 
         <div class="stats-grid">
             <div class="stat-item">
-                <div class="stat-value">18</div>
-                <div class="stat-label">Modules</div>
+                <div class="stat-value">
+                	<%=request.getAttribute("nbModSuivis")%>
+                </div>
+                <div class="stat-label">Modules suivis</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value">16</div>
-                <div class="stat-label">Validés</div>
+                <div class="stat-value">
+                	<%=request.getAttribute("nbModValides")%>
+                </div>
+                <div class="stat-label">Modules validés</div>
             </div>
             <div class="stat-item">
-                <div class="stat-value">12/45</div>
+                <div class="stat-value">
+                	<%=request.getAttribute("classement")%>
+                </div>
                 <div class="stat-label">Classement</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-value">85%</div>
-                <div class="stat-label">Assiduité</div>
             </div>
         </div>
     </div>
@@ -464,63 +476,45 @@
 
     <div class="table-card">
         <div class="table-header">
-            <h3 class="table-title">Dernières notes</h3>
-            <select class="filter-select">
-                <option>Tous les semestres</option>
-                <option selected>Semestre 3</option>
-                <option>Semestre 2</option>
-                <option>Semestre 1</option>
-            </select>
+            <h3 class="table-title">Notes</h3>
+	        <form action="etudiant" method="get">
+			    <select name="semestre" class="filter-select" onchange="this.form.submit()">
+			    	<option value="Tous" ${param.semestre == 'Tous' ? 'selected' : ''}>Tous les semestres</option>
+				    <option value="S1" ${param.semestre == 'S1' ? 'selected' : ''}>Semestre 1</option>
+				    <option value="S2" ${param.semestre == 'S2' ? 'selected' : ''}>Semestre 2</option>
+				    <option value="S3" ${param.semestre == 'S3' ? 'selected' : ''}>Semestre 3</option>
+				    <option value="S4" ${param.semestre == 'S4' ? 'selected' : ''}>Semestre 4</option>
+				    <option value="S5" ${param.semestre == 'S5' ? 'selected' : ''}>Semestre 5</option>
+				    <option value="S6" ${param.semestre == 'S6' ? 'selected' : ''}>Semestre 6</option>
+				    <option value="S7" ${param.semestre == 'S7' ? 'selected' : ''}>Semestre 7</option>
+				    <option value="S8" ${param.semestre == 'S8' ? 'selected' : ''}>Semestre 8</option>
+				    <option value="S9" ${param.semestre == 'S9' ? 'selected' : ''}>Semestre 9</option>
+				    <option value="S10" ${param.semestre == 'S10' ? 'selected' : ''}>Semestre 10</option>
+				</select>
+			</form>
         </div>
-
-        <table>
-            <thead>
-            <tr>
-                <th>Module</th>
-                <th>Code</th>
-                <th>Coef.</th>
-                <th>Note</th>
-                <th>Date</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>Programmation Java</td>
-                <td>INFO301</td>
-                <td>3</td>
-                <td><span class="note-badge excellent">15.5</span></td>
-                <td>15/01/2026</td>
-            </tr>
-            <tr>
-                <td>Base de données</td>
-                <td>INFO302</td>
-                <td>3</td>
-                <td><span class="note-badge good">14.0</span></td>
-                <td>12/01/2026</td>
-            </tr>
-            <tr>
-                <td>Algorithmique avancée</td>
-                <td>INFO303</td>
-                <td>4</td>
-                <td><span class="note-badge excellent">16.5</span></td>
-                <td>10/01/2026</td>
-            </tr>
-            <tr>
-                <td>Systèmes d'exploitation</td>
-                <td>INFO304</td>
-                <td>3</td>
-                <td><span class="note-badge average">11.0</span></td>
-                <td>08/01/2026</td>
-            </tr>
-            <tr>
-                <td>Anglais technique</td>
-                <td>ANG301</td>
-                <td>2</td>
-                <td><span class="note-badge good">13.5</span></td>
-                <td>05/01/2026</td>
-            </tr>
-            </tbody>
-        </table>
+        
+		<!-- Recupere liste de notes -->
+		<%ArrayList<Note> listeNotes = (ArrayList<Note>) request.getAttribute("listeNotes");%>
+		<table>
+			<thead>
+				<tr>
+					<th>Semestre</th>
+					<th>Module</th>
+					<th>Note</th>
+				</tr>
+			</thead>
+			<tbody>
+				<%="" %>
+				<%for (int i=0; i<listeNotes.size(); i++) {%>
+					<tr>
+						<td><%=listeNotes.get(i).getMod().getSemestre() %></td>
+						<td><%=listeNotes.get(i).getMod().getNom() %></td>
+						<td><%=listeNotes.get(i).getValeur() %></td>
+					</tr>
+				<%} %>
+			</tbody>
+		</table>
     </div>
 </div>
 </body>

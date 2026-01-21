@@ -8,21 +8,25 @@ import backend.DbConnect;
 public class Specialite {
 	private int idSpe;
 	private String nom;
+	private String annee;
 	
 	// constructeurs
 	public Specialite() {}
 	
-	public Specialite(int idSpe, String nom) {
+	public Specialite(int idSpe, String nom, String annee) {
 		this.idSpe = idSpe;
 		this.nom = nom;
+		this.annee = annee;
 	}
 	
 	// getters/setters
 	public int getIdSpe() {return this.idSpe;}
 	public String getNom() {return this.nom;}
+	public String getAnnee() {return this.annee;}
 	
 	public void setIdSpe(int id) {this.idSpe = id;}
 	public void setNom(String nom) {this.nom = nom;}
+	public void setAnnee(String annee) {this.annee = annee;}
 	
 	// operations CRUD : active record
 	public void insert() {
@@ -89,7 +93,7 @@ public class Specialite {
 			ResultSet rs = st.executeQuery(sql);
 			
 			while (rs.next()) {
-				listeSpe.add(new Specialite(rs.getInt("idSpe"), rs.getString("nom")));
+				listeSpe.add(new Specialite(rs.getInt("idSpe"), rs.getString("nom"), rs.getString("annee")));
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();

@@ -5,7 +5,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
+import jakarta.servlet.http.HttpSession;
 import javabeans.*;
 
 import java.io.IOException;
@@ -29,7 +29,7 @@ public class Servlet extends HttpServlet {
 		// redirection des pages
 		switch (path) {
         case "/connexion":
-            request.getRequestDispatcher("login.jsp").forward(request, response);
+            response.sendRedirect("login.jsp");
             break;
         case "/admin":
             gestionAdmin(request, response, info);
@@ -55,6 +55,10 @@ public class Servlet extends HttpServlet {
 		
 		// Redirige l'utilisateur selon son rôle et s'il est inscrit
 		if (user!=null) {
+			// recupere la session et enregistre l'utilisateur
+			HttpSession session = request.getSession();
+			session.setAttribute("user", user);
+			
 			if (user instanceof Admin) {
 				response.sendRedirect("admin");
 			} else if (user instanceof Enseignant) {
@@ -62,7 +66,7 @@ public class Servlet extends HttpServlet {
 			} else response.sendRedirect("etudiant");
 		} else {
 			request.setAttribute("msgErreur", "Identifiants incorrects");
-			request.getRequestDispatcher("login.jsp").forward(request, response);
+            response.sendRedirect("login.jsp");
 		}
 	}
 
@@ -78,6 +82,10 @@ public class Servlet extends HttpServlet {
             case "/saisir_note":
                 request.getRequestDispatcher("/page_admin_saisir_note.jsp").forward(request, response);
                 break;
+            case "/liste_etudiants":
+            	request.setAttribute("listeEtu", Admin.listerEtudiants());
+                request.getRequestDispatcher("/page_admin_liste_etudiants.jsp").forward(request, response);
+            	break;
             case "/modules":
                 request.getRequestDispatcher("/page_admin_modules.jsp").forward(request, response);
                 break;
@@ -85,7 +93,7 @@ public class Servlet extends HttpServlet {
                 request.getRequestDispatcher("/page_admin_statistiques.jsp").forward(request, response);
                 break;
             case "/logout":
-                request.getRequestDispatcher("login.jsp").forward(request, response);
+                response.sendRedirect("logout.jsp");
                 break;
 	        }
 	    }
@@ -104,26 +112,42 @@ public class Servlet extends HttpServlet {
                 request.getRequestDispatcher("/page_enseignant_evaluations.jsp").forward(request, response);
                 break;
             case "/logout":
-                request.getRequestDispatcher("login.jsp").forward(request, response);
+                response.sendRedirect("logout.jsp");
                 break;
             }
         }
     }
 
     private void gestionEtudiant(HttpServletRequest request, HttpServletResponse response, String info) throws ServletException, IOException {
+    	HttpSession session = request.getSession(false);	// recupere la session existante
+    	
+    	// si pas de session, redirige vers login
+    	if (session==null || session.getAttribute("user")==null) {
+            response.sendRedirect("login.jsp");
+    	}
+    	
+    	Etudiant user = (Etudiant) session.getAttribute("user");
+    	
 		// redirige l'étudiant vers ses différentes pages (selon l'action réalisée)
         if (info == null || info.equals("/")) {
+        	request.setAttribute("moyenne", Note.calculerMoyenne(user.getIdUser()));
+        	request.setAttribute("classement", Etudiant.getClassement(user.getIdUser(), user.getIdSpe()));
+        	request.setAttribute("nbModValides", Note.nbModulesValides(user.getIdUser()));
+        	request.setAttribute("nbModSuivis", Note.nbModulesSuivis(user.getIdUser()));
+        	request.setAttribute("listeNotes", Note.listeNotes(user.getIdUser(), request.getParameter("semestre")));
             request.getRequestDispatcher("/page_etudiant_dashboard.jsp").forward(request, response);
         } else {
             switch (info) {
             case "/mes_notes":
+            	request.setAttribute("listeNotes", Note.listeNotes(user.getIdUser(), request.getParameter("semestre")));
                 request.getRequestDispatcher("/page_etudiant_notes.jsp").forward(request, response);
                 break;
             case "/evaluer_module":
                 request.getRequestDispatcher("/page_etudiant_evaluer.jsp").forward(request, response);
                 break;
             case "/logout":
-                request.getRequestDispatcher("login.jsp").forward(request, response);
+            	session.invalidate();	//detruit session
+                response.sendRedirect("logout.jsp");
                 break;
             }
         }

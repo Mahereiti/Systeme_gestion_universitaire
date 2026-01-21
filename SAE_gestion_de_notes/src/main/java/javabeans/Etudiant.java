@@ -11,6 +11,8 @@ public class Etudiant extends Utilisateur {
 	private String ine;
 	private int idSpe;
 	
+	private Specialite spe;
+	
 	// constructeurs
 	public Etudiant() {
 		super();
@@ -26,10 +28,12 @@ public class Etudiant extends Utilisateur {
 	//getters / setters
 	public String getIne() {return this.ine;}
 	public int getIdSpe() {return this.idSpe;}
+	public Specialite getSpe() {return this.spe;}
 	
 	public void setIne(String ine) {this.ine = ine;}
 	public void setIdSpe(int id) {this.idSpe = id;}
-		
+	public void setSpe(Specialite spe) {this.spe = spe;}
+
 	// operations CRUD : active record
 	public void insert() {
 		super.insert();	// insere dans la table Utilisateur et genere idUser
@@ -89,7 +93,8 @@ public class Etudiant extends Utilisateur {
 	static public Etudiant trouver(int id) {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT * FROM Utilisateur JOIN Etudiant USING(idUser) WHERE idUser=?";
+		String sql = "SELECT * FROM Utilisateur JOIN Etudiant USING(idUser)"
+				+ "JOIN Specialite USING(idSpe) WHERE idUser=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
@@ -106,11 +111,43 @@ public class Etudiant extends Utilisateur {
                 etu.setPassword(rs.getString("password"));
                 etu.setIne(rs.getString("ine"));
                 etu.setIdSpe(rs.getInt("idSpe"));
+                etu.setSpe(new Specialite(rs.getInt("idSpe"), rs.getString("nomSpe"), rs.getString("annee")));
                 return etu;
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
 		return null;
+	}
+	
+	static public String getClassement(int idUser, int idSpe) {
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sqlRang = "SELECT COUNT(*)+1 AS rang FROM (SELECT AVG(valeur) as moy FROM Note "
+				+ "JOIN Etudiant USING(idUser) WHERE idSpe=? GROUP BY idUser) "	//filtre par spe et par etudiant
+				+ "WHERE moy > (SELECT AVG(valeur) FROM Note WHERE idUser=?)";
+		
+		String sqlTotal = "SELECT COUNT(*) AS total FROM Etudiant WHERE idSpe=?";
+		
+		int rang = 1;
+		int total = 1;
+		
+		// cree Preparedstatement, modifie les parametres et exécute les requetes
+        try {
+        	PreparedStatement psRang = connexion.prepareStatement(sqlRang);
+			psRang.setInt(1, idSpe);
+			psRang.setInt(2, idUser);
+			ResultSet rsRang = psRang.executeQuery();
+			
+			PreparedStatement psTot = connexion.prepareStatement(sqlTotal);
+			psTot.setInt(1, idSpe);
+			ResultSet rsTotal = psTot.executeQuery();
+			
+			if (rsRang.next()) rang = rsRang.getInt("rang");
+			if (rsTotal.next()) total = rsTotal.getInt("total");
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return rang+"/"+total;
 	}
 }
