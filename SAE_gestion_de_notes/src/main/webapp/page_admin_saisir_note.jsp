@@ -1,3 +1,5 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -248,16 +250,16 @@
     </div>
 
     <div class="nav-section">
-        <a href="Servlet?action=dashboard_admin" class="nav-item">
+        <a href="${pageContext.request.contextPath}/admin" class="nav-item">
             Dashboard
         </a>
-        <a href="Servlet?action=inscrire_etudiant" class="nav-item active">
+        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item active">
             Étudiants
         </a>
-        <a href="Servlet?action=saisir_note" class="nav-item">
+        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item">
             Notes
         </a>
-        <a href="Servlet?action=modules" class="nav-item">
+        <a href="${pageContext.request.contextPath}/admin/modules" class="nav-item">
             Modules
         </a>
     </div>
@@ -266,7 +268,7 @@
 <div class="main-content">
     <div class="header">
         <div class="breadcrumb">
-            <a href="Servlet?action=dashboard_admin">Dashboard</a>
+            <a href="${pageContext.request.contextPath}/admin">Dashboard</a>
             <span>/</span>
             <span>Inscrire un étudiant</span>
         </div>
@@ -282,7 +284,7 @@
             Erreur lors de l'inscription. Vérifiez les informations.
         </div>
 
-        <form action="Servlet" method="POST">
+        <form action="admin" method="POST">
             <input type="hidden" name="action" value="inscrire_etudiant">
 
             <div class="form-row">
@@ -350,7 +352,7 @@
                 <button type="submit" class="btn btn-primary">
                     Inscrire l'étudiant
                 </button>
-                <a href="Servlet?action=dashboard_admin" class="btn btn-secondary">
+                <a href="${pageContext.request.contextPath}/admin" class="btn btn-secondary">
                     Annuler
                 </a>
             </div>

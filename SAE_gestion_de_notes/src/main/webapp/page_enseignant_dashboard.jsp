@@ -1,3 +1,5 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -304,13 +306,13 @@
         <a href="#" class="nav-item active">
             Dashboard
         </a>
-        <a href="Servlet?action=notes_module" class="nav-item">
+        <a href="${pageContext.request.contextPath}/enseignant/notes_module" class="nav-item">
             Notes
         </a>
-        <a href="Servlet?action=evaluations" class="nav-item">
+        <a href="${pageContext.request.contextPath}/enseignant/evaluations" class="nav-item">
             Évaluations
         </a>
-        <a href="Servlet?action=logout" class="nav-item">
+        <a href="${pageContext.request.contextPath}/enseignant/logout" class="nav-item">
             Déconnexion
         </a>
     </div>
@@ -323,7 +325,7 @@
     </div>
 
     <div class="modules-grid">
-        <div class="module-card" onclick="location.href='Servlet?action=notes_module&module_id=1'">
+        <div class="module-card" onclick="location.href='${pageContext.request.contextPath}/enseignant/notes_module&module_id=1'">
             <div class="module-header">
                 <div>
                     <div class="module-title">Programmation Java</div>
@@ -347,7 +349,7 @@
             </div>
         </div>
 
-        <div class="module-card" onclick="location.href='Servlet?action=notes_module&module_id=2'">
+        <div class="module-card" onclick="location.href='${pageContext.request.contextPath}/enseignant/notes_module&module_id=2'">
             <div class="module-header">
                 <div>
                     <div class="module-title">Base de données</div>
@@ -371,7 +373,7 @@
             </div>
         </div>
 
-        <div class="module-card" onclick="location.href='Servlet?action=notes_module&module_id=3'">
+        <div class="module-card" onclick="location.href='${pageContext.request.contextPath}/enseignant/notes_module&module_id=3'">
             <div class="module-header">
                 <div>
                     <div class="module-title">Algorithmique</div>

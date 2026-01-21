@@ -1,3 +1,5 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -388,13 +390,13 @@
         <a href="#" class="nav-item active">
             Accueil
         </a>
-        <a href="Servlet?action=mes_notes" class="nav-item">
+        <a href="${pageContext.request.contextPath}/etudiant/mes_notes" class="nav-item">
             Mes Notes
         </a>
-        <a href="Servlet?action=evaluer_module" class="nav-item">
+        <a href="${pageContext.request.contextPath}/etudiant/evaluer_module" class="nav-item">
             Évaluer
         </a>
-        <a href="Servlet?action=logout" class="nav-item">
+        <a href="${pageContext.request.contextPath}/etudiant/logout" class="nav-item">
             Déconnexion
         </a>
     </div>
@@ -443,7 +445,7 @@
     </div>
 
     <div class="actions-grid">
-        <a href="Servlet?action=mes_notes" class="action-card">
+        <a href="${pageContext.request.contextPath}/etudiant/mes_notes" class="action-card">
             <div class="action-icon">📄</div>
             <div class="action-content">
                 <h3>Consulter mes notes</h3>
@@ -451,7 +453,7 @@
             </div>
         </a>
 
-        <a href="Servlet?action=evaluer_module" class="action-card">
+        <a href="${pageContext.request.contextPath}/etudiant/evaluer_module" class="action-card">
             <div class="action-icon">⭐</div>
             <div class="action-content">
                 <h3>Évaluer un module</h3>

@@ -1,3 +1,5 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -382,162 +384,162 @@
     </style>
 </head>
 <body>
-<div class="sidebar">
-    <div class="sidebar-header">
-        <div class="logo">
-            <div class="logo-icon">U</div>
-            <span class="logo-text">UPHF</span>
-        </div>
-    </div>
-
-    <div class="nav-section">
-        <div class="nav-label">Principal</div>
-        <a href="#" class="nav-item active">
-            Dashboard
-        </a>
-
-        <div class="nav-label">Gestion</div>
-        <a href="admin?action=inscrire_etudiant" class="nav-item">
-            Étudiants
-        </a>
-        <a href="admin?action=saisir_note" class="nav-item">
-            Notes
-        </a>
-        <a href="admin?action=modules" class="nav-item">
-            Modules
-        </a>
-        <a href="admin?action=statistiques" class="nav-item">
-            Statistiques
-        </a>
-
-        <div class="nav-label">Paramètres</div>
-        <a href="admin?action=logout" class="nav-item">
-            Déconnexion
-        </a>
-    </div>
-
-    <div class="sidebar-footer">
-        <div class="user-card">
-            <div class="user-avatar">AD</div>
-            <div class="user-info">
-                <h4>Admin UPHF</h4>
-                <p>Administrateur</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="main-content">
-    <div class="header">
-        <div>
-            <h1>Dashboard</h1>
-        </div>
-        <div class="header-actions">
-            <button class="btn btn-primary">+ Nouvelle action</button>
-        </div>
-    </div>
-
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-header">
-                <span class="stat-label">Étudiants</span>
-                <span class="stat-badge">+12%</span>
-            </div>
-            <div class="stat-value">2,468</div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-header">
-                <span class="stat-label">Enseignants</span>
-                <span class="stat-badge">+3%</span>
-            </div>
-            <div class="stat-value">245</div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-header">
-                <span class="stat-label">Modules</span>
-                <span class="stat-badge">+8%</span>
-            </div>
-            <div class="stat-value">128</div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-header">
-                <span class="stat-label">Notes saisies</span>
-                <span class="stat-badge">+15%</span>
-            </div>
-            <div class="stat-value">8,542</div>
-        </div>
-    </div>
-
-    <h2 class="section-title">Actions rapides</h2>
-    <div class="actions-grid">
-        <a href="Servlet?action=inscrire_etudiant" class="action-card">
-            <div class="action-header">
-                <div class="action-icon">👤</div>
-            </div>
-            <div class="action-title">Inscrire un étudiant</div>
-            <p class="action-desc">Créer un nouveau profil étudiant et l'assigner à une spécialité</p>
-        </a>
-
-        <a href="Servlet?action=saisir_note" class="action-card">
-            <div class="action-header">
-                <div class="action-icon">📄</div>
-            </div>
-            <div class="action-title">Saisir une note</div>
-            <p class="action-desc">Enregistrer les résultats d'un étudiant pour un module</p>
-        </a>
-
-        <a href="Servlet?action=liste_etudiants" class="action-card">
-            <div class="action-header">
-                <div class="action-icon">📋</div>
-            </div>
-            <div class="action-title">Liste des étudiants</div>
-            <p class="action-desc">Consulter et gérer tous les étudiants inscrits</p>
-        </a>
-    </div>
-
-    <div class="table-card">
-        <div class="table-header">
-            <h3 class="table-title">Dernières inscriptions</h3>
-            <button class="btn btn-primary">Voir tout</button>
-        </div>
-        <table>
-            <thead>
-            <tr>
-                <th>Nom</th>
-                <th>Email</th>
-                <th>Spécialité</th>
-                <th>Statut</th>
-                <th>Date</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <td>Jean Dupont</td>
-                <td>jean.dupont@uphf.fr</td>
-                <td>Informatique L3</td>
-                <td><span class="badge active">Actif</span></td>
-                <td>15/01/2026</td>
-            </tr>
-            <tr>
-                <td>Marie Martin</td>
-                <td>marie.martin@uphf.fr</td>
-                <td>Mathématiques L2</td>
-                <td><span class="badge active">Actif</span></td>
-                <td>14/01/2026</td>
-            </tr>
-            <tr>
-                <td>Pierre Bernard</td>
-                <td>pierre.bernard@uphf.fr</td>
-                <td>Informatique L1</td>
-                <td><span class="badge active">Actif</span></td>
-                <td>13/01/2026</td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
-</body>
+	<div class="sidebar">
+	    <div class="sidebar-header">
+	        <div class="logo">
+	            <div class="logo-icon">U</div>
+	            <span class="logo-text">UPHF</span>
+	        </div>
+	    </div>
+	
+	    <div class="nav-section">
+	        <div class="nav-label">Principal</div>
+	        <a href="#" class="nav-item active">
+	            Dashboard
+	        </a>
+	
+	        <div class="nav-label">Gestion</div>
+	        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item">
+	            Ãtudiants
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item">
+	            Notes
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/modules" class="nav-item">
+	            Modules
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/statistiques" class="nav-item">
+	            Statistiques
+	        </a>
+	
+	        <div class="nav-label">ParamÃ¨tres</div>
+	        <a href="${pageContext.request.contextPath}/admin/logout" class="nav-item">
+	            DÃ©connexion
+	        </a>
+	    </div>
+	
+	    <div class="sidebar-footer">
+	        <div class="user-card">
+	            <div class="user-avatar">AD</div>
+	            <div class="user-info">
+	                <h4>Admin UPHF</h4>
+	                <p>Administrateur</p>
+	            </div>
+	        </div>
+	    </div>
+	</div>
+	
+	<div class="main-content">
+	    <div class="header">
+	        <div>
+	            <h1>Dashboard</h1>
+	        </div>
+	        <div class="header-actions">
+	            <button class="btn btn-primary">+ Nouvelle action</button>
+	        </div>
+	    </div>
+	
+	    <div class="stats-grid">
+	        <div class="stat-card">
+	            <div class="stat-header">
+	                <span class="stat-label">Ãtudiants</span>
+	                <span class="stat-badge">+12%</span>
+	            </div>
+	            <div class="stat-value">2,468</div>
+	        </div>
+	
+	        <div class="stat-card">
+	            <div class="stat-header">
+	                <span class="stat-label">Enseignants</span>
+	                <span class="stat-badge">+3%</span>
+	            </div>
+	            <div class="stat-value">245</div>
+	        </div>
+	
+	        <div class="stat-card">
+	            <div class="stat-header">
+	                <span class="stat-label">Modules</span>
+	                <span class="stat-badge">+8%</span>
+	            </div>
+	            <div class="stat-value">128</div>
+	        </div>
+	
+	        <div class="stat-card">
+	            <div class="stat-header">
+	                <span class="stat-label">Notes saisies</span>
+	                <span class="stat-badge">+15%</span>
+	            </div>
+	            <div class="stat-value">8,542</div>
+	        </div>
+	    </div>
+	
+	    <h2 class="section-title">Actions rapides</h2>
+	    <div class="actions-grid">
+	        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="action-card">
+	            <div class="action-header">
+	                <div class="action-icon">ð¤</div>
+	            </div>
+	            <div class="action-title">Inscrire un Ã©tudiant</div>
+	            <p class="action-desc">Créer un nouveau profil Ã©tudiant et l'assigner Ã  une spÃ©cialitÃ©</p>
+	        </a>
+	
+	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="action-card">
+	            <div class="action-header">
+	                <div class="action-icon">ð</div>
+	            </div>
+	            <div class="action-title">Saisir une note</div>
+	            <p class="action-desc">Enregistrer les résultats d'un Ã©tudiant pour un module</p>
+	        </a>
+	
+	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="action-card">
+	            <div class="action-header">
+	                <div class="action-icon">ð</div>
+	            </div>
+	            <div class="action-title">Liste des Ã©tudiants</div>
+	            <p class="action-desc">Consulter et gÃ©rer tous les Ã©tudiants inscrits</p>
+	        </a>
+	    </div>
+	
+	    <div class="table-card">
+	        <div class="table-header">
+	            <h3 class="table-title">DerniÃ¨res inscriptions</h3>
+	            <button class="btn btn-primary">Voir tout</button>
+	        </div>
+	        <table>
+	            <thead>
+	            <tr>
+	                <th>Nom</th>
+	                <th>Email</th>
+	                <th>SpÃ©cialitÃ©</th>
+	                <th>Statut</th>
+	                <th>Date</th>
+	            </tr>
+	            </thead>
+	            <tbody>
+	            <tr>
+	                <td>Jean Dupont</td>
+	                <td>jean.dupont@uphf.fr</td>
+	                <td>Informatique L3</td>
+	                <td><span class="badge active">Actif</span></td>
+	                <td>15/01/2026</td>
+	            </tr>
+	            <tr>
+	                <td>Marie Martin</td>
+	                <td>marie.martin@uphf.fr</td>
+	                <td>MathÃ©matiques L2</td>
+	                <td><span class="badge active">Actif</span></td>
+	                <td>14/01/2026</td>
+	            </tr>
+	            <tr>
+	                <td>Pierre Bernard</td>
+	                <td>pierre.bernard@uphf.fr</td>
+	                <td>Informatique L1</td>
+	                <td><span class="badge active">Actif</span></td>
+	                <td>13/01/2026</td>
+	            </tr>
+	            </tbody>
+	        </table>
+	    </div>
+	</div>
+	</body>
 </html>

@@ -13,95 +13,34 @@ import java.io.IOException;
 /**
  * Servlet implementation class Servlet
  */
-@WebServlet({"/connexion", "/admin", "/enseignant", "/etudiant"})
+@WebServlet({"/connexion", "/admin/*", "/enseignant/*", "/etudiant/*"})
 public class Servlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-    /**
-     * Default constructor. 
-     */
-    public Servlet() {
-        // TODO Auto-generated constructor stub
-    }
+    public Servlet() {}
 
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String path = request.getServletPath();
-		String action = request.getParameter("action");
+		String info = request.getPathInfo();	// ../??
 		
-		// Renvoie selon le chemin d'acces à la bonne page
-		switch(path) {
-		// affiche page de connexion
-		case "/connexion":
-			request.getRequestDispatcher("login.jsp").forward(request, response);
-			break;
-		// affiche pages admin
-		case "/admin":
-			// si on fait une action specifique (clic sur barre de navigation/dans les différentes pages)
-			if (action != null) {
-				switch(action) {
-				case "inscrire_etudiant":
-					request.getRequestDispatcher("page_admin_inscrire_etudiant.html").forward(request, response);
-					break;
-				case "saisir_note":
-					request.getRequestDispatcher("page_admin_saisir_note.html").forward(request, response);
-					break;
-				case "modules":
-					request.getRequestDispatcher("page_admin_modules.html").forward(request, response);
-					break;
-				case "statistiques":
-					request.getRequestDispatcher("page_admin_statistiques.html").forward(request, response);
-					break;
-				case "logout":
-					request.getRequestDispatcher("logout.html").forward(request, response);
-					break;
-				}
-			} else {
-				request.getRequestDispatcher("page_admin_dashboard.html").forward(request, response);
-			}
-			break;
-		// affiche pages enseignant
-		case "/enseignant":
-			// si on fait une action specifique (clic sur barre de navigation/dans les différentes pages)
-			if (action != null) {
-				switch(action) {
-				case "notes":
-					request.getRequestDispatcher("page_enseignant_notes.html").forward(request, response);
-					break;
-				case "evaluations":
-					request.getRequestDispatcher("page_enseignant_evaluations.html").forward(request, response);
-					break;
-				case "logout":
-					request.getRequestDispatcher("logout.html").forward(request, response);
-					break;
-				}
-			} else {
-				request.getRequestDispatcher("page_enseignant_dashboard.html").forward(request, response);
-			}
-			break;
-		// affiche pages etudiant
-		case "/etudiant":
-			// si on fait une action specifique (clic sur barre de navigation/dans les différentes pages)
-			if (action != null) {
-				switch(action) {
-				case "notes":
-					request.getRequestDispatcher("page_etudiant_notes.html").forward(request, response);
-					break;
-				case "evaluer":
-					request.getRequestDispatcher("page_etudiant_evaluer.html").forward(request, response);
-					break;
-				case "logout":
-					request.getRequestDispatcher("logout.html").forward(request, response);
-					break;
-				}
-			} else {
-				request.getRequestDispatcher("page_etudiant_dashboard.html").forward(request, response);
-			}
-			break;
-		}
-		
+		// redirection des pages
+		switch (path) {
+        case "/connexion":
+            request.getRequestDispatcher("login.jsp").forward(request, response);
+            break;
+        case "/admin":
+            gestionAdmin(request, response, info);
+            break;
+        case "/enseignant":
+            gestionEnseignant(request, response, info);
+            break;
+        case "/etudiant":
+            gestionEtudiant(request, response, info);
+            break;
+	    }
 	}
 
 	/**
@@ -127,4 +66,67 @@ public class Servlet extends HttpServlet {
 		}
 	}
 
+	private void gestionAdmin(HttpServletRequest request, HttpServletResponse response, String info) throws ServletException, IOException {
+		// redirige l'admin vers ses différentes pages (selon l'action réalisée)
+	    if (info == null || info.equals("/")) {
+	        request.getRequestDispatcher("/page_admin_dashboard.jsp").forward(request, response);
+	    } else {
+	        switch (info) {
+            case "/inscrire_etudiant":
+                request.getRequestDispatcher("/page_admin_inscrire_etudiant.jsp").forward(request, response);
+                break;
+            case "/saisir_note":
+                request.getRequestDispatcher("/page_admin_saisir_note.jsp").forward(request, response);
+                break;
+            case "/modules":
+                request.getRequestDispatcher("/page_admin_modules.jsp").forward(request, response);
+                break;
+            case "/statistiques":
+                request.getRequestDispatcher("/page_admin_statistiques.jsp").forward(request, response);
+                break;
+            case "/logout":
+                request.getRequestDispatcher("login.jsp").forward(request, response);
+                break;
+	        }
+	    }
+	}
+
+    private void gestionEnseignant(HttpServletRequest request, HttpServletResponse response, String info) throws ServletException, IOException {
+		// redirige l'enseignant vers ses différentes pages (selon l'action réalisée)
+        if (info == null || info.equals("/")) {
+            request.getRequestDispatcher("/page_enseignant_dashboard.jsp").forward(request, response);
+        } else {
+            switch (info) {
+            case "/notes_module":
+                request.getRequestDispatcher("/page_enseignant_notes.jsp").forward(request, response);
+                break;
+            case "/evaluations":
+                request.getRequestDispatcher("/page_enseignant_evaluations.jsp").forward(request, response);
+                break;
+            case "/logout":
+                request.getRequestDispatcher("login.jsp").forward(request, response);
+                break;
+            }
+        }
+    }
+
+    private void gestionEtudiant(HttpServletRequest request, HttpServletResponse response, String info) throws ServletException, IOException {
+		// redirige l'étudiant vers ses différentes pages (selon l'action réalisée)
+        if (info == null || info.equals("/")) {
+            request.getRequestDispatcher("/page_etudiant_dashboard.jsp").forward(request, response);
+        } else {
+            switch (info) {
+            case "/mes_notes":
+                request.getRequestDispatcher("/page_etudiant_notes.jsp").forward(request, response);
+                break;
+            case "/evaluer_module":
+                request.getRequestDispatcher("/page_etudiant_evaluer.jsp").forward(request, response);
+                break;
+            case "/logout":
+                request.getRequestDispatcher("login.jsp").forward(request, response);
+                break;
+            }
+        }
+    }
+	
 }
