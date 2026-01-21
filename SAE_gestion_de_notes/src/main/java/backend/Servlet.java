@@ -45,10 +45,10 @@ public class Servlet extends HttpServlet {
 		// Redirige l'utilisateur selon son rôle et s'il est inscrit
 		if (user!=null) {
 			if (user instanceof Admin) {
-				response.sendRedirect("page_admin.html");
+				response.sendRedirect("page_admin_dashbord.html");
 			} else if (user instanceof Enseignant) {
-				response.sendRedirect("page_enseignant.html");
-			} else response.sendRedirect("page_etudiant.html");
+				response.sendRedirect("page_enseignant_dashboard.html");
+			} else response.sendRedirect("page_etudiant_dashboard.html");
 		} else response.getWriter().println("<html><body><h1>Erreur de connexion</h1></body></html>");
 	}
 
