@@ -200,13 +200,13 @@
                 Identifiants incorrects. Veuillez réessayer.
             </div>
 
-            <form action="Servlet" method="POST">
+            <form action="connexion" method="POST">
                 <input type="hidden" name="action" value="login">
 
                 <div class="form-group">
-                    <label for="login">Email</label>
-                    <input type="email" id="login" name="login"
-                           placeholder="prenom.nom@uphf.fr" required>
+                    <label for="login">Identifiant</label>
+                    <input type="text" id="login" name="login"
+                           placeholder="prenom.nom" required>
                 </div>
 
                 <div class="form-group">
@@ -214,7 +214,10 @@
                     <input type="password" id="password" name="password"
                            placeholder="Votre mot de passe" required>
                 </div>
-
+                <% if (request.getAttribute("msgErreur")!=null) {%>
+					<%= request.getAttribute("msgErreur") %>
+				<%} %>
+				<br>
                 <button type="submit" class="btn-submit">
                     Se connecter
                 </button>

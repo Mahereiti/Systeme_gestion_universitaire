@@ -46,8 +46,8 @@ public class Servlet extends HttpServlet {
 			if (user instanceof Admin) {
 				response.sendRedirect("page_admin_dashbord.html");
 			} else if (user instanceof Enseignant) {
-				response.sendRedirect("page_enseignant.html");
-			} else response.sendRedirect("page_etudiant.html");
+				response.sendRedirect("page_enseignant_dashboard.html");
+			} else response.sendRedirect("page_etudiant_dashboard.html");
 		} else {
 			request.setAttribute("msgErreur", "Identifiants incorrects");
 			request.getRequestDispatcher("login.jsp").forward(request, response);
