@@ -44,10 +44,10 @@ public class Servlet extends HttpServlet {
 		// Redirige l'utilisateur selon son rôle et s'il est inscrit
 		if (user!=null) {
 			if (user instanceof Admin) {
-				response.sendRedirect("page_admin_dashbord.html");
+				response.sendRedirect("page_admin_dashbord.jsp");
 			} else if (user instanceof Enseignant) {
-				response.sendRedirect("page_enseignant_dashboard.html");
-			} else response.sendRedirect("page_etudiant_dashboard.html");
+				response.sendRedirect("page_enseignant_dashboard.jsp");
+			} else response.sendRedirect("page_etudiant_dashboard.jsp");
 		} else {
 			request.setAttribute("msgErreur", "Identifiants incorrects");
 			request.getRequestDispatcher("login.jsp").forward(request, response);
