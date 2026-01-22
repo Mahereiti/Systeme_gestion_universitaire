@@ -339,21 +339,6 @@
             font-size: 13px;
         }
 
-        .note-badge.excellent {
-            background: #dcfce7;
-            color: #16a34a;
-        }
-
-        .note-badge.good {
-            background: #dbeafe;
-            color: #0284c7;
-        }
-
-        .note-badge.average {
-            background: #fef3c7;
-            color: #ca8a04;
-        }
-
         @media (max-width: 1024px) {
             .top-grid {
                 grid-template-columns: 1fr;
@@ -367,6 +352,12 @@
                 grid-template-columns: 1fr;
             }
         }
+        
+        /* Classes dynamiques pour les couleurs de notes */
+        .note-excellent { background: #dcfce7; color: #16a34a; }
+        .note-good { background: #dbeafe; color: #0284c7; }
+        .note-average { background: #fef3c7; color: #ca8a04; }
+        .note-bad { background: #fee2e2; color: #dc2626; }
 
         @media (max-width: 768px) {
             .sidebar {
@@ -414,7 +405,7 @@
             <div class="user-avatar">JD</div>
             <div class="user-info">
                 <h4><%= etu.getPrenom()+" "+etu.getNom()%></h4>
-                <p>Étudiant</p>
+                <p>Étudiant - INE <%= etu.getIne()%></p>
             </div>
         </div>
     </div>
@@ -506,13 +497,26 @@
 			</thead>
 			<tbody>
 				<%="" %>
+				<%if (listeNotes.size()==0) {%>
+					<td colspan="4" style="text-align:center;"><%="Aucune note disponible" %></td>
+				<%} else { %>
 				<%for (int i=0; i<listeNotes.size(); i++) {%>
 					<tr>
 						<td><%=listeNotes.get(i).getMod().getSemestre() %></td>
-						<td><%=listeNotes.get(i).getMod().getNom() %></td>
-						<td><%=listeNotes.get(i).getValeur() %></td>
+						<td><%=listeNotes.get(i).getMod().getNomMod() %></td>
+						<td>
+							<% if (listeNotes.get(i).getValeur() >= 16) { %>
+		                        <span class="note-badge note-excellent"><%= listeNotes.get(i).getValeur() %></span>
+		                    <% } else if (listeNotes.get(i).getValeur() >= 14) { %>
+		                        <span class="note-badge note-good"><%= listeNotes.get(i).getValeur() %></span>
+		                    <% } else if (listeNotes.get(i).getValeur() >= 10) { %>
+		                        <span class="note-badge note-average"><%= listeNotes.get(i).getValeur() %></span>
+		                    <% } else { %>
+		                        <span class="note-badge note-bad"><%= listeNotes.get(i).getValeur() %></span>
+		                    <% } %>
+		             	</td>
 					</tr>
-				<%} %>
+				<%}} %>
 			</tbody>
 		</table>
     </div>

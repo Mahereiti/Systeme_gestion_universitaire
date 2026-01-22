@@ -13,20 +13,13 @@ import backend.DbConnect;
 public class Evaluation {
 	private int idUser;		// id Etudiant
 	private int idMod;
-	private int qualiteSupport;
-	private int qualiteEquipe;
-	private int tempsTravail;
+	private int qualiteSupport;	// 1 à 5
+	private int qualiteEquipe;	// 1 à 5
+	private int tempsTravail;	// 1 à 5
 	private String commentaire;
 	
 	// constructeurs
-	public Evaluation() {
-		this.idUser = 0;
-		this.idMod = 0;
-		this.qualiteSupport = 0;
-		this.qualiteEquipe = 0;
-		this.tempsTravail = 0;
-		this.commentaire = "";
-	}
+	public Evaluation() {}
 	
 	public Evaluation(int idUser, int idMod, int qSupport, int qEquipe, int temps, String comm) {
 		this.idUser = idUser;
@@ -135,5 +128,65 @@ public class Evaluation {
 			e.printStackTrace();
 		}
 		return listeEval;
+	}
+	
+	static public ArrayList<Double> calculerStats(int idEns, int idMod) {
+        ArrayList<Double> stats = new ArrayList<Double>();
+		// Recupere connexion bdd
+        Connection connexion = DbConnect.getConnection();
+        
+        String sql;
+    	if (idMod > 0) {	// un module
+    		sql = "SELECT AVG(qualiteSupport), AVG(qualiteEquipe), AVG(tempsTravail) " +
+    				"FROM Evaluation WHERE idMod=?";
+    	} else {		// tous les modules
+    		sql = "SELECT AVG(qualiteSupport), AVG(qualiteEquipe), AVG(tempsTravail) " +
+    				"FROM Evaluation WHERE idMod IN (SELECT idMod FROM Enseigner WHERE idUser=?)";
+    	}
+    	
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+        	if (idMod > 0) ps.setInt(1, Integer.valueOf(idMod));
+        	else ps.setInt(1,  idEns);
+            ResultSet rs = ps.executeQuery();
+            
+            if (rs.next()) {
+                stats.add(rs.getDouble(1));
+                stats.add(rs.getDouble(2));
+                stats.add(rs.getDouble(3));
+            }
+        } catch (SQLException e) { 
+        	e.printStackTrace(); 
+        }
+        return stats;
+    }
+
+	static public ArrayList<String> getCommentaires(int idUser, int idMod) {
+	    ArrayList<String> commentaires = new ArrayList<String>();
+	    
+		// Recupere connexion bdd
+	    Connection connexion = DbConnect.getConnection();
+	    
+	    String sql;
+
+	    if (idMod == 0) {	//Tous les commentaires des modules
+	        sql = "SELECT commentaire FROM Evaluation WHERE idMod IN " +
+	              "(SELECT idMod FROM Enseigner WHERE idUser=?) " +
+	              "AND commentaire IS NOT NULL AND commentaire != ''";
+	    } else {	//Tous les commentaires d'un module
+	        sql = "SELECT commentaire FROM Evaluation WHERE idMod = ? " +
+	              "AND commentaire IS NOT NULL AND commentaire != ''";
+	    }
+
+	    try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+	        if (idMod==0) ps.setInt(1, idUser);
+	        else ps.setInt(1, idMod);
+	        ResultSet rs = ps.executeQuery();
+	        while (rs.next()) {
+	            commentaires.add(rs.getString("commentaire"));
+	        }
+	    } catch (SQLException e) { 
+	    	e.printStackTrace(); 
+	    }
+	    return commentaires;
 	}
 }

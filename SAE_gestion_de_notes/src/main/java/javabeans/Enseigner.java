@@ -59,7 +59,7 @@ public class Enseigner {
 	}
 	
 	// methodes specifiques
-	static public ArrayList<Module> trouverModuleEnseigne(int id) {
+	static public ArrayList<Module> trouverMesModules(int id) {
 		ArrayList<Module> listeMod = new ArrayList<Module>();
 		
 		// Recupere connexion bdd
@@ -69,13 +69,14 @@ public class Enseigner {
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
 			ps.setInt(1, id);
-			ResultSet rs = ps.executeQuery(sql);
+			ResultSet rs = ps.executeQuery();
 			
 			while (rs.next()) {
 				Module mod = new Module();
 				mod.setIdMod(rs.getInt("idMod"));
-				mod.setNom(rs.getString("nom"));
+				mod.setNomMod(rs.getString("nomMod"));
 				mod.setSemestre(rs.getString("semestre"));
+				listeMod.add(mod);
 			}
 			
 		} catch (SQLException e) {
@@ -83,5 +84,4 @@ public class Enseigner {
 		}
 		return listeMod;
 	}
-
 }

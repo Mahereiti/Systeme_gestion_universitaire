@@ -100,8 +100,23 @@ public class Servlet extends HttpServlet {
 	}
 
     private void gestionEnseignant(HttpServletRequest request, HttpServletResponse response, String info) throws ServletException, IOException {
-		// redirige l'enseignant vers ses différentes pages (selon l'action réalisée)
+    	HttpSession session = request.getSession(false);	// recupere la session existante
+    	
+    	// si pas de session, redirige vers login
+    	if (session==null || session.getAttribute("user")==null) {
+            response.sendRedirect("login.jsp");
+    	}
+    	
+    	Utilisateur user = (Utilisateur) session.getAttribute("user");
+    	
+    	// redirige l'enseignant vers ses différentes pages (selon l'action réalisée)
         if (info == null || info.equals("/")) {
+        	int idModEval;
+        	if (request.getParameter("idModEval")==null) idModEval = 0;
+        	else idModEval = Integer.parseInt(request.getParameter("idModEval"));
+        	request.setAttribute("statsMod", Evaluation.calculerStats(user.getIdUser(), idModEval));
+        	request.setAttribute("commentaires", Evaluation.getCommentaires(user.getIdUser(), idModEval));
+        	request.setAttribute("mesModules", Enseigner.trouverMesModules(user.getIdUser()));
             request.getRequestDispatcher("/page_enseignant_dashboard.jsp").forward(request, response);
         } else {
             switch (info) {

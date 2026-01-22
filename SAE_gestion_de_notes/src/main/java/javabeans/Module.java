@@ -11,36 +11,46 @@ import backend.DbConnect;
 
 public class Module {
 	private int idMod;
-	private String nom;
+	private String nomMod;
 	private String semestre;
 	
+	private int nbEtudiants;
+    private double moyenne;
+    private double satisfaction;
+    
 	// constructeurs
 	public Module() {}
 	
-	public Module(int idMod, String nom, String semestre) {
+	public Module(int idMod, String nomMod, String semestre) {
 		this.idMod = idMod;
-		this.nom = nom;
+		this.nomMod = nomMod;
 		this.semestre = semestre;
 	}
 	
 	// getters/setters
 	public int getIdMod() {return this.idMod;}
-	public String getNom() {return this.nom;}
+	public String getNomMod() {return this.nomMod;}
 	public String getSemestre() {return this.semestre;}
-	
+	public int getNbEtudiants() { return nbEtudiants; }
+    public double getMoyenne() { return moyenne; }
+    public double getSatisfaction() { return satisfaction; }
+
 	public void setIdMod(int id) {this.idMod = id;}
-	public void setNom(String nom) {this.nom = nom;}
+	public void setNomMod(String nomMod) {this.nomMod = nomMod;}
 	public void setSemestre(String sem) {this.semestre = sem;}
+    public void setNbEtudiants(int nbEtudiants) { this.nbEtudiants = nbEtudiants; }
+    public void setMoyenne(double moyenne) { this.moyenne = moyenne; }
+    public void setSatisfaction(double satisfaction) { this.satisfaction = satisfaction; }
 	
 	// operations CRUD : active record
 	public void insert() {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "INSERT INTO Module(nom, semestre) VALUES(?, ?);";
+		String sql = "INSERT INTO Module(nomMod, semestre) VALUES(?, ?);";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-			ps.setString(1, this.nom);
+			ps.setString(1, this.nomMod);
 			ps.setString(2, this.semestre);
 			ps.executeUpdate();
 			
@@ -57,11 +67,11 @@ public class Module {
 	public void update() {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "UPDATE Module SET nom=?, semestre=? WHERE idMod=?;";
+		String sql = "UPDATE Module SET nomMod=?, semestre=? WHERE idMod=?;";
 
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
-			ps.setString(1, this.nom);
+			ps.setString(1, this.nomMod);
 			ps.setString(2, this.semestre);
 			ps.setInt(3, this.idMod);
 			ps.executeUpdate();
@@ -97,7 +107,7 @@ public class Module {
 			ResultSet rs = ps.executeQuery();
 			
 			if (rs.next()) {
-				return new Module(rs.getInt("idMod"), rs.getString("nom"), rs.getString("semestre"));
+				return new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre"));
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -110,14 +120,20 @@ public class Module {
 		
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT * FROM Module";
+		String sql = "SELECT m.idMod, m.nomMod, m.semestre, COUNT(idUser) as nbEtu, " 
+				+ "AVG(valeur) as moyMod FROM Module LEFT JOIN Note USING(idMod) "
+				+ "WHERE idUser=? GROUP BY idMod";
 		
 		// cree statement et exécute la requete
         try (Statement st = connexion.createStatement()) {
 			ResultSet rs = st.executeQuery(sql);
 			
 			while (rs.next()) {
-				listeMod.add(new Module(rs.getInt("idMod"), rs.getString("nom"), rs.getString("semestre")));
+				Module mod = new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre"));
+				mod.setNbEtudiants(rs.getInt("nbEtu"));
+				mod.setMoyenne(rs.getDouble("moyMod"));
+				mod.setSatisfaction(rs.getDouble("satisfaction"));
+				listeMod.add(mod);
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
