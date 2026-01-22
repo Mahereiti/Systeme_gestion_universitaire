@@ -1,6 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
+
+<!-- Importer bibliotheques -->
+<%@ page import="java.util.*" %>
+<%@ page import="javabeans.Etudiant" %>
+<%@ page import="javabeans.Module" %>
+
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -15,12 +20,13 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
             background: #fafafa;
             display: flex;
             min-height: 100vh;
         }
 
+        /* SIDEBAR */
         .sidebar {
             width: 260px;
             background: #ffffff;
@@ -28,11 +34,16 @@
             padding: 20px 0;
             position: fixed;
             height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #f3f4f6;
         }
 
         .logo {
-            padding: 0 20px 20px;
-            border-bottom: 1px solid #f3f4f6;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -48,9 +59,17 @@
             justify-content: center;
             color: white;
             font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
         }
 
         .nav-section {
+            flex: 1;
             padding: 20px 12px;
         }
 
@@ -63,17 +82,59 @@
             border-radius: 6px;
             color: #6b7280;
             text-decoration: none;
+            transition: all 0.15s;
             font-size: 14px;
             font-weight: 500;
         }
 
         .nav-item:hover {
             background: #f9fafb;
+            color: #111827;
         }
 
         .nav-item.active {
             background: #eff6ff;
             color: #0ea5e9;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .user-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #9ca3af;
         }
 
         .main-content {
@@ -216,74 +277,105 @@
     </style>
 </head>
 <body>
+<!-- Recupere utilisateur (javabean) -->
+<%Etudiant etu = (Etudiant) session.getAttribute("user");%>
 <div class="sidebar">
-    <div class="logo">
-        <div class="logo-icon">U</div>
-        <span style="font-weight: 700;">UPHF</span>
+    <div class="sidebar-header">
+        <div class="logo">
+            <div class="logo-icon">U</div>
+            <span class="logo-text">UPHF</span>
+        </div>
     </div>
+
     <div class="nav-section">
-        <a href="${pageContext.request.contextPath}/etudiant" class="nav-item">Accueil</a>
-        <a href="${pageContext.request.contextPath}/etudiant/evaluer_module" class="nav-item active">Évaluer</a>
-        <a href="${pageContext.request.contextPath}/etudiant/logout" class="nav-item">Déconnexion</a>
+        <a href="${pageContext.request.contextPath}/etudiant" class="nav-item active">
+            Accueil
+        </a>
+        <a href="${pageContext.request.contextPath}/etudiant/evaluer_module" class="nav-item">
+            Évaluer
+        </a>
+        <a href="${pageContext.request.contextPath}/etudiant/logout" class="nav-item">
+            Déconnexion
+        </a>
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="user-card">
+            <div class="user-avatar">JD</div>
+            <div class="user-info">
+                <h4><%= etu.getPrenom()+" "+etu.getNom()%></h4>
+                <p>Étudiant - INE <%= etu.getIne()%></p>
+            </div>
+        </div>
     </div>
 </div>
-
 <div class="main-content">
     <div class="header">
         <h1>Évaluer un module</h1>
     </div>
 
     <div class="form-card">
-        <c:if test="${not empty param.success}">
-            <div class="alert alert-success">Merci ! Votre évaluation a été enregistrée.</div>
-        </c:if>
+        <!-- Affichage succes ou erreur saisie note -->
+		<% if (request.getAttribute("msgSucces") != null) { %>
+		    <div class="alert alert-success"><%= request.getAttribute("msgSucces") %></div>
+		<% } %>
+		<% if (request.getAttribute("msgErreur") != null) { %>
+		    <div class="alert alert-error"><%= request.getAttribute("msgErreur") %></div>
+		<% } %>
 
         <form action="${pageContext.request.contextPath}/etudiant/evaluer_module" method="POST">
             <div class="form-group">
-                <label>Module à évaluer</label>
-                <select name="module_id" required>
-                    <option value="">Sélectionner un module...</option>
-                    <c:forEach var="note" items="${listeNotes}">
-                        <option value="${note.module.idMod}">
-                                ${note.module.intituleMod} (S${note.module.semestre})
+                <label>Module à évaluer * </label>
+                <select name="idMod" required>
+                    <option value="" disabled selected>Sélectionner un module...</option>
+                    <% 
+                        ArrayList<Module> listeMod = (ArrayList<Module>) request.getAttribute("listeMod");
+                        if (listeMod != null) {
+                            for (Module mod : listeMod) {
+                    %>
+                        <option value="<%= mod.getIdMod() %>">
+                            <%= mod.getSemestre() %> - <%= mod.getNomMod() %>
                         </option>
-                    </c:forEach>
+                    <% 
+                            }
+                        } 
+                    %>
                 </select>
             </div>
 
             <div class="form-group">
-                <label>Qualité des supports pédagogiques</label>
+                <label>Qualité des supports pédagogiques * </label>
                 <div class="rating-group">
-                    <c:forEach var="i" begin="1" end="5">
+                    <% for (int i = 1; i <= 5; i++) { %>
                         <div class="rating-option">
-                            <input type="radio" name="qualite_support" value="${i}" id="support${i}" ${i == 1 ? 'required' : ''}>
-                            <label for="support${i}" class="rating-label">${i}</label>
+                            <input type="radio" name="qualite_support" value="<%= i %>" id="support<%= i %>" <%= (i==1)?"required":"" %>>
+                            <label for="support<%= i %>" class="rating-label"><%= i %></label>
                         </div>
-                    </c:forEach>
+                    <% } %>
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Qualité de l'équipe pédagogique</label>
+                <label>Qualité de l'équipe pédagogique * </label>
                 <div class="rating-group">
-                    <c:forEach var="i" begin="1" end="5">
+                    <% for (int i = 1; i <= 5; i++) { %>
                         <div class="rating-option">
-                            <input type="radio" name="qualite_equipe" value="${i}" id="equipe${i}" ${i == 1 ? 'required' : ''}>
-                            <label for="equipe${i}" class="rating-label">${i}</label>
+                            <input type="radio" name="qualite_equipe" value="<%= i %>" id="equipe<%= i %>" <%= (i==1)?"required":"" %>>
+                            <label for="equipe<%= i %>" class="rating-label"><%= i %></label>
                         </div>
-                    </c:forEach>
+                    <% } %>
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Temps consacré au module</label>
+                <label>Temps consacré au module *</label>
                 <div class="rating-group">
-                    <c:forEach var="i" begin="1" end="5">
+                    <% for (int i = 1; i <= 5; i++) { %>
                         <div class="rating-option">
-                            <input type="radio" name="temps_travail" value="${i}" id="temps${i}" ${i == 1 ? 'required' : ''}>
-                            <label for="temps${i}" class="rating-label">${i}</label>
+                            <input type="radio" name="temps_travail" value="<%= i %>" id="temps<%= i %>" <%= (i==1)?"required":"" %>>
+                            <label for="temps<%= i %>" class="rating-label"><%= i %></label>
                         </div>
-                    </c:forEach>
+                    <% } %>
                 </div>
             </div>
 

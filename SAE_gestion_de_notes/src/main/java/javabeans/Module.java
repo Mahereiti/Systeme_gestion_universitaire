@@ -120,9 +120,9 @@ public class Module {
 		
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT m.idMod, m.nomMod, m.semestre, COUNT(idUser) as nbEtu, " 
+		String sql = "SELECT idMod, nomMod, semestre, COUNT(idUser) as nbEtu, " 
 				+ "AVG(valeur) as moyMod FROM Module LEFT JOIN Note USING(idMod) "
-				+ "WHERE idUser=? GROUP BY idMod";
+				+ "GROUP BY idMod";
 		
 		// cree statement et exécute la requete
         try (Statement st = connexion.createStatement()) {
@@ -132,7 +132,6 @@ public class Module {
 				Module mod = new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre"));
 				mod.setNbEtudiants(rs.getInt("nbEtu"));
 				mod.setMoyenne(rs.getDouble("moyMod"));
-				mod.setSatisfaction(rs.getDouble("satisfaction"));
 				listeMod.add(mod);
 			}
 		} catch (SQLException e) {
@@ -140,6 +139,29 @@ public class Module {
 		}
 		return listeMod;
 	}
+	
+	static public ArrayList<Module> listerParSpe(int idSpe) {
+		ArrayList<Module> listeMod = new ArrayList<Module>();
+		
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT * FROM Module JOIN SpeMod USING(idMod) WHERE idSpe=?";
+		
+		// cree statement, modifie les parametres et exécute la requete
+		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+	        ps.setInt(1, idSpe);
+	        ResultSet rs = ps.executeQuery();
+	        
+	        while (rs.next()) {
+	            Module m = new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre"));
+	            listeMod.add(m);
+	        }
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return listeMod;
+	}
+	
 
 	static public int compterMod() {		
 		// Recupere connexion bdd

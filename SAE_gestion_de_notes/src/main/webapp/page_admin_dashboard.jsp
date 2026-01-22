@@ -1,5 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 
 <!-- Importer bibliotheques -->
 <%@ page import="java.util.*" %>
@@ -508,19 +507,22 @@
 	
 	    <div class="nav-section">
 	        <div class="nav-label">Principal</div>
-	        <a href="#" class="nav-item active">
+	        <a href="${pageContext.request.contextPath}/admin" class="nav-item active">
 	            Dashboard
 	        </a>
 	
 	        <div class="nav-label">Gestion</div>
 	        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item">
-	            Étudiants
+	            Inscrire un étudiant
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item">
-	            Notes
+	            Saisir une note
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="nav-item">
+	            Étudiants
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/modules" class="nav-item">
-	            Modules
+	            Notes
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/statistiques" class="nav-item">
 	            Statistiques

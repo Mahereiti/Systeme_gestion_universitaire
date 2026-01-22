@@ -30,7 +30,7 @@ public class Servlet extends HttpServlet {
 		// redirection des pages
 		switch (path) {
         case "/connexion":
-			request.getRequestDispatcher("login.jsp").forward(request, response);
+			request.getRequestDispatcher("/login.jsp").forward(request, response);
             break;
         case "/admin":
             gestionAdmin(request, response, info);
@@ -48,27 +48,112 @@ public class Servlet extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		String login = request.getParameter("login");
-		String pwd = request.getParameter("password");
-		
-		Utilisateur user = Utilisateur.seConnecter(login, pwd);
-		
-		// Redirige l'utilisateur selon son rôle et s'il est inscrit
-		if (user!=null) {
-			// recupere la session et enregistre l'utilisateur
-			HttpSession session = request.getSession();
-			session.setAttribute("user", user);
-			
-			if (user instanceof Admin) {
-				response.sendRedirect("admin");
-			} else if (user instanceof Enseignant) {
-				response.sendRedirect("enseignant");
-			} else response.sendRedirect("etudiant");
-		} else {
-			request.setAttribute("msgErreur", "Identifiants incorrects");
-			request.getRequestDispatcher("login.jsp").forward(request, response);
-		}
+	    // On récupère le chemin pour savoir d'où vient la requête
+	    String path = request.getServletPath();
+
+	    if ("/connexion".equals(path)) {
+	        String login = request.getParameter("login");
+	        String pwd = request.getParameter("password");
+	        
+	        Utilisateur user = Utilisateur.seConnecter(login, pwd);
+	        
+	        // Redirige l'utilisateur selon son rôle et s'il est inscrit
+			if (user!=null) {
+				// recupere la session et enregistre l'utilisateur
+				HttpSession session = request.getSession(false);
+				session.setAttribute("user", user);
+				
+				if (user instanceof Admin) {
+					response.sendRedirect("admin");
+					return;
+				} else if (user instanceof Enseignant) {
+					response.sendRedirect("enseignant");
+					return;
+				} else {
+					response.sendRedirect("etudiant");
+					return;
+				}
+			} else {
+				request.setAttribute("msgErreur", "Identifiants incorrects");
+				request.getRequestDispatcher("/login.jsp").forward(request, response);
+				return;
+			}
+
+	    } else if (path.startsWith("/admin")) {
+	        String info = request.getPathInfo();
+	        
+	        if (info.equals("/inscrire_etudiant")) {
+	            // Récupération des nouveaux paramètres
+	            String ine = request.getParameter("ine");
+	            String nom = request.getParameter("nom");
+	            String prenom = request.getParameter("prenom");
+	            String login = prenom.toLowerCase() + "." + nom.toLowerCase();
+	            String pwd = "pass" + ine.substring(0, 3); // Mot de passe par défaut
+	            int idSpe = Integer.parseInt(request.getParameter("idSpe"));
+	            
+	            // Création et sauvegarde de l'étudiant
+	            Etudiant newEtu = new Etudiant(nom, prenom, login, pwd, ine, idSpe);
+	            newEtu.insert();
+	            
+	            if (newEtu.getIdUser()>0) {
+	                request.setAttribute("msgSucces", "Étudiant inscrit avec succès !");
+	            } else {
+	                request.setAttribute("msgErreur", "Erreur lors de l'inscription (INE déjà existant ?)");
+	            }
+	            
+	            response.sendRedirect(request.getContextPath() + "/admin/inscrire_etudiant");
+	            return;
+	        } else if (info.equals("/saisir_note")) {
+	        	try {
+                    String selection = request.getParameter("etudiantComplet");
+                    
+                    if (selection != null && selection.contains("INE:")) {
+                        String ine = selection.substring(selection.indexOf("INE:") + 4).trim();
+                        
+                        Etudiant etu = Etudiant.trouverParIne(ine);
+                        int idMod = Integer.parseInt(request.getParameter("idMod"));
+                        double noteVal = Double.parseDouble(request.getParameter("valeur"));
+
+                        if (etu != null) {
+                            Note n = new Note(etu.getIdUser(), idMod, noteVal);
+                            n.insert();
+                            request.setAttribute("msgSucces", "Note enregistrée pour "+etu.getNom()+" "+etu.getPrenom());
+                            
+                            request.setAttribute("idSpe", etu.getIdSpe());
+                        }
+                    }
+                } catch (Exception e) {
+                    request.setAttribute("msgErreur", "Données invalides : " + e.getMessage());
+                }
+	        	// reaffiche formulaire avec message
+	        	gestionAdmin(request, response, info);
+	        }
+	    } else if (path.equals("/etudiant")) {
+	    	if (request.getPathInfo().equals("/evaluer")) {
+	    		try {
+	    	        // Récupérer les données
+	    	        int idMod = Integer.parseInt(request.getParameter("idMod"));
+	    	        int qSupport = Integer.parseInt(request.getParameter("qualiteSupport"));
+	    	        int qEquipe = Integer.parseInt(request.getParameter("qualiteEquipe"));
+	    	        int qTemps = Integer.parseInt(request.getParameter("tempsTravail"));
+	    	        String commentaire = request.getParameter("commentaire");
+	    	        
+	    	        // Récupérer etu
+	    	        Etudiant etu = (Etudiant) request.getSession(false).getAttribute("user");
+
+	    	        // Enregistrer eval
+	    	        Evaluation eval = new Evaluation(etu.getIdUser(), idMod, qSupport, qEquipe, qTemps, commentaire);
+	    	        eval.insert(); 
+
+	    	        // Rediriger avec un message de succès
+                    request.setAttribute("msgSucces", "Note enregistrée pour "+etu.getNom()+" "+etu.getPrenom());
+                                        
+	    	    } catch (Exception e) {
+                    request.setAttribute("msgErreur", "Données invalides : " + e.getMessage());
+	    	        gestionEtudiant(request, response, "/evaluer_module");
+	    	    }
+	    	}
+	    }
 	}
 
 	private void gestionAdmin(HttpServletRequest request, HttpServletResponse response, String info) throws ServletException, IOException {
@@ -77,6 +162,7 @@ public class Servlet extends HttpServlet {
     	// si pas de session, redirige vers login
     	if (session==null || session.getAttribute("user")==null) {
             response.sendRedirect("login.jsp");
+            return;
     	}
     	
     	Admin user = (Admin) session.getAttribute("user");
@@ -92,9 +178,21 @@ public class Servlet extends HttpServlet {
 	    } else {
 	        switch (info) {
             case "/inscrire_etudiant":
+            	request.setAttribute("listeSpe", Specialite.lister());
                 request.getRequestDispatcher("/page_admin_inscrire_etudiant.jsp").forward(request, response);
                 break;
             case "/saisir_note":
+            	request.setAttribute("listeSpe", Specialite.lister());
+
+                // On regarde si l'admin a déjà choisi une spécialité
+                String idSpeStr = request.getParameter("idSpe");
+                if (idSpeStr != null && !idSpeStr.isEmpty()) {
+                    int idSpe = Integer.parseInt(idSpeStr);
+                    // On charge les listes filtrées
+                    request.setAttribute("listeEtu", Etudiant.listerParSpe(idSpe)); 
+                    request.setAttribute("listeMod", Module.listerParSpe(idSpe));
+                    request.setAttribute("idSpeChoisie", idSpe);
+                }
                 request.getRequestDispatcher("/page_admin_saisir_note.jsp").forward(request, response);
                 break;
             case "/liste_etudiants":
@@ -108,7 +206,8 @@ public class Servlet extends HttpServlet {
                 request.getRequestDispatcher("/page_admin_statistiques.jsp").forward(request, response);
                 break;
             case "/logout":
-                response.sendRedirect("logout.jsp");
+            	session.invalidate();	//detruit session
+                response.sendRedirect(request.getContextPath() + "/connexion");
                 break;
 	        }
 	    }
@@ -120,6 +219,7 @@ public class Servlet extends HttpServlet {
     	// si pas de session, redirige vers login
     	if (session==null || session.getAttribute("user")==null) {
             response.sendRedirect("login.jsp");
+            return;
     	}
     	
     	Enseignant user = (Enseignant) session.getAttribute("user");
@@ -142,7 +242,8 @@ public class Servlet extends HttpServlet {
                 request.getRequestDispatcher("/page_enseignant_evaluations.jsp").forward(request, response);
                 break;
             case "/logout":
-                response.sendRedirect("logout.jsp");
+            	session.invalidate();	//detruit session
+                response.sendRedirect(request.getContextPath() + "/connexion");
                 break;
             }
         }
@@ -154,6 +255,7 @@ public class Servlet extends HttpServlet {
     	// si pas de session, redirige vers login
     	if (session==null || session.getAttribute("user")==null) {
             response.sendRedirect("login.jsp");
+            return;
     	}
     	
     	Etudiant user = (Etudiant) session.getAttribute("user");
@@ -173,11 +275,12 @@ public class Servlet extends HttpServlet {
                 request.getRequestDispatcher("/page_etudiant_notes.jsp").forward(request, response);
                 break;
             case "/evaluer_module":
+            	request.setAttribute("listeMod", Module.listerParSpe(user.getIdSpe()));
                 request.getRequestDispatcher("/page_etudiant_evaluer.jsp").forward(request, response);
                 break;
             case "/logout":
             	session.invalidate();	//detruit session
-                response.sendRedirect("logout.jsp");
+                response.sendRedirect(request.getContextPath() + "/connexion");
                 break;
             }
         }

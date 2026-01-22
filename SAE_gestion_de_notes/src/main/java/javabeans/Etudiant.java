@@ -21,8 +21,14 @@ public class Etudiant extends Utilisateur {
 		setRole("etudiant");
 	}
 	
-	public Etudiant(int id, String nom, String prenom, String username, String password, String ine, int idSpe) {
-		super(id, nom, prenom, username, password, "etudiant");
+	public Etudiant(String nom, String prenom, String username, String password, String ine, int idSpe) {
+		super(); // Initialise le rôle à "etudiant"
+	    this.setNom(nom);
+	    this.setPrenom(prenom);
+	    this.setUsername(username);
+	    this.setPassword(password);
+	    this.ine = ine;
+	    this.idSpe = idSpe;
 		this.ine = ine;
 		this.idSpe = idSpe;
 	}
@@ -122,6 +128,35 @@ public class Etudiant extends Utilisateur {
 		return null;
 	}
 	
+	static public Etudiant trouverParIne(String ine) {
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT * FROM Utilisateur JOIN Etudiant USING(idUser) JOIN Specialite USING(idSpe) WHERE ine=?";
+		
+		// cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+			ps.setString(1, ine);
+			ResultSet rs = ps.executeQuery();
+			
+			// on cree un Etudiant
+			if (rs.next()) {
+				Etudiant etu = new Etudiant();
+				etu.setIdUser(rs.getInt("idUser"));
+                etu.setNom(rs.getString("nom"));
+                etu.setPrenom(rs.getString("prenom"));
+                etu.setUsername(rs.getString("username"));
+                etu.setPassword(rs.getString("password"));
+                etu.setIne(rs.getString("ine"));
+                etu.setIdSpe(rs.getInt("idSpe"));
+                etu.setSpe(new Specialite(rs.getInt("idSpe"), rs.getString("nomSpe"), rs.getString("annee")));
+                return etu;
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+	
 	static public ArrayList<Etudiant> listerEtudiants() {
 		ArrayList<Etudiant> listeEtu = new ArrayList<Etudiant>();
 		
@@ -133,6 +168,37 @@ public class Etudiant extends Utilisateur {
 		// cree Statement et exécute la requete
         try (Statement st = connexion.createStatement()) {
 			ResultSet rs = st.executeQuery(sql);
+			
+			// on cree un Etudiant
+			while (rs.next()) {
+				Etudiant etu = new Etudiant();
+				etu.setIdUser(rs.getInt("idUser"));
+                etu.setNom(rs.getString("nom"));
+                etu.setPrenom(rs.getString("prenom"));
+                etu.setUsername(rs.getString("username"));
+                etu.setPassword(rs.getString("password"));
+                etu.setIne(rs.getString("ine"));
+                etu.setIdSpe(rs.getInt("idSpe"));
+                etu.setSpe(new Specialite(rs.getInt("idSpe"), rs.getString("nomSpe"), rs.getString("annee")));
+                listeEtu.add(etu);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return listeEtu;
+	}
+	
+	static public ArrayList<Etudiant> listerParSpe(int idSpe) {
+		ArrayList<Etudiant> listeEtu = new ArrayList<Etudiant>();
+		
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT * FROM Utilisateur JOIN Etudiant USING(idUser) JOIN Specialite USING(idSpe) WHERE idSpe=?";
+		
+		// cree Statement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            ps.setInt(1, idSpe);
+            ResultSet rs = ps.executeQuery();
 			
 			// on cree un Etudiant
 			while (rs.next()) {

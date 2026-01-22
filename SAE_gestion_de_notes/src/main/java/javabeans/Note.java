@@ -37,7 +37,7 @@ public class Note {
 	public void setMod(Module mod) {this.mod = mod;}
 	
 	// operations CRUD : active record
-	public void insertNote() {
+	public void insert() {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
 		String sql = "INSERT INTO Note VALUES(?, ?, ?);";
@@ -53,7 +53,7 @@ public class Note {
 		}
 	}
 	
-	public void updateNote() {
+	public void update() {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
 		String sql = "UPDATE Note SET valeur=? WHERE idUser=? AND idMod=?;";
@@ -70,7 +70,7 @@ public class Note {
 		}
 	}
 	
-	public void deleteNote() {
+	public void delete() {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
 		String sql = "DELETE FROM Note WHERE idUser=? AND idMod=?;";

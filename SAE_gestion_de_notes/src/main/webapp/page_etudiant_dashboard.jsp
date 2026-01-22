@@ -389,9 +389,6 @@
         <a href="#" class="nav-item active">
             Accueil
         </a>
-        <a href="${pageContext.request.contextPath}/etudiant/mes_notes" class="nav-item">
-            Mes Notes
-        </a>
         <a href="${pageContext.request.contextPath}/etudiant/evaluer_module" class="nav-item">
             Évaluer
         </a>

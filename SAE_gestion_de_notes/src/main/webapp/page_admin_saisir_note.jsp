@@ -1,5 +1,12 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<!-- Importer bibliotheques -->
+<%@ page import="java.util.*" %>
+<%@ page import="javabeans.Specialite" %>
+<%@ page import="javabeans.Etudiant" %>
+<%@ page import="javabeans.Module" %>
+<%@ page import="javabeans.Admin" %>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -13,14 +20,15 @@
             padding: 0;
             box-sizing: border-box;
         }
-
-        body {
-            font-family: 'Inter', sans-serif;
+        
+    	body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
             background: #fafafa;
             display: flex;
             min-height: 100vh;
         }
-
+        
+		/* SIDEBAR */
         .sidebar {
             width: 260px;
             background: #ffffff;
@@ -28,11 +36,16 @@
             padding: 20px 0;
             position: fixed;
             height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #f3f4f6;
         }
 
         .logo {
-            padding: 0 20px 20px;
-            border-bottom: 1px solid #f3f4f6;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -48,10 +61,27 @@
             justify-content: center;
             color: white;
             font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
         }
 
         .nav-section {
+            flex: 1;
             padding: 20px 12px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #9ca3af;
+            margin: 16px 12px 8px;
         }
 
         .nav-item {
@@ -63,17 +93,59 @@
             border-radius: 6px;
             color: #6b7280;
             text-decoration: none;
+            transition: all 0.15s;
             font-size: 14px;
             font-weight: 500;
         }
 
         .nav-item:hover {
             background: #f9fafb;
+            color: #111827;
         }
 
         .nav-item.active {
             background: #eff6ff;
             color: #0ea5e9;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .user-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #9ca3af;
         }
 
         .main-content {
@@ -178,18 +250,56 @@
     </style>
 </head>
 <body>
+
+<!-- Recupere utilisateur (javabean) -->
+<%Admin u = (Admin) session.getAttribute("user");%>
 <div class="sidebar">
-    <div class="logo">
-        <div class="logo-icon">U</div>
-        <span style="font-weight: 700;">UPHF</span>
-    </div>
-    <div class="nav-section">
-        <a href="${pageContext.request.contextPath}/admin" class="nav-item">Dashboard</a>
-        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item">Étudiants</a>
-        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item active">Notes</a>
-        <a href="${pageContext.request.contextPath}/admin/logout" class="nav-item">Déconnexion</a>
-    </div>
-</div>
+	    <div class="sidebar-header">
+	        <div class="logo">
+	            <div class="logo-icon">U</div>
+	            <span class="logo-text">UPHF</span>
+	        </div>
+	    </div>
+	
+	    <div class="nav-section">
+	        <div class="nav-label">Principal</div>
+	        <a href="${pageContext.request.contextPath}/admin" class="nav-item active">
+	            Dashboard
+	        </a>
+	
+	        <div class="nav-label">Gestion</div>
+	        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item">
+	            Inscrire un étudiant
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item">
+	            Saisir une note
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="nav-item">
+	            Étudiants
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/modules" class="nav-item">
+	            Notes
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/statistiques" class="nav-item">
+	            Statistiques
+	        </a>
+	
+	        <div class="nav-label">Paramètres</div>
+	        <a href="${pageContext.request.contextPath}/admin/logout" class="nav-item">
+	            Déconnexion
+	        </a>
+	    </div>
+	
+	    <div class="sidebar-footer">
+	        <div class="user-card">
+	            <div class="user-avatar">AD</div>
+	            <div class="user-info">
+	                <h4><%= u.getPrenom()+" "+u.getNom()%></h4>
+	                <p>Administrateur</p>
+	            </div>
+	        </div>
+	    </div>
+	</div>
 
 <div class="main-content">
     <div class="header">
@@ -197,50 +307,84 @@
     </div>
 
     <div class="form-card">
-        <c:if test="${not empty param.success}">
-            <div class="alert alert-success">Note enregistrée avec succès !</div>
-        </c:if>
-
-        <c:if test="${not empty param.error}">
-            <div class="alert alert-error">Erreur lors de l'enregistrement.</div>
-        </c:if>
-
-        <form action="${pageContext.request.contextPath}/admin/saisir_note" method="POST">
-            <div class="form-group">
-                <label>Étudiant *</label>
-                <select name="etudiant_id" required>
-                    <option value="">Sélectionner un étudiant...</option>
-                    <c:forEach var="etu" items="${etudiants}">
-                        <option value="${etu.idUser}">
-                                ${etu.nom} ${etu.prenom} - ${etu.specialite.nomSpe}
-                        </option>
-                    </c:forEach>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Module *</label>
-                <select name="module_id" required>
-                    <option value="">Sélectionner un module...</option>
-                    <c:forEach var="mod" items="${modules}">
-                        <option value="${mod.idMod}">
-                                ${mod.codeMod} - ${mod.intituleMod} (S${mod.semestre})
-                        </option>
-                    </c:forEach>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Note (sur 20) *</label>
-                <input type="number" name="valeur" required
-                       min="0" max="20" step="0.01" placeholder="14.5">
-            </div>
-
-            <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #f3f4f6;">
-                <button type="submit" class="btn btn-primary">Enregistrer</button>
-                <a href="${pageContext.request.contextPath}/admin" class="btn btn-secondary">Annuler</a>
-            </div>
-        </form>
+    	<!-- Affichage succes ou erreur saisie note -->
+		<% if (request.getAttribute("msgSucces") != null) { %>
+		    <div class="alert alert-success"><%= request.getAttribute("msgSucces") %></div>
+		<% } %>
+		<% if (request.getAttribute("msgErreur") != null) { %>
+		    <div class="alert alert-error"><%= request.getAttribute("msgErreur") %></div>
+		<% } %>
+		
+		<form method="GET" action="">
+	        <div class="form-group">
+	            <label>Choisir la Spécialité :</label>
+	            <!-- Quand on change la spé, le formulaire s'envoie tout seul -->
+	            <select name="idSpe" onchange="this.form.submit()">
+	                <option value="">-- Sélectionner --</option>
+	                <% for(Specialite s : (ArrayList<Specialite>)request.getAttribute("listeSpe")) { %>
+	                    <option value="<%= s.getIdSpe() %>" 
+	                        <%= (request.getAttribute("idSpeChoisie") != null && (int)request.getAttribute("idSpeChoisie") == s.getIdSpe()) ? "selected" : "" %>>
+	                        <%= s.getNom() %>
+	                    </option>
+	                <% } %>
+	            </select>
+	        </div>
+	    </form>
+	    
+	    <!-- Le reste du formulaire ne s'affiche QUE si une spé est choisie -->
+    	<% if (request.getAttribute("idSpeChoisie") != null) { %>
+	        <form action="${pageContext.request.contextPath}/admin/saisir_note" method="POST">
+	            <div class="form-group">
+	                <label>Module *</label>
+	                <select name="idMod" required>
+	                    <option value="" disabled selected>Sélectionner un module...</option>
+	                    <% 
+			                ArrayList<Module> listeMod = (ArrayList<Module>) request.getAttribute("listeMod");
+			                if (listeMod != null) {
+			                    for (Module mod : listeMod) {
+			            %>
+					                <option value="<%= mod.getIdMod() %>">
+					                    <%= mod.getNomMod() %>
+					                </option>
+			            <% 
+			                    }
+			                } 
+			            %>
+	                </select>
+	            </div>
+	            
+	            <div class="form-group">
+			        <label>Rechercher l'étudiant (Nom/Prénom/INE) *</label>
+			        <!-- L'input où on tape le nom -->
+			        <input list="listeEtu" name="etudiantComplet" id="etudiant_input" 
+			               placeholder="Commencez à taper le nom..." autocomplete="off" required>
+			        
+			        <!-- La liste cachée qui filtre automatiquement -->
+			        <datalist id="listeEtu">
+			            <% 
+			                ArrayList<Etudiant> etus = (ArrayList<Etudiant>) request.getAttribute("listeEtu");
+			                if (etus != null) {
+			                    for (Etudiant e : etus) {
+			            %>
+			                		<option value="<%= e.getNom() %> <%= e.getPrenom() %> - INE: <%= e.getIne() %>">
+			            <% 		}
+			                } 
+			            %>
+			        </datalist>
+			    </div>
+	
+	            <div class="form-group">
+	                <label>Note (sur 20) *</label>
+	                <input type="number" name="valeur" required
+	                       min="0" max="20" step="0.01" placeholder="14.5">
+	            </div>
+	
+	            <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #f3f4f6;">
+	                <button type="submit" class="btn btn-primary">Enregistrer</button>
+	                <a href="${pageContext.request.contextPath}/admin" class="btn btn-secondary">Annuler</a>
+	            </div>
+	        </form>
+	   	<% } %>
     </div>
 </div>
 </body>

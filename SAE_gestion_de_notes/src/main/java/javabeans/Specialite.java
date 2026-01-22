@@ -81,7 +81,7 @@ public class Specialite {
 	}
 	
 	// methodes specifiques
-	static public ArrayList<Specialite> toutTrouver() {
+	static public ArrayList<Specialite> lister() {
 		ArrayList<Specialite> listeSpe = new ArrayList<Specialite>();
 		
 		// Recupere connexion bdd
