@@ -496,7 +496,6 @@
 				</tr>
 			</thead>
 			<tbody>
-				<%="" %>
 				<%if (listeNotes.size()==0) {%>
 					<td colspan="4" style="text-align:center;"><%="Aucune note disponible" %></td>
 				<%} else { %>
