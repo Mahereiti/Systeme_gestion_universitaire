@@ -1,11 +1,11 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscrire un étudiant - UPHF</title>
+    <title>Saisir une note - UPHF</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -15,7 +15,7 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            font-family: 'Inter', sans-serif;
             background: #fafafa;
             display: flex;
             min-height: 100vh;
@@ -48,13 +48,6 @@
             justify-content: center;
             color: white;
             font-weight: 700;
-            font-size: 18px;
-        }
-
-        .logo-text {
-            font-size: 18px;
-            font-weight: 700;
-            color: #0f172a;
         }
 
         .nav-section {
@@ -70,14 +63,12 @@
             border-radius: 6px;
             color: #6b7280;
             text-decoration: none;
-            transition: all 0.15s;
             font-size: 14px;
             font-weight: 500;
         }
 
         .nav-item:hover {
             background: #f9fafb;
-            color: #111827;
         }
 
         .nav-item.active {
@@ -91,28 +82,11 @@
             padding: 24px;
         }
 
-        .header {
-            margin-bottom: 24px;
-        }
-
-        .breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            color: #6b7280;
-            margin-bottom: 8px;
-        }
-
-        .breadcrumb a {
-            color: #0ea5e9;
-            text-decoration: none;
-        }
-
         .header h1 {
             font-size: 24px;
             font-weight: 700;
             color: #0f172a;
+            margin-bottom: 24px;
         }
 
         .form-card {
@@ -142,13 +116,6 @@
             border: 1px solid #fecaca;
         }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
         .form-group {
             margin-bottom: 20px;
         }
@@ -161,10 +128,6 @@
             font-size: 14px;
         }
 
-        .form-group label span {
-            color: #dc2626;
-        }
-
         .form-group input,
         .form-group select {
             width: 100%;
@@ -173,7 +136,6 @@
             border-radius: 6px;
             font-size: 14px;
             font-family: inherit;
-            transition: all 0.15s;
         }
 
         .form-group input:focus,
@@ -183,27 +145,12 @@
             box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
         }
 
-        .form-help {
-            font-size: 12px;
-            color: #6b7280;
-            margin-top: 4px;
-        }
-
-        .form-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 32px;
-            padding-top: 24px;
-            border-top: 1px solid #f3f4f6;
-        }
-
         .btn {
             padding: 10px 20px;
             border-radius: 6px;
             font-size: 14px;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.15s;
             border: none;
             text-decoration: none;
             display: inline-block;
@@ -221,24 +168,12 @@
         .btn-secondary {
             background: #f3f4f6;
             color: #374151;
-        }
-
-        .btn-secondary:hover {
-            background: #e5e7eb;
+            margin-left: 12px;
         }
 
         @media (max-width: 768px) {
-            .sidebar {
-                display: none;
-            }
-
-            .main-content {
-                margin-left: 0;
-            }
-
-            .form-row {
-                grid-template-columns: 1fr;
-            }
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
         }
     </style>
 </head>
@@ -246,128 +181,67 @@
 <div class="sidebar">
     <div class="logo">
         <div class="logo-icon">U</div>
-        <span class="logo-text">UPHF</span>
+        <span style="font-weight: 700;">UPHF</span>
     </div>
-
     <div class="nav-section">
-        <a href="${pageContext.request.contextPath}/admin" class="nav-item">
-            Dashboard
-        </a>
-        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item active">
-            Étudiants
-        </a>
-        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item">
-            Notes
-        </a>
-        <a href="${pageContext.request.contextPath}/admin/modules" class="nav-item">
-            Modules
-        </a>
+        <a href="${pageContext.request.contextPath}/admin" class="nav-item">Dashboard</a>
+        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item">Étudiants</a>
+        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item active">Notes</a>
+        <a href="${pageContext.request.contextPath}/admin/logout" class="nav-item">Déconnexion</a>
     </div>
 </div>
 
 <div class="main-content">
     <div class="header">
-        <div class="breadcrumb">
-            <a href="${pageContext.request.contextPath}/admin">Dashboard</a>
-            <span>/</span>
-            <span>Inscrire un étudiant</span>
-        </div>
-        <h1>Inscrire un étudiant</h1>
+        <h1>Saisir une note</h1>
     </div>
 
     <div class="form-card">
-        <div class="alert alert-success" style="display: none;" id="successAlert">
-            Étudiant inscrit avec succès !
-        </div>
+        <c:if test="${not empty param.success}">
+            <div class="alert alert-success">Note enregistrée avec succès !</div>
+        </c:if>
 
-        <div class="alert alert-error" style="display: none;" id="errorAlert">
-            Erreur lors de l'inscription. Vérifiez les informations.
-        </div>
+        <c:if test="${not empty param.error}">
+            <div class="alert alert-error">Erreur lors de l'enregistrement.</div>
+        </c:if>
 
-        <form action="admin" method="POST">
-            <input type="hidden" name="action" value="inscrire_etudiant">
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Nom <span>*</span></label>
-                    <input type="text" name="nom" required placeholder="Dupont">
-                </div>
-
-                <div class="form-group">
-                    <label>Prénom <span>*</span></label>
-                    <input type="text" name="prenom" required placeholder="Jean">
-                </div>
+        <form action="${pageContext.request.contextPath}/admin/saisir_note" method="POST">
+            <div class="form-group">
+                <label>Étudiant *</label>
+                <select name="etudiant_id" required>
+                    <option value="">Sélectionner un étudiant...</option>
+                    <c:forEach var="etu" items="${etudiants}">
+                        <option value="${etu.idUser}">
+                                ${etu.nom} ${etu.prenom} - ${etu.specialite.nomSpe}
+                        </option>
+                    </c:forEach>
+                </select>
             </div>
 
             <div class="form-group">
-                <label>Numéro INE <span>*</span></label>
-                <input type="text" name="ine" required
-                       pattern="[0-9]{11}"
-                       maxlength="11"
-                       placeholder="12345678901">
-                <p class="form-help">11 chiffres - Identifiant National Étudiant</p>
+                <label>Module *</label>
+                <select name="module_id" required>
+                    <option value="">Sélectionner un module...</option>
+                    <c:forEach var="mod" items="${modules}">
+                        <option value="${mod.idMod}">
+                                ${mod.codeMod} - ${mod.intituleMod} (S${mod.semestre})
+                        </option>
+                    </c:forEach>
+                </select>
             </div>
 
             <div class="form-group">
-                <label>Adresse email <span>*</span></label>
-                <input type="email" name="email" required placeholder="jean.dupont@uphf.fr">
-                <p class="form-help">L'email sera utilisé pour la connexion</p>
+                <label>Note (sur 20) *</label>
+                <input type="number" name="valeur" required
+                       min="0" max="20" step="0.01" placeholder="14.5">
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Spécialité <span>*</span></label>
-                    <select name="specialite_id" required>
-                        <option value="">Sélectionner...</option>
-                        <option value="1">Informatique</option>
-                        <option value="2">Mathématiques</option>
-                        <option value="3">Physique</option>
-                        <option value="4">Chimie</option>
-                        <option value="5">Biologie</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Niveau <span>*</span></label>
-                    <select name="niveau" required>
-                        <option value="">Sélectionner...</option>
-                        <option value="L1">Licence 1</option>
-                        <option value="L2">Licence 2</option>
-                        <option value="L3">Licence 3</option>
-                        <option value="M1">Master 1</option>
-                        <option value="M2">Master 2</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label>Mot de passe initial <span>*</span></label>
-                <input type="password" name="password" required
-                       value="123"
-                       minlength="3">
-                <p class="form-help">L'étudiant pourra le modifier après connexion</p>
-            </div>
-
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">
-                    Inscrire l'étudiant
-                </button>
-                <a href="${pageContext.request.contextPath}/admin" class="btn btn-secondary">
-                    Annuler
-                </a>
+            <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #f3f4f6;">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a href="${pageContext.request.contextPath}/admin" class="btn btn-secondary">Annuler</a>
             </div>
         </form>
     </div>
 </div>
-
-<script>
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('success') === '1') {
-        document.getElementById('successAlert').style.display = 'block';
-    }
-    if (params.get('error') === '1') {
-        document.getElementById('errorAlert').style.display = 'block';
-    }
-</script>
 </body>
 </html>
