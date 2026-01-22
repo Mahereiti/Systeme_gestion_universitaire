@@ -1,14 +1,10 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="java.util.List" %>
-<%@ page import="javabeans.Specialite" %>
-<%
-    // Récupérer les spécialités depuis la BDD
-    List<Specialite> specialites = (List<Specialite>) request.getAttribute("specialites");
-%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscrire un étudiant - UPHF</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -196,10 +192,10 @@
         <span style="font-weight: 700;">UPHF</span>
     </div>
     <div class="nav-section">
-        <a href="Servlet?action=dashboard_admin" class="nav-item">Dashboard</a>
-        <a href="Servlet?action=inscrire_etudiant" class="nav-item active">Étudiants</a>
-        <a href="Servlet?action=saisir_note" class="nav-item">Notes</a>
-        <a href="Servlet?action=logout" class="nav-item">Déconnexion</a>
+        <a href="${pageContext.request.contextPath}/admin" class="nav-item">Dashboard</a>
+        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item active">Étudiants</a>
+        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item">Notes</a>
+        <a href="${pageContext.request.contextPath}/admin/logout" class="nav-item">Déconnexion</a>
     </div>
 </div>
 
@@ -209,17 +205,15 @@
     </div>
 
     <div class="form-card">
-        <% if (request.getParameter("success") != null) { %>
-        <div class="alert alert-success">Étudiant inscrit avec succès !</div>
-        <% } %>
+        <c:if test="${not empty param.success}">
+            <div class="alert alert-success">Étudiant inscrit avec succès !</div>
+        </c:if>
 
-        <% if (request.getParameter("error") != null) { %>
-        <div class="alert alert-error">Erreur lors de l'inscription.</div>
-        <% } %>
+        <c:if test="${not empty param.error}">
+            <div class="alert alert-error">Erreur lors de l'inscription.</div>
+        </c:if>
 
-        <form action="Servlet" method="POST">
-            <input type="hidden" name="action" value="inscrire_etudiant">
-
+        <form action="${pageContext.request.contextPath}/admin/inscrire_etudiant" method="POST">
             <div class="form-row">
                 <div class="form-group">
                     <label>Nom *</label>
@@ -245,11 +239,9 @@
                 <label>Spécialité *</label>
                 <select name="specialite_id" required>
                     <option value="">Sélectionner...</option>
-                    <% if (specialites != null) {
-                        for (Specialite spe : specialites) { %>
-                    <option value="<%= spe.getIdSpe() %>"><%= spe.getNom() %></option>
-                    <%  }
-                    } %>
+                    <c:forEach var="spe" items="${specialites}">
+                        <option value="${spe.idSpe}">${spe.nomSpe}</option>
+                    </c:forEach>
                 </select>
             </div>
 
@@ -260,7 +252,7 @@
 
             <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #f3f4f6;">
                 <button type="submit" class="btn btn-primary">Inscrire</button>
-                <a href="Servlet?action=dashboard_admin" class="btn btn-secondary">Annuler</a>
+                <a href="${pageContext.request.contextPath}/admin" class="btn btn-secondary">Annuler</a>
             </div>
         </form>
     </div>
