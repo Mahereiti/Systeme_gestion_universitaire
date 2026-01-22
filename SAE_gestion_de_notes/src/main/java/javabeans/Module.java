@@ -140,4 +140,22 @@ public class Module {
 		}
 		return listeMod;
 	}
+
+	static public int compterMod() {		
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT COUNT(*) AS total FROM Module";
+		
+		// cree Statement et exécute la requete
+        try (Statement st = connexion.createStatement()) {
+			ResultSet rs = st.executeQuery(sql);
+			
+			if (rs.next()) {
+				return rs.getInt("total");
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return 0;
+	}
 }

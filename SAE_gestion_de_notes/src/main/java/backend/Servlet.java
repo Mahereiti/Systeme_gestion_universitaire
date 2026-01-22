@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import javabeans.*;
+import javabeans.Module;
 
 import java.io.IOException;
 
@@ -71,8 +72,22 @@ public class Servlet extends HttpServlet {
 	}
 
 	private void gestionAdmin(HttpServletRequest request, HttpServletResponse response, String info) throws ServletException, IOException {
+		HttpSession session = request.getSession(false);	// recupere la session existante
+    	
+    	// si pas de session, redirige vers login
+    	if (session==null || session.getAttribute("user")==null) {
+            response.sendRedirect("login.jsp");
+    	}
+    	
+    	Admin user = (Admin) session.getAttribute("user");
+		
 		// redirige l'admin vers ses différentes pages (selon l'action réalisée)
 	    if (info == null || info.equals("/")) {
+	    	request.setAttribute("nbEtu", Etudiant.compterEtudiants());
+	    	request.setAttribute("nbEns", Enseignant.compterEnseignants());
+	    	request.setAttribute("nbMod", Module.compterMod());
+	    	request.setAttribute("nbNotes", Note.compterNotes());
+	    	request.setAttribute("listeStats", Admin.getStatsDashboard());
 	        request.getRequestDispatcher("/page_admin_dashboard.jsp").forward(request, response);
 	    } else {
 	        switch (info) {
@@ -83,7 +98,7 @@ public class Servlet extends HttpServlet {
                 request.getRequestDispatcher("/page_admin_saisir_note.jsp").forward(request, response);
                 break;
             case "/liste_etudiants":
-            	request.setAttribute("listeEtu", Admin.listerEtudiants());
+            	request.setAttribute("listeEtu", Etudiant.listerEtudiants());
                 request.getRequestDispatcher("/page_admin_liste_etudiants.jsp").forward(request, response);
             	break;
             case "/modules":
@@ -107,7 +122,7 @@ public class Servlet extends HttpServlet {
             response.sendRedirect("login.jsp");
     	}
     	
-    	Utilisateur user = (Utilisateur) session.getAttribute("user");
+    	Enseignant user = (Enseignant) session.getAttribute("user");
     	
     	// redirige l'enseignant vers ses différentes pages (selon l'action réalisée)
         if (info == null || info.equals("/")) {

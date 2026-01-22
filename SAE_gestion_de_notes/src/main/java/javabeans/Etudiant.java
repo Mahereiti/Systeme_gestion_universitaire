@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
 
 import backend.DbConnect;
 
@@ -118,6 +120,55 @@ public class Etudiant extends Utilisateur {
 			e.printStackTrace();
 		}
 		return null;
+	}
+	
+	static public ArrayList<Etudiant> listerEtudiants() {
+		ArrayList<Etudiant> listeEtu = new ArrayList<Etudiant>();
+		
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT * FROM Utilisateur JOIN Etudiant USING(idUser)"
+				+ "JOIN Specialite USING(idSpe)";
+		
+		// cree Statement et exécute la requete
+        try (Statement st = connexion.createStatement()) {
+			ResultSet rs = st.executeQuery(sql);
+			
+			// on cree un Etudiant
+			while (rs.next()) {
+				Etudiant etu = new Etudiant();
+				etu.setIdUser(rs.getInt("idUser"));
+                etu.setNom(rs.getString("nom"));
+                etu.setPrenom(rs.getString("prenom"));
+                etu.setUsername(rs.getString("username"));
+                etu.setPassword(rs.getString("password"));
+                etu.setIne(rs.getString("ine"));
+                etu.setIdSpe(rs.getInt("idSpe"));
+                etu.setSpe(new Specialite(rs.getInt("idSpe"), rs.getString("nomSpe"), rs.getString("annee")));
+                listeEtu.add(etu);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return listeEtu;
+	}
+	
+	static public int compterEtudiants() {		
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT COUNT(*) AS total FROM Etudiant";
+		
+		// cree Statement et exécute la requete
+        try (Statement st = connexion.createStatement()) {
+			ResultSet rs = st.executeQuery(sql);
+			
+			if (rs.next()) {
+				return rs.getInt("total");
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return 0;
 	}
 	
 	static public String getClassement(int idUser, int idSpe) {

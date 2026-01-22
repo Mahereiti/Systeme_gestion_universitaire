@@ -1,5 +1,10 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+
+<!-- Importer bibliotheques -->
+<%@ page import="java.util.*" %>
+<%@ page import="javabeans.Admin" %>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -344,6 +349,81 @@
             background: #fafafa;
         }
 
+/* TABLE CARD & HEADER */
+.table-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: #f9fafb;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* ACCORDION LOGIC */
+.spe-group {
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.row-spe {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: #f8fafc;
+    color: #0ea5e9;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none; /* Cache la flèche native */
+}
+
+.row-spe::-webkit-details-marker { display: none; } /* Safari */
+
+.row-spe:hover { background: #f1f5f9; }
+
+/* DATA ROWS */
+.row-data {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px 12px 50px; /* Décalage pour hiérarchie */
+    border-top: 1px solid #f3f4f6;
+    font-size: 14px;
+    color: #374151;
+}
+
+.col-nb {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* PETITE ANIMATION CHEVRON */
+.chevron {
+    font-size: 10px;
+    transition: transform 0.2s;
+    color: #9ca3af;
+}
+
+.spe-group[open] .chevron {
+    transform: rotate(180deg);
+}
+
+.no-data {
+    padding: 30px;
+    text-align: center;
+    color: #9ca3af;
+    font-style: italic;
+}
+
         .badge {
             display: inline-block;
             padding: 4px 10px;
@@ -381,9 +461,43 @@
                 grid-template-columns: 1fr;
             }
         }
+        
+        /* Style pour que le summary se comporte comme une ligne de tableau */
+		summary {
+		    display: flex;
+		    justify-content: space-between; /* Pousse le nom à gauche et le nombre à droite */
+		    padding: 10px;
+		    border-bottom: 1px solid #eee;
+		    cursor: pointer;
+		    list-style: none; /* Enlève la petite flèche par défaut si tu veux mettre la tienne */
+		}
+		
+		.table-header {
+		    display: flex;
+		    justify-content: space-between;
+		    font-weight: bold;
+		    background-color: #f8f9fa;
+		    padding: 10px;
+		    border-bottom: 2px solid #ddd;
+		}
+		
+		.module-item {
+		    display: flex;
+		    justify-content: space-between;
+		    padding: 8px 10px 8px 50px; /* Décalage vers la droite pour l'effet hiérarchique */
+		    background-color: #fafafa;
+		    border-bottom: 1px solid #eee;
+		}
+		
+		.year-group summary {
+		    padding-left: 30px; /* Décalage pour l'année */
+		    background-color: #fcfcfc;
+		}
     </style>
 </head>
 <body>
+	<!-- Recupere utilisateur (javabean) -->
+	<%Admin u = (Admin) session.getAttribute("user");%>
 	<div class="sidebar">
 	    <div class="sidebar-header">
 	        <div class="logo">
@@ -422,7 +536,7 @@
 	        <div class="user-card">
 	            <div class="user-avatar">AD</div>
 	            <div class="user-info">
-	                <h4>Admin UPHF</h4>
+	                <h4><%= u.getPrenom()+" "+u.getNom()%></h4>
 	                <p>Administrateur</p>
 	            </div>
 	        </div>
@@ -443,33 +557,29 @@
 	        <div class="stat-card">
 	            <div class="stat-header">
 	                <span class="stat-label">Étudiants</span>
-	                <span class="stat-badge">+12%</span>
 	            </div>
-	            <div class="stat-value">2,468</div>
+	            <div class="stat-value"><%=request.getAttribute("nbEtu") %></div>
 	        </div>
 	
 	        <div class="stat-card">
 	            <div class="stat-header">
 	                <span class="stat-label">Enseignants</span>
-	                <span class="stat-badge">+3%</span>
 	            </div>
-	            <div class="stat-value">245</div>
+	            <div class="stat-value"><%=request.getAttribute("nbEns") %></div>
 	        </div>
 	
 	        <div class="stat-card">
 	            <div class="stat-header">
 	                <span class="stat-label">Modules</span>
-	                <span class="stat-badge">+8%</span>
 	            </div>
-	            <div class="stat-value">128</div>
+	            <div class="stat-value"><%=request.getAttribute("nbMod") %></div>
 	        </div>
 	
 	        <div class="stat-card">
 	            <div class="stat-header">
 	                <span class="stat-label">Notes saisies</span>
-	                <span class="stat-badge">+15%</span>
 	            </div>
-	            <div class="stat-value">8,542</div>
+	            <div class="stat-value"><%=request.getAttribute("nbNotes") %></div>
 	        </div>
 	    </div>
 	
@@ -499,47 +609,56 @@
 	            <p class="action-desc">Consulter et gérer tous les étudiants inscrits</p>
 	        </a>
 	    </div>
-	
-	    <div class="table-card">
-	        <div class="table-header">
-	            <h3 class="table-title">Dernières inscriptions</h3>
-	            <button class="btn btn-primary">Voir tout</button>
-	        </div>
-	        <table>
-	            <thead>
-	            <tr>
-	                <th>Nom</th>
-	                <th>Email</th>
-	                <th>Spécialité</th>
-	                <th>Statut</th>
-	                <th>Date</th>
-	            </tr>
-	            </thead>
-	            <tbody>
-	            <tr>
-	                <td>Jean Dupont</td>
-	                <td>jean.dupont@uphf.fr</td>
-	                <td>Informatique L3</td>
-	                <td><span class="badge active">Actif</span></td>
-	                <td>15/01/2026</td>
-	            </tr>
-	            <tr>
-	                <td>Marie Martin</td>
-	                <td>marie.martin@uphf.fr</td>
-	                <td>Mathématiques L2</td>
-	                <td><span class="badge active">Actif</span></td>
-	                <td>14/01/2026</td>
-	            </tr>
-	            <tr>
-	                <td>Pierre Bernard</td>
-	                <td>pierre.bernard@uphf.fr</td>
-	                <td>Informatique L1</td>
-	                <td><span class="badge active">Actif</span></td>
-	                <td>13/01/2026</td>
-	            </tr>
-	            </tbody>
-	        </table>
-	    </div>
+		
+		
+		<!-- Recupere utilisateur (javabean) -->
+		<%
+		List<Map<String, Object>> listeStats = (List<Map<String, Object>>) request.getAttribute("listeStats");
+		%>
+		
+		<div class="table-card">
+		    <div class="table-header">
+		        <span>Spécialité / Année</span>
+		        <span>Nombre d'étudiants</span>
+		    </div>
+		
+		    <% 
+		    if (listeStats == null || listeStats.isEmpty()) { 
+		    %>
+		        <div class="no-data">Aucune donnée disponible</div>
+		    <% 
+		    } else {
+		        String derniereSpe = "";
+		        boolean first = true;
+		        for (Map<String, Object> stat : listeStats) {
+		            String spe = (String) stat.get("nomSpe");
+		            
+		            if (!spe.equals(derniereSpe)) {
+		                if (!first) { out.print("</div></details>"); } // Ferme le précédent
+		                first = false;
+		    %>
+		                <details class="spe-group" open>
+		                    <summary class="row-spe">
+		                        <span><%= spe %></span>
+		                        <span class="chevron">▼</span>
+		                    </summary>
+		                    <div class="spe-content">
+		    <% 
+		                derniereSpe = spe;
+		            } 
+		    %>
+		                <div class="row-data">
+		                    <span class="col-annee">Année <%= stat.get("annee") %></span>
+		                    <span class="col-nb"><%= stat.get("nbEtu") %> étudiants</span>
+		                </div>
+		    <% 
+		        }
+		        out.print("</div></details>"); // Ferme le dernier
+		    } 
+		    %>
+		</div>
+		
+		
 	</div>
 	</body>
 </html>

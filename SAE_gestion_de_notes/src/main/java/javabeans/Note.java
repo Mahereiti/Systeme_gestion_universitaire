@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 
 import backend.DbConnect;
@@ -165,5 +166,23 @@ public class Note {
         	e.printStackTrace(); 
         }
         return 0;
+	}
+
+	static public int compterNotes() {		
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT COUNT(*) AS total FROM Note";
+		
+		// cree Statement et exécute la requete
+        try (Statement st = connexion.createStatement()) {
+			ResultSet rs = st.executeQuery(sql);
+			
+			if (rs.next()) {
+				return rs.getInt("total");
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return 0;
 	}
 }
