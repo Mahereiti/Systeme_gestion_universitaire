@@ -32,7 +32,7 @@ public class Specialite {
 	public void insert() {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "INSERT INTO Specialite(nom) VALUES(?)";
+		String sql = "INSERT INTO Specialite(nomSpe) VALUES(?)";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -52,7 +52,7 @@ public class Specialite {
 	public void update() {		
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "UPDATE Specialite SET nom=? WHERE idSpe=?";
+		String sql = "UPDATE Specialite SET nomSpe=? WHERE idSpe=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
@@ -93,7 +93,7 @@ public class Specialite {
 			ResultSet rs = st.executeQuery(sql);
 			
 			while (rs.next()) {
-				listeSpe.add(new Specialite(rs.getInt("idSpe"), rs.getString("nom"), rs.getString("annee")));
+				listeSpe.add(new Specialite(rs.getInt("idSpe"), rs.getString("nomSpe"), rs.getString("annee")));
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();

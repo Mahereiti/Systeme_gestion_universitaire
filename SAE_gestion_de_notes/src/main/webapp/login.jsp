@@ -116,7 +116,6 @@
             border-radius: 8px;
             margin-bottom: 24px;
             font-size: 14px;
-            display: <%= request.getParameter("error") != null ? "block" : "none" %>;
         }
 
         .form-group {
@@ -196,9 +195,12 @@
                 <p>Accédez à votre espace</p>
             </div>
 
-            <div class="error-box">
-                Identifiants incorrects. Veuillez réessayer.
-            </div>
+           
+         	<% if (request.getAttribute("msgErreur")!=null) {%>
+              	<div class="error-box">
+					<%= request.getAttribute("msgErreur") %>
+	            </div>
+			<%} %>
 
             <form action="connexion" method="POST">
                 <input type="hidden" name="action" value="login">
@@ -214,9 +216,6 @@
                     <input type="password" id="password" name="password"
                            placeholder="Votre mot de passe" required>
                 </div>
-                <% if (request.getAttribute("msgErreur")!=null) {%>
-					<%= request.getAttribute("msgErreur") %>
-				<%} %>
 				<br>
                 <button type="submit" class="btn-submit">
                     Se connecter

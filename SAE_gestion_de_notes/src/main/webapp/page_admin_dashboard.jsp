@@ -400,7 +400,7 @@
 	
 	        <div class="nav-label">Gestion</div>
 	        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item">
-	            Ãtudiants
+	            Étudiants
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item">
 	            Notes
@@ -412,9 +412,9 @@
 	            Statistiques
 	        </a>
 	
-	        <div class="nav-label">ParamÃ¨tres</div>
+	        <div class="nav-label">Paramètres</div>
 	        <a href="${pageContext.request.contextPath}/admin/logout" class="nav-item">
-	            DÃ©connexion
+	            Déconnexion
 	        </a>
 	    </div>
 	
@@ -442,7 +442,7 @@
 	    <div class="stats-grid">
 	        <div class="stat-card">
 	            <div class="stat-header">
-	                <span class="stat-label">Ãtudiants</span>
+	                <span class="stat-label">Étudiants</span>
 	                <span class="stat-badge">+12%</span>
 	            </div>
 	            <div class="stat-value">2,468</div>
@@ -479,8 +479,8 @@
 	            <div class="action-header">
 	                <div class="action-icon">ð¤</div>
 	            </div>
-	            <div class="action-title">Inscrire un Ã©tudiant</div>
-	            <p class="action-desc">Créer un nouveau profil Ã©tudiant et l'assigner Ã  une spÃ©cialitÃ©</p>
+	            <div class="action-title">Inscrire un étudiant</div>
+	            <p class="action-desc">Créer un nouveau profil étudiant et l'assigner à une spécialité</p>
 	        </a>
 	
 	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="action-card">
@@ -488,21 +488,21 @@
 	                <div class="action-icon">ð</div>
 	            </div>
 	            <div class="action-title">Saisir une note</div>
-	            <p class="action-desc">Enregistrer les résultats d'un Ã©tudiant pour un module</p>
+	            <p class="action-desc">Enregistrer les résultats d'un étudiant pour un module</p>
 	        </a>
 	
 	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="action-card">
 	            <div class="action-header">
 	                <div class="action-icon">ð</div>
 	            </div>
-	            <div class="action-title">Liste des Ã©tudiants</div>
-	            <p class="action-desc">Consulter et gÃ©rer tous les Ã©tudiants inscrits</p>
+	            <div class="action-title">Liste des étudiants</div>
+	            <p class="action-desc">Consulter et gérer tous les étudiants inscrits</p>
 	        </a>
 	    </div>
 	
 	    <div class="table-card">
 	        <div class="table-header">
-	            <h3 class="table-title">DerniÃ¨res inscriptions</h3>
+	            <h3 class="table-title">Dernières inscriptions</h3>
 	            <button class="btn btn-primary">Voir tout</button>
 	        </div>
 	        <table>
@@ -510,7 +510,7 @@
 	            <tr>
 	                <th>Nom</th>
 	                <th>Email</th>
-	                <th>SpÃ©cialitÃ©</th>
+	                <th>Spécialité</th>
 	                <th>Statut</th>
 	                <th>Date</th>
 	            </tr>
@@ -526,7 +526,7 @@
 	            <tr>
 	                <td>Marie Martin</td>
 	                <td>marie.martin@uphf.fr</td>
-	                <td>MathÃ©matiques L2</td>
+	                <td>Mathématiques L2</td>
 	                <td><span class="badge active">Actif</span></td>
 	                <td>14/01/2026</td>
 	            </tr>

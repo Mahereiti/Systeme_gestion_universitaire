@@ -29,7 +29,7 @@ public class Servlet extends HttpServlet {
 		// redirection des pages
 		switch (path) {
         case "/connexion":
-            response.sendRedirect("login.jsp");
+			request.getRequestDispatcher("login.jsp").forward(request, response);
             break;
         case "/admin":
             gestionAdmin(request, response, info);
@@ -66,7 +66,7 @@ public class Servlet extends HttpServlet {
 			} else response.sendRedirect("etudiant");
 		} else {
 			request.setAttribute("msgErreur", "Identifiants incorrects");
-            response.sendRedirect("login.jsp");
+			request.getRequestDispatcher("login.jsp").forward(request, response);
 		}
 	}
 
