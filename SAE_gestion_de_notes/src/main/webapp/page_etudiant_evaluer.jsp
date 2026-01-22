@@ -14,205 +14,48 @@
     <title>Évaluer un module - UPHF</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fafafa; display: flex; min-height: 100vh; }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #fafafa;
-            display: flex;
-            min-height: 100vh;
-        }
+        /* Sidebar Styles */
+        .sidebar { width: 260px; background: #ffffff; border-right: 1px solid #e5e7eb; padding: 20px 0; position: fixed; height: 100vh; }
+        .logo { padding: 0 20px 20px; border-bottom: 1px solid #f3f4f6; display: flex; align-items: center; gap: 10px; }
+        .logo-icon { width: 36px; height: 36px; background: #0ea5e9; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+        .nav-section { padding: 20px 12px; }
+        .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 2px; border-radius: 6px; color: #6b7280; text-decoration: none; font-size: 14px; font-weight: 500; }
+        .nav-item:hover { background: #f9fafb; }
+        .nav-item.active { background: #eff6ff; color: #0ea5e9; }
 
-        .sidebar {
-            width: 260px;
-            background: #ffffff;
-            border-right: 1px solid #e5e7eb;
-            padding: 20px 0;
-            position: fixed;
-            height: 100vh;
-        }
+        /* Main Content Styles */
+        .main-content { margin-left: 260px; flex: 1; padding: 24px; }
+        .header h1 { font-size: 24px; font-weight: 700; color: #0f172a; margin-bottom: 24px; }
+        .form-card { background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 32px; max-width: 700px; }
 
-        .logo {
-            padding: 0 20px 20px;
-            border-bottom: 1px solid #f3f4f6;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+        /* Alert Styles */
+        .alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; }
+        .alert-success { background: #dcfce7; color: #16a34a; border: 1px solid #86efac; }
 
-        .logo-icon {
-            width: 36px;
-            height: 36px;
-            background: #0ea5e9;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 700;
-        }
+        /* Form Elements */
+        .form-group { margin-bottom: 28px; }
+        .form-group label { display: block; font-weight: 600; color: #0f172a; margin-bottom: 12px; font-size: 15px; }
+        .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; font-family: inherit; }
 
-        .nav-section {
-            padding: 20px 12px;
-        }
+        /* Rating Group */
+        .rating-group { display: flex; gap: 12px; }
+        .rating-option { flex: 1; }
+        .rating-option input[type="radio"] { display: none; }
+        .rating-label { display: block; padding: 16px 12px; border: 2px solid #e5e7eb; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+        .rating-option input[type="radio"]:checked + .rating-label { background: #0ea5e9; border-color: #0ea5e9; color: white; }
+        .rating-label:hover { border-color: #0ea5e9; }
 
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 12px;
-            margin-bottom: 2px;
-            border-radius: 6px;
-            color: #6b7280;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-        }
+        textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; font-family: inherit; min-height: 120px; resize: vertical; }
+        textarea:focus { outline: none; border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1); }
 
-        .nav-item:hover {
-            background: #f9fafb;
-        }
-
-        .nav-item.active {
-            background: #eff6ff;
-            color: #0ea5e9;
-        }
-
-        .main-content {
-            margin-left: 260px;
-            flex: 1;
-            padding: 24px;
-        }
-
-        .header h1 {
-            font-size: 24px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 24px;
-        }
-
-        .form-card {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 32px;
-            max-width: 700px;
-        }
-
-        .alert {
-            padding: 12px 16px;
-            border-radius: 6px;
-            margin-bottom: 24px;
-            font-size: 14px;
-        }
-
-        .alert-success {
-            background: #dcfce7;
-            color: #16a34a;
-            border: 1px solid #86efac;
-        }
-
-        .form-group {
-            margin-bottom: 28px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            color: #0f172a;
-            margin-bottom: 12px;
-            font-size: 15px;
-        }
-
-        .form-group select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            font-size: 14px;
-            font-family: inherit;
-        }
-
-        .rating-group {
-            display: flex;
-            gap: 12px;
-        }
-
-        .rating-option {
-            flex: 1;
-        }
-
-        .rating-option input[type="radio"] {
-            display: none;
-        }
-
-        .rating-label {
-            display: block;
-            padding: 16px 12px;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-weight: 500;
-        }
-
-        .rating-option input[type="radio"]:checked + .rating-label {
-            background: #0ea5e9;
-            border-color: #0ea5e9;
-            color: white;
-        }
-
-        .rating-label:hover {
-            border-color: #0ea5e9;
-        }
-
-        textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            font-size: 14px;
-            font-family: inherit;
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        textarea:focus {
-            outline: none;
-            border-color: #0ea5e9;
-            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
-        }
-
-        .btn {
-            padding: 12px 24px;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: #0ea5e9;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #0284c7;
-        }
-
-        .btn-secondary {
-            background: #f3f4f6;
-            color: #374151;
-            margin-left: 12px;
-        }
+        /* Buttons */
+        .btn { padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #0ea5e9; color: white; }
+        .btn-primary:hover { background: #0284c7; }
+        .btn-secondary { background: #f3f4f6; color: #374151; margin-left: 12px; }
 
         @media (max-width: 768px) {
             .sidebar { display: none; }
@@ -228,10 +71,12 @@
         <span style="font-weight: 700;">UPHF</span>
     </div>
     <div class="nav-section">
-        <a href="Servlet?action=etudiant_dashboard" class="nav-item">Accueil</a>
-        <a href="Servlet?action=mes_notes" class="nav-item">Mes Notes</a>
-        <a href="Servlet?action=evaluer_module" class="nav-item active">Évaluer</a>
-        <a href="Servlet?action=logout" class="nav-item">Déconnexion</a>
+        <a href="${pageContext.request.contextPath}/etudiant/dashboard" class="nav-item">Accueil</a>
+
+        <a href="${pageContext.request.contextPath}/etudiant/notes" class="nav-item">Mes Notes</a>
+
+        <a href="${pageContext.request.contextPath}/etudiant/evaluer" class="nav-item active">Évaluer</a>
+        <a href="${pageContext.request.contextPath}/logout" class="nav-item">Déconnexion</a>
     </div>
 </div>
 
@@ -245,7 +90,7 @@
         <div class="alert alert-success">Merci ! Votre évaluation a été enregistrée.</div>
         <% } %>
 
-        <form action="Servlet" method="POST">
+        <form action="${pageContext.request.contextPath}/etudiant/evaluer" method="POST">
             <input type="hidden" name="action" value="evaluer_module">
 
             <div class="form-group">
@@ -350,7 +195,7 @@
 
             <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #f3f4f6;">
                 <button type="submit" class="btn btn-primary">Envoyer</button>
-                <a href="Servlet?action=etudiant_dashboard" class="btn btn-secondary">Annuler</a>
+                <a href="${pageContext.request.contextPath}/etudiant/dashboard" class="btn btn-secondary">Annuler</a>
             </div>
         </form>
     </div>
