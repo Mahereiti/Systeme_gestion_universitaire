@@ -4,100 +4,166 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 import backend.DbConnect;
 
 public class Note {
-	private int idUser;	// id etudiant
-	private int idMod;
-	private double valeur;
-	
-	// constructeurs
-	public Note() {}
-	
-	public Note(int idUser, int idMod, double val) {
-		this.idUser = idUser;
-		this.idMod = idMod;
-		this.valeur = val;
-	}
-	
-	// getters/setters
-	public int getIdUser() {return this.idUser;}
-	public int getIdMod() {return this.idMod;}
-	public double getValeur() {return this.valeur;}
-	
-	public void setIdUser(int id) {this.idUser = id;}
-	public void setIdMod(int id) {this.idMod = id;}
-	public void setValeur(double val) {this.valeur = val;}
-	
-	// operations CRUD : active record
-	public void insertNote() {
-		// Recupere connexion bdd
-		Connection connexion = DbConnect.getConnection();
-		String sql = "INSERT INTO Note VALUES(?, ?, ?);";
-		
-		// cree Preparedstatement, modifie les parametres et exécute la requete
+    private int idUser;	// id etudiant
+    private int idMod;
+    private double valeur;
+
+    private Module mod;	// pour l'affichage
+
+    // constructeurs
+    public Note() {}
+
+    public Note(int idUser, int idMod, double val) {
+        this.idUser = idUser;
+        this.idMod = idMod;
+        this.valeur = val;
+    }
+
+    // getters/setters
+    public int getIdUser() {return this.idUser;}
+    public int getIdMod() {return this.idMod;}
+    public double getValeur() {return this.valeur;}
+    public Module getMod() {return this.mod;}
+
+    public void setIdUser(int id) {this.idUser = id;}
+    public void setIdMod(int id) {this.idMod = id;}
+    public void setValeur(double val) {this.valeur = val;}
+    public void setMod(Module mod) {this.mod = mod;}
+
+    // operations CRUD : active record
+    public void insertNote() {
+        // Recupere connexion bdd
+        Connection connexion = DbConnect.getConnection();
+        String sql = "INSERT INTO Note VALUES(?, ?, ?);";
+
+        // cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
-			ps.setInt(1, this.idUser);
-			ps.setInt(2, this.idMod);
-			ps.setDouble(3, this.valeur);
-			ps.executeUpdate();
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-	}
-	
-	public void updateNote() {
-		// Recupere connexion bdd
-		Connection connexion = DbConnect.getConnection();
-		String sql = "UPDATE Note SET valeur=? WHERE idUser=? AND idMod=?;";
-		
-		// cree Preparedstatement, modifie les parametres et exécute la requete
-        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
-			ps.setDouble(1, this.valeur);
-			ps.setInt(2, this.idUser);
-			ps.setInt(3, this.idMod);
-			ps.executeUpdate();
-			
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-	}
-	
-	public void deleteNote() {
-		// Recupere connexion bdd
-		Connection connexion = DbConnect.getConnection();
-		String sql = "DELETE FROM Note WHERE idUser=? AND idMod=?;";
-		
-		// cree Preparedstatement, modifie les parametres et exécute la requete
-        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
-			ps.setInt(1, this.idUser);
-			ps.setInt(2, this.idMod);
-			ps.executeUpdate();
-			
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-	}
-	
-	// methodes specifiques
-	static public Note trouverNote(int idUser, int idMod) {
-		// Recupere connexion bdd
-		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT valeur FROM Note WHERE idUser=? AND idMod=?;";
-		
-		// cree Preparedstatement, modifie les parametres et exécute la requete
-		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
-            ps.setInt(1, idUser);
-            ps.setInt(2, idMod);
-            ResultSet rs = ps.executeQuery();
-            
-            if (rs.next()) {
-                return new Note(idUser, idMod, rs.getDouble("valeur"));
-            }
-        } catch (SQLException e) { 
-        	e.printStackTrace(); 
+            ps.setInt(1, this.idUser);
+            ps.setInt(2, this.idMod);
+            ps.setDouble(3, this.valeur);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        return null;
-	}
+    }
+
+    public void updateNote() {
+        // Recupere connexion bdd
+        Connection connexion = DbConnect.getConnection();
+        String sql = "UPDATE Note SET valeur=? WHERE idUser=? AND idMod=?;";
+
+        // cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            ps.setDouble(1, this.valeur);
+            ps.setInt(2, this.idUser);
+            ps.setInt(3, this.idMod);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void deleteNote() {
+        // Recupere connexion bdd
+        Connection connexion = DbConnect.getConnection();
+        String sql = "DELETE FROM Note WHERE idUser=? AND idMod=?;";
+
+        // cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            ps.setInt(1, this.idUser);
+            ps.setInt(2, this.idMod);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // methodes specifiques
+    static public ArrayList<Note> listeNotes(int idUser, String semestre) {
+        ArrayList<Note> listeNotes = new ArrayList<Note>();
+        // Recupere connexion bdd
+        Connection connexion = DbConnect.getConnection();
+        String sql = "SELECT * FROM Note JOIN Module USING(idMod) WHERE idUser=?";
+
+        // si on veut un semestre spécifique
+        if (semestre != null && !semestre.equals("Tous")) {
+            sql += " AND semestre=?";
+        }
+
+        // cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            ps.setInt(1, idUser);
+            if (semestre != null && !semestre.equals("Tous")) {
+                ps.setString(2, semestre);
+            }
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Note n = new Note(idUser, rs.getInt("idMod"), rs.getDouble("valeur"));
+                n.setMod(new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre")));
+                listeNotes.add(n);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return listeNotes;
+    }
+
+    static public int nbModulesSuivis(int idUser) {
+        // Recupere connexion bdd
+        Connection connexion = DbConnect.getConnection();
+        String sql = "SELECT COUNT(*) AS total FROM Note WHERE idUser=?";
+
+        // cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            ps.setInt(1, idUser);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) return rs.getInt("total");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    static public int nbModulesValides(int idUser) {
+        // Recupere connexion bdd
+        Connection connexion = DbConnect.getConnection();
+        String sql = "SELECT COUNT(*) AS total FROM Note WHERE idUser=? AND valeur>=10";
+
+        // cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            ps.setInt(1, idUser);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) return rs.getInt("total");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    static public double calculerMoyenne(int idUser) {
+        // Recupere connexion bdd
+        Connection connexion = DbConnect.getConnection();
+        String sql = "SELECT AVG(valeur) AS moyenne FROM Note WHERE idUser=?";
+
+        // cree Preparedstatement, modifie les parametres et exécute la requete
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            ps.setInt(1, idUser);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) return rs.getDouble("moyenne");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
 }
