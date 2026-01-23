@@ -253,7 +253,6 @@
     <div class="nav-section">
         <a href="<%= request.getContextPath() %>/enseignant" class="nav-item">Dashboard</a>
         <a href="<%= request.getContextPath() %>/enseignant/notes_module" class="nav-item active">Mes notes</a>
-        <a href="<%= request.getContextPath() %>/enseignant/evaluations" class="nav-item">Évaluations</a>
         <a href="<%= request.getContextPath() %>/enseignant/logout" class="nav-item">Déconnexion</a>
     </div>
 </div>
@@ -272,7 +271,7 @@
                 <% for (Module mod : mesModules) { %>
                 <option value="<%= mod.getIdMod() %>"
                         <%= (moduleParam != null && moduleParam.equals(String.valueOf(mod.getIdMod()))) ? "selected" : "" %>>
-                    <%= mod.getCodeMod() %> - <%= mod.getNomMod() %>
+                    <%= mod.getIdMod() %> - <%= mod.getNomMod() %>
                 </option>
                 <% } %>
             </select>
@@ -330,7 +329,7 @@
             <tr>
                 <td><%= note.getEtu().getPrenom() %> <%= note.getEtu().getNom() %></td>
                 <td><%= note.getEtu().getIne() %></td>
-                <td><%= note.getEtu().getSpe().getNomSpe() %></td>
+                <td><%= note.getEtu().getSpe().getNom() %></td>
                 <td><span class="note-badge <%= classe %>"><%= valeur %></span></td>
                 <td>
                     <% if (valeur >= 10) { %>

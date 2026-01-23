@@ -519,13 +519,13 @@
 	            Saisir une note
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="nav-item">
-	            Étudiants
+	            Liste des étudiants
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/modules" class="nav-item">
 	            Notes
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/statistiques" class="nav-item">
-	            Statistiques
+	            Evaluations
 	        </a>
 	
 	        <div class="nav-label">Paramètres</div>

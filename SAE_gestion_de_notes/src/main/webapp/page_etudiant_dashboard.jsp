@@ -444,24 +444,6 @@
         </div>
     </div>
 
-    <div class="actions-grid">
-        <a href="${pageContext.request.contextPath}/etudiant/mes_notes" class="action-card">
-            <div class="action-icon">📄</div>
-            <div class="action-content">
-                <h3>Consulter mes notes</h3>
-                <p>Voir tous vos résultats par semestre</p>
-            </div>
-        </a>
-
-        <a href="${pageContext.request.contextPath}/etudiant/evaluer_module" class="action-card">
-            <div class="action-icon">⭐</div>
-            <div class="action-content">
-                <h3>Évaluer un module</h3>
-                <p>Donnez votre avis sur vos cours</p>
-            </div>
-        </a>
-    </div>
-
     <div class="table-card">
         <div class="table-header">
             <h3 class="table-title">Notes</h3>

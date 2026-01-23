@@ -319,9 +319,6 @@
         <a href="${pageContext.request.contextPath}/enseignant/notes_module" class="nav-item">
             Notes
         </a>
-        <a href="${pageContext.request.contextPath}/enseignant/evaluations" class="nav-item">
-            Évaluations
-        </a>
         <a href="${pageContext.request.contextPath}/enseignant/logout" class="nav-item">
             Déconnexion
         </a>

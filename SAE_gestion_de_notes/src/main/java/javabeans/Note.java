@@ -15,6 +15,7 @@ public class Note {
 	private double valeur;
 	
 	private Module mod;	// pour l'affichage
+	private Etudiant etu;	// pour l'affichage
 	
 	// constructeurs
 	public Note() {}
@@ -30,11 +31,13 @@ public class Note {
 	public int getIdMod() {return this.idMod;}
 	public double getValeur() {return this.valeur;}
 	public Module getMod() {return this.mod;}
+	public Etudiant getEtu() {return this.etu;}
 	
 	public void setIdUser(int id) {this.idUser = id;}
 	public void setIdMod(int id) {this.idMod = id;}
 	public void setValeur(double val) {this.valeur = val;}
 	public void setMod(Module mod) {this.mod = mod;}
+	public void setEtu(Etudiant etu) {this.etu = etu;}
 	
 	// operations CRUD : active record
 	public void insert() {
@@ -109,6 +112,7 @@ public class Note {
             while (rs.next()) {
             	Note n = new Note(idUser, rs.getInt("idMod"), rs.getDouble("valeur"));
             	n.setMod(new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre")));
+            	n.setEtu(Etudiant.trouver(idUser));
                 listeNotes.add(n);
             }
         } catch (SQLException e) { 

@@ -470,7 +470,7 @@
                     boolean evalOk = mod.getEvalOk() == 1;
             %>
             <tr>
-                <td><strong><%= mod.getCodeMod() %></strong></td>
+                <td><strong><%= mod.getIdMod() %></strong></td>
                 <td><%= mod.getNomMod() %></td>
                 <td><span class="badge badge-info"><%= mod.getSemestre() %></span></td>
                 <td style="text-align: center;">

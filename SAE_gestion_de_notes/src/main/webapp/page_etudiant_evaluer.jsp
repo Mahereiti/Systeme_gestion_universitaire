@@ -288,7 +288,6 @@
 
     <div class="nav-section">
         <a href="<%= request.getContextPath() %>/etudiant" class="nav-item">Accueil</a>
-        <a href="<%= request.getContextPath() %>/etudiant/mes_notes" class="nav-item">Mes notes</a>
         <a href="<%= request.getContextPath() %>/etudiant/evaluer_module" class="nav-item active">Évaluer un module</a>
         <a href="<%= request.getContextPath() %>/etudiant/logout" class="nav-item">Déconnexion</a>
     </div>
@@ -327,7 +326,7 @@
                 <select name="module_id" required <%= modules.size() == 0 ? "disabled" : "" %>>
                     <option value="">Sélectionner un module</option>
                     <% for (Module mod : modules) { %>
-                    <option value="<%= mod.getIdMod() %>"><%= mod.getCodeMod() %> – <%= mod.getNomMod() %></option>
+                    <option value="<%= mod.getIdMod() %>"><%= mod.getIdMod() %> – <%= mod.getNomMod() %></option>
                     <% } %>
                 </select>
                 <p class="form-help">Seuls les modules autorisés par l'administration sont affichés</p>

@@ -197,13 +197,17 @@ public class Servlet extends HttpServlet {
                 break;
             case "/liste_etudiants":
             	request.setAttribute("listeEtu", Etudiant.listerEtudiants());
-                request.getRequestDispatcher("/page_admin_liste_etudiants.jsp").forward(request, response);
+                request.getRequestDispatcher("/page_admin_liste_etudiant.jsp").forward(request, response);
             	break;
             case "/modules":
-                request.getRequestDispatcher("/page_admin_modules.jsp").forward(request, response);
+            	request.setAttribute("modules", Module.toutTrouver());
+                request.getRequestDispatcher("/page_admin_liste_module.jsp").forward(request, response);
                 break;
-            case "/statistiques":
-                request.getRequestDispatcher("/page_admin_statistiques.jsp").forward(request, response);
+            case "/notes":
+            	request.setAttribute("user", user);
+            	request.setAttribute("modules", Module.toutTrouver());
+            	request.setAttribute("listeNotes", Note.listeNotes(user.getIdUser(), info));
+                request.getRequestDispatcher("/page_admin_liste_note.jsp").forward(request, response);
                 break;
             case "/logout":
             	session.invalidate();	//detruit session
@@ -236,10 +240,10 @@ public class Servlet extends HttpServlet {
         } else {
             switch (info) {
             case "/notes_module":
-                request.getRequestDispatcher("/page_enseignant_notes.jsp").forward(request, response);
-                break;
-            case "/evaluations":
-                request.getRequestDispatcher("/page_enseignant_evaluations.jsp").forward(request, response);
+            	request.setAttribute("user", user);
+            	request.setAttribute("mesModules", Enseigner.trouverMesModules(user.getIdUser()));
+            	request.setAttribute("listeNotes", Note.listeNotes(user.getIdUser(), info));
+                request.getRequestDispatcher("/page_enseignant_note.jsp").forward(request, response);
                 break;
             case "/logout":
             	session.invalidate();	//detruit session
@@ -270,10 +274,6 @@ public class Servlet extends HttpServlet {
             request.getRequestDispatcher("/page_etudiant_dashboard.jsp").forward(request, response);
         } else {
             switch (info) {
-            case "/mes_notes":
-            	request.setAttribute("listeNotes", Note.listeNotes(user.getIdUser(), request.getParameter("semestre")));
-                request.getRequestDispatcher("/page_etudiant_notes.jsp").forward(request, response);
-                break;
             case "/evaluer_module":
             	request.setAttribute("listeMod", Module.listerParSpe(user.getIdSpe()));
                 request.getRequestDispatcher("/page_etudiant_evaluer.jsp").forward(request, response);

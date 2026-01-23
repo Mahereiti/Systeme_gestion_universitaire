@@ -354,7 +354,7 @@
                         <option value="">Tous les modules</option>
                         <% for (Module mod : modules) { %>
                         <option value="<%= mod.getIdMod() %>" <%= String.valueOf(mod.getIdMod()).equals(request.getParameter("module")) ? "selected" : "" %>>
-                            <%= mod.getCodeMod() %> - <%= mod.getNomMod() %>
+                            <%= mod.getIdMod() %> - <%= mod.getNomMod() %>
                         </option>
                         <% } %>
                     </select>
@@ -443,7 +443,7 @@
                 <td><%= note.getEtu().getPrenom() %> <%= note.getEtu().getNom() %></td>
                 <td><%= note.getEtu().getIne() %></td>
                 <td><span class="badge badge-info"><%= note.getEtu().getSpe().getNom() %></span></td>
-                <td><%= note.getMod().getCodeMod() %> - <%= note.getMod().getNomMod() %></td>
+                <td><%= note.getMod().getIdMod() %> - <%= note.getMod().getNomMod() %></td>
                 <td><%= note.getMod().getSemestre() %></td>
                 <td>
                     <%
