@@ -1,0 +1,13 @@
+<component name="ArtifactManager">
+  <artifact type="exploded-war" name="sae_tp_gestion_notes:Web exploded">
+    <output-path>$PROJECT_DIR$/out/artifacts/sae_tp_gestion_notes_Web_exploded</output-path>
+    <root id="root">
+      <element id="javaee-facet-resources" facet="sae_tp_gestion_notes/web/Web" />
+      <element id="directory" name="WEB-INF">
+        <element id="directory" name="classes">
+          <element id="module-output" name="sae_tp_gestion_notes" />
+        </element>
+      </element>
+    </root>
+  </artifact>
+</component>
