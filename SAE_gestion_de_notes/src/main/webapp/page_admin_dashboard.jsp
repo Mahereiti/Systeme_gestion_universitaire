@@ -544,62 +544,7 @@
 	        </div>
 	    </div>
 	</div>
-    <div class="evaluations-section">
-        <%
-            // Récupérer le module sélectionné pour les stats
-            String idParam = request.getParameter("idModEval");
-            int idSelected = (idParam != null) ? Integer.parseInt(idParam) : (mesModules.size() > 0 ? mesModules.get(0).getIdMod() : 0);
-        %>
-
-        <div class="section-header">
-            <h2 class="section-title">Évaluations des étudiants</h2>
-            <form method="get" action="">
-                <select name="idModEval" class="filter-select" onchange="this.form.submit()">
-                    <option value="0" ${param.semestre == '0' ? 'selected' : ''}>Tous les modules</option>
-                    <% for(Module m : mesModules) { %>
-                    <option value="<%=m.getIdMod()%>" ${param.idMod == m.getIdMod() ? 'selected' : ''}><%= m.getNomMod() %></option>
-                    <% } %>
-                </select>
-            </form>
-        </div>
-
-        <!-- Recupérer stats du module sélectionné -->
-        <%ArrayList<Double> statsMod = (ArrayList<Double>) request.getAttribute("statsMod");%>
-        <div class="eval-grid">
-            <div class="eval-item">
-                <div class="eval-label">Qualité des supports</div>
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width: <%=statsMod.get(0)*20%>%"><%=statsMod.get(0) %>/5</div>
-                </div>
-            </div>
-
-            <div class="eval-item">
-                <div class="eval-label">Qualité pédagogique</div>
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width: <%=statsMod.get(1)*20%>%"><%=statsMod.get(1) %>/5</div>
-                </div>
-            </div>
-
-            <div class="eval-item">
-                <div class="eval-label">Temps de travail requis</div>
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width: <%=statsMod.get(2)*20%>%"><%=statsMod.get(2) %>/5</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="comments-section">
-            <h3 class="section-title" style="margin-bottom: 16px;">Commentaires</h3>
-
-            <!-- Recupérer stats du module sélectionné -->
-            <%ArrayList<String> commentaires = (ArrayList<String>) request.getAttribute("commentaires");%>
-            <% for(String com : commentaires) { %>
-            <div class="comment-card">
-                <div class="comment-text"><%= com %></div>
-            </div>
-            <% } %>
-        </div>
-    </div>
+	
 	<div class="main-content">
 	    <div class="header">
 	        <div>

@@ -3,10 +3,10 @@
 <%@ page import="javabeans.Module" %>
 <%@ page import="javabeans.Note" %>
 <%@ page import="javabeans.Admin" %>
-<%@ page import="javabeans.Spe" %>
+<%@ page import="javabeans.Specialite" %>
 
 <%
-    ArrayList<Spe> specialites = (ArrayList<Spe>) request.getAttribute("specialites");
+    ArrayList<Specialite> specialites = (ArrayList<Specialite>) request.getAttribute("specialites");
     if (specialites == null) {
         specialites = new ArrayList<>();
     }
@@ -452,10 +452,10 @@
                     <label>Spécialité</label>
                     <select name="specialite" onchange="this.form.submit()">
                         <option value="Tous">Toutes les spécialités</option>
-                        <% for (Spe spe : specialites) { %>
+                        <% for (Specialite spe : specialites) { %>
                         <option value="<%= spe.getIdSpe() %>"
                                 <%= String.valueOf(spe.getIdSpe()).equals(request.getParameter("specialite")) ? "selected" : "" %>>
-                            <%= spe.getNomSpe() %>
+                            <%= spe.getNom() %>
                         </option>
                         <% } %>
                     </select>
@@ -529,11 +529,11 @@
         <table>
             <thead>
             <tr>
+                <th>Spécialité</th>
+                <th>Semestre</th>
+                <th>Module</th>
                 <th>Étudiant</th>
                 <th>INE</th>
-                <th>Spécialité</th>
-                <th>Module</th>
-                <th>Semestre</th>
                 <th>Note</th>
             </tr>
             </thead>
@@ -552,11 +552,11 @@
             <% } else {
                 for (Note note : listeNotes) { %>
             <tr>
+                <td><span class="badge badge-info"><%= note.getEtu().getSpe().getNom() %></span></td>
+                <td><%= note.getMod().getSemestre() %></td>
+                <td><%= note.getMod().getIdMod() %> - <%= note.getMod().getNomMod() %></td>
                 <td><%= note.getEtu().getPrenom() %> <%= note.getEtu().getNom() %></td>
                 <td><%= note.getEtu().getIne() %></td>
-                <td><span class="badge badge-info"><%= note.getEtu().getSpe().getNom() %></span></td>
-                <td><%= note.getMod().getIdMod() %> - <%= note.getMod().getNomMod() %></td>
-                <td><%= note.getMod().getSemestre() %></td>
                 <td>
                     <%
                         double valeur = note.getValeur();

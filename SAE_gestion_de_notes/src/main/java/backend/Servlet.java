@@ -197,11 +197,13 @@ public class Servlet extends HttpServlet {
                 break;
             case "/liste_etudiants":
             	request.setAttribute("listeEtu", Etudiant.listerEtudiants());
+            	request.setAttribute("specialites", Specialite.lister());
                 request.getRequestDispatcher("/page_admin_liste_etudiant.jsp").forward(request, response);
             	break;
             case "/liste_notes":
+            	request.setAttribute("specialites", Specialite.lister());
             	request.setAttribute("modules", Module.toutTrouver());
-            	request.setAttribute("listeNotes", Note.listerParSemestreMod(request.getParameter("semestre"), request.getParameter("module")));
+            	request.setAttribute("listeNotes", Note.listerParSpeSemestreMod(request.getParameter("specialite"), request.getParameter("semestre"), request.getParameter("module")));
                 request.getRequestDispatcher("/page_admin_liste_note.jsp").forward(request, response);
                 break;
             case "/gestion_evaluation":

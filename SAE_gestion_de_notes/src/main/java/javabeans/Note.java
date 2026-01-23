@@ -121,40 +121,39 @@ public class Note {
         return listeNotes;
 	}
 	
-	static public ArrayList<Note> listerParSemestreMod(String idMod, String semestre) {
+	static public ArrayList<Note> listerParSpeSemestreMod(String idSpe, String semestre, String idMod) {
 		ArrayList<Note> listeNotes = new ArrayList<Note>();
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT * FROM Note JOIN Module USING(idMod) ";
+		String sql = "SELECT * FROM Note JOIN Module USING(idMod) JOIN SpeMod USING(idMod) JOIN Specialite USING(idSpe) WHERE 1=1";
 		
-		// si on veut un semestre ET un module spécifique
-		if (idMod != null && !idMod.equals("Tous") && semestre != null && !semestre.equals("Tous")) {
-	        sql += "WHERE idMod=? AND semestre=? ";
-	    } else {
-	    	// si on veut un module spécifique pour tous les semestres
-	    	if (idMod != null && !idMod.equals("Tous")) {
-	    		sql += "WHERE idMod=? ";
-	    	} else if (semestre != null && !semestre.equals("Tous")) {
-	    		sql += "WHERE semestre=? ";
-	    	}
+		// requete selon spe, semestre et module sélectionné
+		if (idMod != null && !idMod.equals("Tous")) {
+	        sql += " AND idMod=?";
 	    }
-		// trie selon 
-		sql += "ORDER BY semestre, idMod";
+	    if (semestre != null && !semestre.equals("Tous")) {
+	        sql += " AND semestre=?";
+	    }
+	    if (idSpe != null && !idSpe.equals("Tous")) {
+	        sql += " AND idSpe=?";
+	    }
+		
+		// trie selon spe, semestre et mod
+		sql += " ORDER BY idSpe, semestre, idMod";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
 		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
-            if (idMod != null && !idMod.equals("Tous") && semestre != null && !semestre.equals("Tous")) {
-                ps.setInt(1, Integer.parseInt(idMod));
-                ps.setString(2, semestre);
-    	    } else {
-    	    	// si on veut un module spécifique pour tous les semestres
-    	    	if (idMod != null && !idMod.equals("Tous")) {
-    	            ps.setInt(1, Integer.parseInt(idMod));
-    	        // si on veut un semestre spécifique pour tous les modules
-    	    	} else if (semestre != null && !semestre.equals("Tous")) {
-                    ps.setString(1, semestre);
-    	    	}
+            int index = 1;
+            if (idMod != null && !idMod.equals("Tous")) {
+	            ps.setInt(index++, Integer.parseInt(idMod));
     	    }
+    	    if (semestre != null && !semestre.equals("Tous")) {
+                ps.setString(index++, semestre);
+    	    }
+    	    if (idSpe != null && !idSpe.equals("Tous")) {
+	            ps.setInt(index++, Integer.parseInt(idSpe));
+    	    }
+            
             ResultSet rs = ps.executeQuery();
             
             while (rs.next()) {
