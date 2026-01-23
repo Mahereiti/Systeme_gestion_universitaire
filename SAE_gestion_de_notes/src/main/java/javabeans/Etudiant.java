@@ -193,11 +193,17 @@ public class Etudiant extends Utilisateur {
 		
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT * FROM Utilisateur JOIN Etudiant USING(idUser) JOIN Specialite USING(idSpe) WHERE idSpe=?";
+		String sql = "SELECT * FROM Utilisateur JOIN Etudiant USING(idUser) JOIN Specialite USING(idSpe)";
+		
+		if (idSpe>0) {
+			sql += "WHERE idSpe=?";
+		}
 		
 		// cree Statement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
-            ps.setInt(1, idSpe);
+        	if (idSpe>0) {
+                ps.setInt(1, idSpe);
+    		}
             ResultSet rs = ps.executeQuery();
 			
 			// on cree un Etudiant

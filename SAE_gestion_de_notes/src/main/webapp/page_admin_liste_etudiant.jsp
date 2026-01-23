@@ -363,10 +363,10 @@
         <table>
             <thead>
             <tr>
+                <th>Spécialité</th>
                 <th>Nom</th>
                 <th>Prénom</th>
                 <th>INE</th>
-                <th>Spécialité</th>
             </tr>
             </thead>
             <tbody>
@@ -377,10 +377,10 @@
             <% } else {
                 for (Etudiant etu : listeEtu) { %>
             <tr>
+                <td><span class="badge badge-info"><%= etu.getSpe().getNom() %></span></td>
                 <td><%= etu.getNom() %></td>
                 <td><%= etu.getPrenom() %></td>
                 <td><%= etu.getIne() %></td>
-                <td><span class="badge badge-info"><%= etu.getSpe().getNom() %></span></td>
             </tr>
             <% }
             } %>

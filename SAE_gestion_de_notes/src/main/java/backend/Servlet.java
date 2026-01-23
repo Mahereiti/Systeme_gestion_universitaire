@@ -196,8 +196,12 @@ public class Servlet extends HttpServlet {
                 request.getRequestDispatcher("/page_admin_saisir_note.jsp").forward(request, response);
                 break;
             case "/liste_etudiants":
-            	request.setAttribute("listeEtu", Etudiant.listerEtudiants());
             	request.setAttribute("specialites", Specialite.lister());
+            	try {	// evite erreur conversion 
+            		request.setAttribute("listeEtu", Etudiant.listerParSpe(Integer.parseInt(request.getParameter("specialite"))));
+            	} catch (Exception e) {
+            		request.setAttribute("listeEtu", Etudiant.listerParSpe(0));
+            	}
                 request.getRequestDispatcher("/page_admin_liste_etudiant.jsp").forward(request, response);
             	break;
             case "/liste_notes":
