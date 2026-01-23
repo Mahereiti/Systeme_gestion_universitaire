@@ -323,7 +323,7 @@
             Déconnexion
         </a>
     </div>
-
+</div>
 
 <div class="main-content">
     <div class="header">
@@ -423,7 +423,6 @@
 			<% } %>
         </div>
     </div>
-</div>
 </div>
 </body>
 </html>
