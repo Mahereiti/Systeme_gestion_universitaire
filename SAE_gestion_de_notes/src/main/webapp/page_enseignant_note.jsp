@@ -44,7 +44,7 @@
         .logo-icon {
             width: 38px;
             height: 38px;
-            background: #10b981;
+            background: #0ea5e9;
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -79,8 +79,8 @@
         }
 
         .nav-item.active {
-            background: #d1fae5;
-            color: #059669;
+            background: #e0f2fe;
+            color: #0284c7;
         }
 
         .main-content {
