@@ -1,12 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-
-<!-- Importer bibliotheques -->
-<%@ page import="java.util.*" %>
-<%@ page import="javabeans.Utilisateur" %>
-<%@ page import="javabeans.Module" %>
-<%@ page import="javabeans.Evaluation" %>
-
+         pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -303,9 +296,6 @@
     </style>
 </head>
 <body>
-
-<!-- Recupere utilisateur (javabean) -->
-<%Utilisateur u = (Utilisateur) session.getAttribute("user");%>
 <div class="sidebar">
     <div class="logo">
         <div class="logo-icon">U</div>
@@ -319,6 +309,9 @@
         <a href="${pageContext.request.contextPath}/enseignant/notes_module" class="nav-item">
             Notes
         </a>
+        <a href="${pageContext.request.contextPath}/enseignant/evaluations" class="nav-item">
+            Évaluations
+        </a>
         <a href="${pageContext.request.contextPath}/enseignant/logout" class="nav-item">
             Déconnexion
         </a>
@@ -328,99 +321,140 @@
 <div class="main-content">
     <div class="header">
         <h1>Espace Enseignant</h1>
-        <p>Prof. 
-        <%= u.getPrenom()+" "+u.getNom()%></p>
+        <p>Prof. Dupont - Département Informatique</p>
     </div>
 
     <div class="modules-grid">
-		<!-- Recupere liste de notes -->
-		<%ArrayList<Module> mesModules = (ArrayList<Module>) request.getAttribute("mesModules");%>
-
-		<%if (mesModules.size()==0) {%>
-			<div class="module-card" onclick="location.href='${pageContext.request.contextPath}/enseignant/notes_module&module_id=1'">
-				<div class="module-title"><%="Aucun module enseigné..." %></div>
-			</div>
-		<%} else { %>
-		<%for (int i=0; i<mesModules.size() && i<3; i++) {%>
         <div class="module-card" onclick="location.href='${pageContext.request.contextPath}/enseignant/notes_module&module_id=1'">
             <div class="module-header">
-				<div>
-					<div class="module-title"><%=mesModules.get(i).getNomMod() %></div>
-					<span class="module-badge"><%=mesModules.get(i).getSemestre() %></span>
-				</div>
-			</div>
+                <div>
+                    <div class="module-title">Programmation Java</div>
+                    <div class="module-code">INFO301</div>
+                </div>
+                <span class="module-badge">S3</span>
+            </div>
             <div class="module-stats">
                 <div class="stat">
-                    <div class="stat-value"><%=mesModules.get(i).getNbEtudiants() %></div>
+                    <div class="stat-value">42</div>
                     <div class="stat-label">Étudiants</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-value"><%=mesModules.get(i).getMoyenne() %></div>
+                    <div class="stat-value">14.2</div>
                     <div class="stat-label">Moyenne</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-value"><%=mesModules.get(i).getSatisfaction() %>/5</div>
+                    <div class="stat-value">4.2/5</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="module-card" onclick="location.href='${pageContext.request.contextPath}/enseignant/notes_module&module_id=2'">
+            <div class="module-header">
+                <div>
+                    <div class="module-title">Base de données</div>
+                    <div class="module-code">INFO302</div>
+                </div>
+                <span class="module-badge">S3</span>
+            </div>
+            <div class="module-stats">
+                <div class="stat">
+                    <div class="stat-value">38</div>
+                    <div class="stat-label">Étudiants</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">13.8</div>
+                    <div class="stat-label">Moyenne</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">4.5/5</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="module-card" onclick="location.href='${pageContext.request.contextPath}/enseignant/notes_module&module_id=3'">
+            <div class="module-header">
+                <div>
+                    <div class="module-title">Algorithmique</div>
+                    <div class="module-code">INFO201</div>
+                </div>
+                <span class="module-badge">S2</span>
+            </div>
+            <div class="module-stats">
+                <div class="stat">
+                    <div class="stat-value">45</div>
+                    <div class="stat-label">Étudiants</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">12.5</div>
+                    <div class="stat-label">Moyenne</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">3.8/5</div>
                     <div class="stat-label">Satisfaction</div>
                 </div>
             </div>
         </div>
     </div>
-	<%}} %>
-	
-	<div class="evaluations-section">
-        <%
-        // Récupérer le module sélectionné pour les stats
-        String idParam = request.getParameter("idModEval");
-        int idSelected = (idParam != null) ? Integer.parseInt(idParam) : (mesModules.size() > 0 ? mesModules.get(0).getIdMod() : 0);
-        %>
 
+    <div class="evaluations-section">
         <div class="section-header">
             <h2 class="section-title">Évaluations des étudiants</h2>
-            <form method="get" action="">
-                <select name="idModEval" class="filter-select" onchange="this.form.submit()">
-				    <option value="0" ${param.semestre == '0' ? 'selected' : ''}>Tous les modules</option>
-	                <% for(Module m : mesModules) { %>
-					    <option value="<%=m.getIdMod()%>" ${param.idMod == m.getIdMod() ? 'selected' : ''}><%= m.getNomMod() %></option>
-					<% } %>
-				</select>
-            </form>
+            <select class="filter-select">
+                <option>Tous les modules</option>
+                <option selected>Programmation Java</option>
+                <option>Base de données</option>
+                <option>Algorithmique</option>
+            </select>
         </div>
-        
-        <!-- Recupérer stats du module sélectionné -->
-		<%ArrayList<Double> statsMod = (ArrayList<Double>) request.getAttribute("statsMod");%>
+
         <div class="eval-grid">
             <div class="eval-item">
                 <div class="eval-label">Qualité des supports</div>
                 <div class="progress-bar">
-                    <div class="progress-fill" style="width: <%=statsMod.get(0)*20%>%"><%=statsMod.get(0) %>/5</div>
+                    <div class="progress-fill" style="width: 85%">4.2/5</div>
                 </div>
             </div>
 
             <div class="eval-item">
                 <div class="eval-label">Qualité pédagogique</div>
                 <div class="progress-bar">
-                    <div class="progress-fill" style="width: <%=statsMod.get(1)*20%>%"><%=statsMod.get(1) %>/5</div>
+                    <div class="progress-fill" style="width: 90%">4.5/5</div>
                 </div>
             </div>
 
             <div class="eval-item">
                 <div class="eval-label">Temps de travail requis</div>
                 <div class="progress-bar">
-                    <div class="progress-fill" style="width: <%=statsMod.get(2)*20%>%"><%=statsMod.get(2) %>/5</div>
+                    <div class="progress-fill" style="width: 76%">3.8/5</div>
                 </div>
             </div>
         </div>
 
         <div class="comments-section">
-            <h3 class="section-title" style="margin-bottom: 16px;">Commentaires</h3>
-            
-	        <!-- Recupérer stats du module sélectionné -->
-			<%ArrayList<String> commentaires = (ArrayList<String>) request.getAttribute("commentaires");%>
-			<% for(String com : commentaires) { %>
-				<div class="comment-card">
-					<div class="comment-text"><%= com %></div>
-				</div>
-			<% } %>
+            <h3 class="section-title" style="margin-bottom: 16px;">Commentaires récents</h3>
+
+            <div class="comment-card">
+                <div class="comment-text">
+                    Excellent cours ! Les TP sont très bien structurés et permettent de bien comprendre les concepts.
+                </div>
+                <div class="comment-meta">Il y a 2 jours</div>
+            </div>
+
+            <div class="comment-card">
+                <div class="comment-text">
+                    Le rythme est soutenu mais les explications sont claires. Peut-être plus d'exercices pratiques seraient bienvenus.
+                </div>
+                <div class="comment-meta">Il y a 5 jours</div>
+            </div>
+
+            <div class="comment-card">
+                <div class="comment-text">
+                    Très bon module dans l'ensemble. J'aurais aimé plus de temps pour les projets.
+                </div>
+                <div class="comment-meta">Il y a 1 semaine</div>
+            </div>
         </div>
     </div>
 </div>
