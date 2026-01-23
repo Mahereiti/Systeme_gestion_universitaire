@@ -441,6 +441,18 @@
         <form action="<%= request.getContextPath() %>/admin/liste_notes" method="get">
             <div class="filter-grid">
                 <div class="filter-group">
+                    <label>Spécialité</label>
+                    <select name="spécialité" class="spe-select" onchange="this.form.submit()">
+                        <option value="Tous">Tous les modules</option>
+                        <% for (Spe spe : Spe) { %>
+                        <option value="<%= spe.getIdSpe() %>" <%= String.valueOf(spe.getIdSpe()).equals(request.getParameter("spécialité")) ? "selected" : "" %>>
+                            <%= spe.getIdSpe() %> - <%= spe.getNomSpe() %>
+                        </option>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="filter-group">
                     <label>Module</label>
                     <select name="module" class="module-select" onchange="this.form.submit()">
                         <option value="Tous">Tous les modules</option>
