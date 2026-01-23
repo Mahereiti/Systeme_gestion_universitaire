@@ -3,6 +3,14 @@
 <%@ page import="javabeans.Module" %>
 <%@ page import="javabeans.Note" %>
 <%@ page import="javabeans.Admin" %>
+<%@ page import="javabeans.Spe" %>
+
+<%
+    ArrayList<Spe> specialites = (ArrayList<Spe>) request.getAttribute("specialites");
+    if (specialites == null) {
+        specialites = new ArrayList<>();
+    }
+%>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -442,27 +450,31 @@
             <div class="filter-grid">
                 <div class="filter-group">
                     <label>Spécialité</label>
-                    <select name="spécialité" class="spe-select" onchange="this.form.submit()">
-                        <option value="Tous">Tous les modules</option>
-                        <% for (Spe spe : Spe) { %>
-                        <option value="<%= spe.getIdSpe() %>" <%= String.valueOf(spe.getIdSpe()).equals(request.getParameter("spécialité")) ? "selected" : "" %>>
-                            <%= spe.getIdSpe() %> - <%= spe.getNomSpe() %>
+                    <select name="specialite" onchange="this.form.submit()">
+                        <option value="Tous">Toutes les spécialités</option>
+                        <% for (Spe spe : specialites) { %>
+                        <option value="<%= spe.getIdSpe() %>"
+                                <%= String.valueOf(spe.getIdSpe()).equals(request.getParameter("specialite")) ? "selected" : "" %>>
+                            <%= spe.getNomSpe() %>
                         </option>
                         <% } %>
                     </select>
                 </div>
 
+
                 <div class="filter-group">
                     <label>Module</label>
-                    <select name="module" class="module-select" onchange="this.form.submit()">
+                    <select name="module" onchange="this.form.submit()">
                         <option value="Tous">Tous les modules</option>
                         <% for (Module mod : modules) { %>
-                        <option value="<%= mod.getIdMod() %>" <%= String.valueOf(mod.getIdMod()).equals(request.getParameter("module")) ? "selected" : "" %>>
-                            <%= mod.getIdMod() %> - <%= mod.getNomMod() %>
+                        <option value="<%= mod.getIdMod() %>"
+                                <%= String.valueOf(mod.getIdMod()).equals(request.getParameter("module")) ? "selected" : "" %>>
+                            <%= mod.getNomMod() %>
                         </option>
                         <% } %>
                     </select>
                 </div>
+
 
                 <div class="filter-group">
                     <label>Semestre</label>
