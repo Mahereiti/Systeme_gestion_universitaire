@@ -150,6 +150,7 @@ public class Note {
     	    	// si on veut un module spécifique pour tous les semestres
     	    	if (idMod != null && !idMod.equals("Tous")) {
     	            ps.setInt(1, Integer.parseInt(idMod));
+    	        // si on veut un semestre spécifique pour tous les modules
     	    	} else if (semestre != null && !semestre.equals("Tous")) {
                     ps.setString(1, semestre);
     	    	}
