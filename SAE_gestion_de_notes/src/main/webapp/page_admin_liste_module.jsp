@@ -448,6 +448,7 @@
                     <button type="submit" class="btn btn-danger">✗ Tout fermer</button>
                 </form>
             </div>
+
         </div>
         <table>
             <thead>
