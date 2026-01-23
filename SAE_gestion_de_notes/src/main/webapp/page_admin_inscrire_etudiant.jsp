@@ -165,25 +165,25 @@
 	
 	    <div class="nav-section">
 	        <div class="nav-label">Principal</div>
-	        <a href="${pageContext.request.contextPath}/admin" class="nav-item active">
+	        <a href="${pageContext.request.contextPath}/admin" class="nav-item">
 	            Dashboard
 	        </a>
 	
 	        <div class="nav-label">Gestion</div>
-	        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item">
+	        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item active">
 	            Inscrire un étudiant
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item">
 	            Saisir une note
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="nav-item">
-	            Étudiants
+	            Liste étudiants
 	        </a>
-	        <a href="${pageContext.request.contextPath}/admin/modules" class="nav-item">
-	            Notes
+	        <a href="${pageContext.request.contextPath}/admin/note" class="nav-item">
+	            Liste des notes
 	        </a>
-	        <a href="${pageContext.request.contextPath}/admin/statistiques" class="nav-item">
-	            Statistiques
+	        <a href="${pageContext.request.contextPath}/admin/gestion_evaluation" class="nav-item">
+	            Gestion des évaluations
 	        </a>
 	
 	        <div class="nav-label">Paramètres</div>

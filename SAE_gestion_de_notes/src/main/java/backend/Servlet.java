@@ -199,15 +199,15 @@ public class Servlet extends HttpServlet {
             	request.setAttribute("listeEtu", Etudiant.listerEtudiants());
                 request.getRequestDispatcher("/page_admin_liste_etudiant.jsp").forward(request, response);
             	break;
-            case "/modules":
+            case "/liste_notes":
             	request.setAttribute("modules", Module.toutTrouver());
-                request.getRequestDispatcher("/page_admin_liste_module.jsp").forward(request, response);
+                request.getRequestDispatcher("/page_admin_liste_note.jsp").forward(request, response);
                 break;
-            case "/notes":
+            case "/gestion_evaluation":
             	request.setAttribute("user", user);
             	request.setAttribute("modules", Module.toutTrouver());
             	request.setAttribute("listeNotes", Note.listeNotes(user.getIdUser(), info));
-                request.getRequestDispatcher("/page_admin_liste_note.jsp").forward(request, response);
+                request.getRequestDispatcher("/page_admin_liste_module.jsp").forward(request, response);
                 break;
             case "/logout":
             	session.invalidate();	//detruit session

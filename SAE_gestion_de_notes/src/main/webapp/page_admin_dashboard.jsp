@@ -519,13 +519,13 @@
 	            Saisir une note
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="nav-item">
-	            Liste des étudiants
+	            Liste étudiants
 	        </a>
-	        <a href="${pageContext.request.contextPath}/admin/modules" class="nav-item">
-	            Notes
+	        <a href="${pageContext.request.contextPath}/admin/liste_notes" class="nav-item">
+	            Liste des notes
 	        </a>
-	        <a href="${pageContext.request.contextPath}/admin/statistiques" class="nav-item">
-	            Evaluations
+	        <a href="${pageContext.request.contextPath}/admin/gestion_evaluation" class="nav-item">
+	            Gestion des évaluations
 	        </a>
 	
 	        <div class="nav-label">Paramètres</div>
@@ -550,9 +550,7 @@
 	        <div>
 	            <h1>Dashboard</h1>
 	        </div>
-	        <div class="header-actions">
-	            <button class="btn btn-primary">+ Nouvelle action</button>
-	        </div>
+	        
 	    </div>
 	
 	    <div class="stats-grid">

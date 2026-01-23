@@ -20,15 +20,15 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
-    	body {
+
+        body {
             font-family: 'Inter', -apple-system, system-ui, sans-serif;
             background: #fafafa;
             display: flex;
             min-height: 100vh;
         }
-        
-		/* SIDEBAR */
+
+        /* SIDEBAR */
         .sidebar {
             width: 260px;
             background: #ffffff;
@@ -39,7 +39,7 @@
             display: flex;
             flex-direction: column;
         }
-        
+
         .sidebar-header {
             padding: 0 20px 20px;
             border-bottom: 1px solid #f3f4f6;
@@ -263,7 +263,7 @@
 	
 	    <div class="nav-section">
 	        <div class="nav-label">Principal</div>
-	        <a href="${pageContext.request.contextPath}/admin" class="nav-item active">
+	        <a href="${pageContext.request.contextPath}/admin" class="nav-item">
 	            Dashboard
 	        </a>
 	
@@ -271,17 +271,17 @@
 	        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item">
 	            Inscrire un étudiant
 	        </a>
-	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item">
+	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item active">
 	            Saisir une note
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="nav-item">
-	            Étudiants
+	            Liste étudiants
 	        </a>
-	        <a href="${pageContext.request.contextPath}/admin/modules" class="nav-item">
-	            Notes
+	        <a href="${pageContext.request.contextPath}/admin/liste_notes" class="nav-item">
+	            Liste des notes
 	        </a>
-	        <a href="${pageContext.request.contextPath}/admin/statistiques" class="nav-item">
-	            Statistiques
+	        <a href="${pageContext.request.contextPath}/admin/gestion_evaluation" class="nav-item">
+	            Gestion des évaluations
 	        </a>
 	
 	        <div class="nav-label">Paramètres</div>

@@ -19,34 +19,40 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: #f8fafc;
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: #fafafa;
             display: flex;
             min-height: 100vh;
         }
 
+        /* SIDEBAR */
         .sidebar {
             width: 260px;
             background: #ffffff;
             border-right: 1px solid #e5e7eb;
-            padding: 24px 0;
+            padding: 20px 0;
             position: fixed;
             height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #f3f4f6;
         }
 
         .logo {
-            padding: 0 24px 24px;
-            border-bottom: 1px solid #f1f5f9;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .logo-icon {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             background: #0ea5e9;
-            border-radius: 10px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -58,30 +64,85 @@
         .logo-text {
             font-size: 18px;
             font-weight: 700;
+            color: #0f172a;
         }
 
         .nav-section {
-            padding: 20px 16px;
+            flex: 1;
+            padding: 20px 12px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #9ca3af;
+            margin: 16px 12px 8px;
         }
 
         .nav-item {
-            display: block;
-            padding: 10px 14px;
-            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            margin-bottom: 2px;
             border-radius: 6px;
-            color: #475569;
+            color: #6b7280;
             text-decoration: none;
+            transition: all 0.15s;
             font-size: 14px;
             font-weight: 500;
         }
 
         .nav-item:hover {
-            background: #f1f5f9;
+            background: #f9fafb;
+            color: #111827;
         }
 
         .nav-item.active {
-            background: #e0f2fe;
-            color: #0284c7;
+            background: #eff6ff;
+            color: #0ea5e9;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .user-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #9ca3af;
         }
 
         .main-content {
@@ -323,21 +384,52 @@
 %>
 
 <div class="sidebar">
-    <div class="logo">
-        <div class="logo-icon">U</div>
-        <span class="logo-text">UPHF Admin</span>
-    </div>
-
-    <div class="nav-section">
-        <a href="<%= request.getContextPath() %>/admin" class="nav-item">Dashboard</a>
-        <a href="<%= request.getContextPath() %>/admin/inscrire_etudiant" class="nav-item">Inscrire étudiant</a>
-        <a href="<%= request.getContextPath() %>/admin/saisir_note" class="nav-item">Saisir note</a>
-        <a href="<%= request.getContextPath() %>/admin/liste_etudiants" class="nav-item">Liste étudiants</a>
-        <a href="<%= request.getContextPath() %>/admin/liste_notes" class="nav-item active">Liste notes</a>
-        <a href="<%= request.getContextPath() %>/admin/gestion_evaluations" class="nav-item">Gestion évaluations</a>
-        <a href="<%= request.getContextPath() %>/admin/logout" class="nav-item">Déconnexion</a>
-    </div>
-</div>
+	    <div class="sidebar-header">
+	        <div class="logo">
+	            <div class="logo-icon">U</div>
+	            <span class="logo-text">UPHF</span>
+	        </div>
+	    </div>
+	
+	    <div class="nav-section">
+	        <div class="nav-label">Principal</div>
+	        <a href="${pageContext.request.contextPath}/admin" class="nav-item">
+	            Dashboard
+	        </a>
+	
+	        <div class="nav-label">Gestion</div>
+	        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="nav-item">
+	            Inscrire un étudiant
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="nav-item">
+	            Saisir une note
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="nav-item">
+	            Liste étudiants
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/liste_notes" class="nav-item active">
+	            Liste des notes
+	        </a>
+	        <a href="${pageContext.request.contextPath}/admin/gestion_evaluation" class="nav-item">
+	            Gestion des évaluations
+	        </a>
+	
+	        <div class="nav-label">Paramètres</div>
+	        <a href="${pageContext.request.contextPath}/admin/logout" class="nav-item">
+	            Déconnexion
+	        </a>
+	    </div>
+	
+	    <div class="sidebar-footer">
+	        <div class="user-card">
+	            <div class="user-avatar">AD</div>
+	            <div class="user-info">
+	                <h4><%= admin.getPrenom()+" "+admin.getNom()%></h4>
+	                <p>Administrateur</p>
+	            </div>
+	        </div>
+	    </div>
+	</div>
 
 <div class="main-content">
     <div class="header">
