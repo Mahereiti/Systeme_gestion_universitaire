@@ -442,8 +442,8 @@
             <div class="filter-grid">
                 <div class="filter-group">
                     <label>Module</label>
-                    <select name="module">
-                        <option value="">Tous les modules</option>
+                    <select name="module" class="module-select" onchange="this.form.submit()">
+                        <option value="Tous">Tous les modules</option>
                         <% for (Module mod : modules) { %>
                         <option value="<%= mod.getIdMod() %>" <%= String.valueOf(mod.getIdMod()).equals(request.getParameter("module")) ? "selected" : "" %>>
                             <%= mod.getIdMod() %> - <%= mod.getNomMod() %>
@@ -454,22 +454,19 @@
 
                 <div class="filter-group">
                     <label>Semestre</label>
-                    <select name="semestre">
-                        <option value="">Tous les semestres</option>
-                        <option value="S1" <%= "S1".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 1</option>
-                        <option value="S2" <%= "S2".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 2</option>
-                        <option value="S3" <%= "S3".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 3</option>
-                        <option value="S4" <%= "S4".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 4</option>
-                        <option value="S5" <%= "S5".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 5</option>
-                        <option value="S6" <%= "S6".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 6</option>
-                    </select>
-                </div>
-
-                <div class="filter-group">
-                    <label>Note minimale</label>
-                    <input type="number" name="note_min" step="0.01" min="0" max="20"
-                           placeholder="Ex: 10"
-                           value="<%= request.getParameter("note_min") != null ? request.getParameter("note_min") : "" %>">
+                    <select name="semestre" class="filter-select" onchange="this.form.submit()">
+				    	<option value="Tous" ${param.semestre == 'Tous' ? 'selected' : ''}>Tous les semestres</option>
+					    <option value="S1" ${param.semestre == 'S1' ? 'selected' : ''}>Semestre 1</option>
+					    <option value="S2" ${param.semestre == 'S2' ? 'selected' : ''}>Semestre 2</option>
+					    <option value="S3" ${param.semestre == 'S3' ? 'selected' : ''}>Semestre 3</option>
+					    <option value="S4" ${param.semestre == 'S4' ? 'selected' : ''}>Semestre 4</option>
+					    <option value="S5" ${param.semestre == 'S5' ? 'selected' : ''}>Semestre 5</option>
+					    <option value="S6" ${param.semestre == 'S6' ? 'selected' : ''}>Semestre 6</option>
+					    <option value="S7" ${param.semestre == 'S7' ? 'selected' : ''}>Semestre 7</option>
+					    <option value="S8" ${param.semestre == 'S8' ? 'selected' : ''}>Semestre 8</option>
+					    <option value="S9" ${param.semestre == 'S9' ? 'selected' : ''}>Semestre 9</option>
+					    <option value="S10" ${param.semestre == 'S10' ? 'selected' : ''}>Semestre 10</option>
+					</select>
                 </div>
             </div>
 
@@ -521,8 +518,7 @@
             <tr>
                 <td colspan="6" style="text-align:center; padding: 40px;">
                     <% if (request.getParameter("module") != null ||
-                            request.getParameter("semestre") != null ||
-                            request.getParameter("note_min") != null) { %>
+                            request.getParameter("semestre") != null ) { %>
                     Aucune note ne correspond aux filtres sélectionnés
                     <% } else { %>
                     Aucune note enregistrée dans le système

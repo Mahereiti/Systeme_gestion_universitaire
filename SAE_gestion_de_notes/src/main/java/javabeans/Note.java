@@ -121,6 +121,53 @@ public class Note {
         return listeNotes;
 	}
 	
+	static public ArrayList<Note> listerParSemestreMod(String idMod, String semestre) {
+		ArrayList<Note> listeNotes = new ArrayList<Note>();
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT * FROM Note JOIN Module USING(idMod) ";
+		
+		// si on veut un semestre ET un module spécifique
+		if (idMod != null && !idMod.equals("Tous") && semestre != null && !semestre.equals("Tous")) {
+	        sql += "WHERE idMod=? AND semestre=? ";
+	    } else {
+	    	// si on veut un module spécifique pour tous les semestres
+	    	if (idMod != null && !idMod.equals("Tous")) {
+	    		sql += "WHERE idMod=? ";
+	    	} else if (semestre != null && !semestre.equals("Tous")) {
+	    		sql += "WHERE semestre=? ";
+	    	}
+	    }
+		// trie selon 
+		sql += "ORDER BY semestre, idMod";
+		
+		// cree Preparedstatement, modifie les parametres et exécute la requete
+		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            if (idMod != null && !idMod.equals("Tous") && semestre != null && !semestre.equals("Tous")) {
+                ps.setInt(1, Integer.parseInt(idMod));
+                ps.setString(2, semestre);
+    	    } else {
+    	    	// si on veut un module spécifique pour tous les semestres
+    	    	if (idMod != null && !idMod.equals("Tous")) {
+    	            ps.setInt(1, Integer.parseInt(idMod));
+    	    	} else if (semestre != null && !semestre.equals("Tous")) {
+                    ps.setString(1, semestre);
+    	    	}
+    	    }
+            ResultSet rs = ps.executeQuery();
+            
+            while (rs.next()) {
+            	Note n = new Note(rs.getInt("idUser"), rs.getInt("idMod"), rs.getDouble("valeur"));
+            	n.setMod(new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre")));
+            	n.setEtu(Etudiant.trouver(rs.getInt("idUser")));
+                listeNotes.add(n);
+            }
+        } catch (SQLException e) { 
+        	e.printStackTrace(); 
+        }
+        return listeNotes;
+	}
+	
 	static public int nbModulesSuivis(int idUser) {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
