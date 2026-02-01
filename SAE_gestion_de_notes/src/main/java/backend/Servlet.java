@@ -213,7 +213,7 @@ public class Servlet extends HttpServlet {
             case "/gestion_evaluation":
             	request.setAttribute("user", user);
             	request.setAttribute("modules", Module.toutTrouver());
-            	request.setAttribute("listeNotes", Note.listeNotes(user.getIdUser(), info));
+            	request.setAttribute("listeNotes", Note.listeNotesParModule(user.getIdUser(), request.getParameter("module")));
                 request.getRequestDispatcher("/page_admin_liste_module.jsp").forward(request, response);
                 break;
             case "/logout":
@@ -249,7 +249,7 @@ public class Servlet extends HttpServlet {
             case "/notes_module":
             	request.setAttribute("user", user);
             	request.setAttribute("mesModules", Enseigner.trouverMesModules(user.getIdUser()));
-            	request.setAttribute("listeNotes", Note.listeNotes(user.getIdUser(), info));
+            	request.setAttribute("listeNotes", Note.listeNotesParModule(user.getIdUser(), request.getParameter("module")));
                 request.getRequestDispatcher("/page_enseignant_note.jsp").forward(request, response);
                 break;
             case "/logout":
@@ -277,7 +277,7 @@ public class Servlet extends HttpServlet {
         	request.setAttribute("classement", Etudiant.getClassement(user.getIdUser(), user.getIdSpe()));
         	request.setAttribute("nbModValides", Note.nbModulesValides(user.getIdUser()));
         	request.setAttribute("nbModSuivis", Note.nbModulesSuivis(user.getIdUser()));
-        	request.setAttribute("listeNotes", Note.listeNotes(user.getIdUser(), request.getParameter("semestre")));
+        	request.setAttribute("listeNotes", Note.listeNotesSem(user.getIdUser(), request.getParameter("semestre")));
             request.getRequestDispatcher("/page_etudiant_dashboard.jsp").forward(request, response);
         } else {
             switch (info) {

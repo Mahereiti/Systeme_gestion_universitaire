@@ -90,7 +90,7 @@ public class Note {
 	}
 	
 	// methodes specifiques
-	static public ArrayList<Note> listeNotes(int idUser, String semestre) {
+	static public ArrayList<Note> listeNotesSem(int idUser, String semestre) {
 		ArrayList<Note> listeNotes = new ArrayList<Note>();
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
@@ -113,6 +113,43 @@ public class Note {
             	Note n = new Note(idUser, rs.getInt("idMod"), rs.getDouble("valeur"));
             	n.setMod(new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre")));
             	n.setEtu(Etudiant.trouver(idUser));
+                listeNotes.add(n);
+            }
+        } catch (SQLException e) { 
+        	e.printStackTrace(); 
+        }
+        return listeNotes;
+	}
+	
+	static public ArrayList<Note> listeNotesParModule(int idEns, String idMod) {
+		ArrayList<Note> listeNotes = new ArrayList<Note>();
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT * FROM Note JOIN Module USING(idMod) JOIN Enseigner USING(idMod) WHERE Enseigner.idUser=? ";
+		
+		// si on veut un semestre spécifique
+		int idModSelect = 0;
+		try {
+			idModSelect = Integer.parseInt(idMod);
+		} catch (Exception e) {}
+		if (idModSelect != 0) {
+	        sql += "AND idMod=? ";
+	    }
+		
+		sql += "ORDER BY nomMod";
+		
+		// cree Preparedstatement, modifie les parametres et exécute la requete
+		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+			ps.setInt(1, idEns);
+			if (idModSelect != 0) {
+                ps.setInt(2, idModSelect);
+            }
+            ResultSet rs = ps.executeQuery();
+            
+            while (rs.next()) {
+            	Note n = new Note(rs.getInt("idUser"), rs.getInt("idMod"), rs.getDouble("valeur"));
+            	n.setMod(new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre")));
+            	n.setEtu(Etudiant.trouver(rs.getInt("idUser")));
                 listeNotes.add(n);
             }
         } catch (SQLException e) { 

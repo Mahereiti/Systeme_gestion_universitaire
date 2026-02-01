@@ -24,28 +24,34 @@
             min-height: 100vh;
         }
 
+        /* SIDEBAR */
         .sidebar {
             width: 260px;
             background: #ffffff;
             border-right: 1px solid #e5e7eb;
-            padding: 24px 0;
+            padding: 20px 0;
             position: fixed;
             height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #f3f4f6;
         }
 
         .logo {
-            padding: 0 24px 24px;
-            border-bottom: 1px solid #f1f5f9;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .logo-icon {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             background: #0ea5e9;
-            border-radius: 10px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -57,30 +63,76 @@
         .logo-text {
             font-size: 18px;
             font-weight: 700;
+            color: #0f172a;
         }
 
         .nav-section {
-            padding: 20px 16px;
+            flex: 1;
+            padding: 20px 12px;
         }
 
         .nav-item {
-            display: block;
-            padding: 10px 14px;
-            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            margin-bottom: 2px;
             border-radius: 6px;
-            color: #475569;
+            color: #6b7280;
             text-decoration: none;
+            transition: all 0.15s;
             font-size: 14px;
             font-weight: 500;
         }
 
         .nav-item:hover {
-            background: #f1f5f9;
+            background: #f9fafb;
+            color: #111827;
         }
 
         .nav-item.active {
-            background: #e0f2fe;
-            color: #0284c7;
+            background: #eff6ff;
+            color: #0ea5e9;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .user-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #9ca3af;
         }
 
         .main-content {
@@ -228,12 +280,12 @@
         return;
     }
 
-    List<Module> mesModules = (List<Module>) request.getAttribute("mesModules");
+    ArrayList<Module> mesModules = (ArrayList<Module>) request.getAttribute("mesModules");
     if (mesModules == null) {
         mesModules = new ArrayList<Module>();
     }
 
-    List<Note> listeNotes = (List<Note>) request.getAttribute("listeNotes");
+    ArrayList<Note> listeNotes = (ArrayList<Note>) request.getAttribute("listeNotes");
     if (listeNotes == null) {
         listeNotes = new ArrayList<Note>();
     }
@@ -248,13 +300,30 @@
 
 <div class="sidebar">
     <div class="logo">
-        <div class="logo-icon">E</div>
-        <span class="logo-text">UPHF Ens.</span>
+        <div class="logo-icon">U</div>
+        <span class="logo-text">UPHF</span>
     </div>
+
     <div class="nav-section">
-        <a href="<%= request.getContextPath() %>/enseignant" class="nav-item">Dashboard</a>
-        <a href="<%= request.getContextPath() %>/enseignant/notes_module" class="nav-item active">Mes notes</a>
-        <a href="<%= request.getContextPath() %>/enseignant/logout" class="nav-item">Déconnexion</a>
+        <a href="${pageContext.request.contextPath}/enseignant" class="nav-item">
+            Dashboard
+        </a>
+        <a href="${pageContext.request.contextPath}/enseignant/notes_module" class="nav-item active">
+            Notes
+        </a>
+        <a href="${pageContext.request.contextPath}/enseignant/logout" class="nav-item">
+            Déconnexion
+        </a>
+    </div>
+    
+    <div class="sidebar-footer">
+        <div class="user-card">
+            <div class="user-avatar"><%=ens.getPrenom().charAt(0)+""+ens.getNom().charAt(0) %></div>
+            <div class="user-info">
+                <h4><%= ens.getPrenom()+" "+ens.getNom()%></h4>
+                <p>Enseignant</p>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -268,7 +337,7 @@
         <form action="<%= request.getContextPath() %>/enseignant/notes_module" method="get">
             <label>Sélectionner un module :</label>
             <select name="module" onchange="this.form.submit()">
-                <option value="">Choisir un module</option>
+                <option value="0">Tous les modules...</option>
                 <% for (Module mod : mesModules) { %>
                 <option value="<%= mod.getIdMod() %>"
                         <%= (moduleParam != null && moduleParam.equals(String.valueOf(mod.getIdMod()))) ? "selected" : "" %>>
@@ -278,35 +347,15 @@
             </select>
         </form>
     </div>
-
-    <% if (!listeNotes.isEmpty()) { %>
-    <div class="stats-bar">
-        <div class="stat-item">
-            <div class="stat-value"><%= moyenne != null ? String.format("%.2f", moyenne) : "—" %></div>
-            <div class="stat-label">Moyenne</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-value"><%= nbEtudiants != null ? nbEtudiants : 0 %></div>
-            <div class="stat-label">Étudiants</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-value"><%= nbValides != null ? nbValides : 0 %></div>
-            <div class="stat-label">Validés</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-value"><%= tauxReussite != null ? String.format("%.0f%%", tauxReussite) : "—" %></div>
-            <div class="stat-label">Taux réussite</div>
-        </div>
-    </div>
-    <% } %>
-
+    
     <div class="table-card">
         <table>
             <thead>
             <tr>
+                <th>Spécialité</th>
+                <th>Module</th>
                 <th>Étudiant</th>
                 <th>INE</th>
-                <th>Spécialité</th>
                 <th>Note</th>
                 <th>Statut</th>
             </tr>
@@ -328,15 +377,16 @@
                     else classe = "note-bad";
             %>
             <tr>
+                <td><%= note.getEtu().getSpe().getNom() %></td>
+                <td><%= note.getMod().getNomMod() %></td>
                 <td><%= note.getEtu().getPrenom() %> <%= note.getEtu().getNom() %></td>
                 <td><%= note.getEtu().getIne() %></td>
-                <td><%= note.getEtu().getSpe().getNom() %></td>
                 <td><span class="note-badge <%= classe %>"><%= valeur %></span></td>
                 <td>
                     <% if (valeur >= 10) { %>
-                    <span style="color:#16a34a;font-weight:600;">✓ Validé</span>
+                    <span style="color:#16a34a;font-weight:600;">Validé</span>
                     <% } else { %>
-                    <span style="color:#dc2626;font-weight:600;">✗ Non validé</span>
+                    <span style="color:#dc2626;font-weight:600;">Non validé</span>
                     <% } %>
                 </td>
             </tr>

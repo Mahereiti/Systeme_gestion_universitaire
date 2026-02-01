@@ -400,7 +400,7 @@
 
     <div class="sidebar-footer">
         <div class="user-card">
-            <div class="user-avatar">JD</div>
+            <div class="user-avatar"><%=etu.getPrenom().charAt(0)+""+etu.getNom().charAt(0) %></div>
             <div class="user-info">
                 <h4><%= etu.getPrenom()+" "+etu.getNom()%></h4>
                 <p>Étudiant - INE <%= etu.getIne()%></p>
