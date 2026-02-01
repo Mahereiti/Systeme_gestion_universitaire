@@ -179,7 +179,7 @@
 	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="nav-item">
 	            Liste étudiants
 	        </a>
-	        <a href="${pageContext.request.contextPath}/admin/note" class="nav-item">
+	        <a href="${pageContext.request.contextPath}/admin/liste_notes" class="nav-item">
 	            Liste des notes
 	        </a>
 	        <a href="${pageContext.request.contextPath}/admin/gestion_evaluation" class="nav-item">

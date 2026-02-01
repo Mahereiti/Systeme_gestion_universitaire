@@ -381,14 +381,22 @@
     }
 
     ArrayList<Note> listeNotes = (ArrayList<Note>) request.getAttribute("listeNotes");
+    Map<String, Double> statsNotes = (Map<String, Double>) request.getAttribute("statsNotes");
     if (listeNotes == null) {
         listeNotes = new ArrayList<Note>();
     }
+    
+    double moyenne = 0;
+    int nbNotes = 0;
+    int nbNotesValides = 0;
+    double tauxReussite = 0;
 
-    Double moyenne = (Double) request.getAttribute("moyenne");
-    Integer total = (Integer) request.getAttribute("total");
-    Integer valides = (Integer) request.getAttribute("valides");
-    Double tauxReussite = (Double) request.getAttribute("tauxReussite");
+    if (statsNotes != null) {
+        moyenne = statsNotes.getOrDefault("moyenne", 0.0);
+        nbNotes = statsNotes.getOrDefault("nbNotes", 0.0).intValue();
+        nbNotesValides = statsNotes.getOrDefault("nbNotesValides", 0.0).intValue();
+        tauxReussite = statsNotes.getOrDefault("tauxReussite", 0.0);
+    }
 %>
 
 <div class="sidebar">
@@ -455,7 +463,7 @@
                         <% for (Specialite spe : specialites) { %>
                         <option value="<%= spe.getIdSpe() %>"
                                 <%= String.valueOf(spe.getIdSpe()).equals(request.getParameter("specialite")) ? "selected" : "" %>>
-                            <%= spe.getNom() %>
+                            <%= spe.getNom()+" - "+spe.getAnnee() %>
                         </option>
                         <% } %>
                     </select>
@@ -493,29 +501,25 @@
 					</select>
                 </div>
             </div>
-
-            <div style="margin-top: 16px; text-align: right;">
-                <button type="submit" class="btn-filter">🔍 Filtrer</button>
-            </div>
         </form>
     </div>
 
     <% if (listeNotes.size() > 0) { %>
     <div class="stats-bar">
         <div class="stat-item">
-            <div class="stat-value"><%= moyenne != null ? String.format("%.2f", moyenne) : "—" %></div>
+            <div class="stat-value"><%= moyenne != 0 ? String.format("%.2f", moyenne) : "—" %></div>
             <div class="stat-label">Moyenne générale</div>
         </div>
         <div class="stat-item">
-            <div class="stat-value"><%= total != null ? total : 0 %></div>
+            <div class="stat-value"><%= nbNotes != 0 ? nbNotes : 0 %></div>
             <div class="stat-label">Total notes</div>
         </div>
         <div class="stat-item">
-            <div class="stat-value"><%= valides != null ? valides : 0 %></div>
+            <div class="stat-value"><%= nbNotesValides != 0 ? nbNotesValides : 0 %></div>
             <div class="stat-label">Notes ≥ 10</div>
         </div>
         <div class="stat-item">
-            <div class="stat-value"><%= tauxReussite != null ? String.format("%.0f%%", tauxReussite) : "—" %></div>
+            <div class="stat-value"><%= tauxReussite != 0 ? String.format("%.0f%%", tauxReussite) : "—" %></div>
             <div class="stat-label">Taux de réussite</div>
         </div>
     </div>
@@ -552,7 +556,7 @@
             <% } else {
                 for (Note note : listeNotes) { %>
             <tr>
-                <td><span class="badge badge-info"><%= note.getEtu().getSpe().getNom() %></span></td>
+                <td><span class="badge badge-info"><%= note.getEtu().getSpe().getNom()+" - "+note.getEtu().getSpe().getAnnee() %></span></td>
                 <td><%= note.getMod().getSemestre() %></td>
                 <td><%= note.getMod().getIdMod() %> - <%= note.getMod().getNomMod() %></td>
                 <td><%= note.getEtu().getPrenom() %> <%= note.getEtu().getNom() %></td>

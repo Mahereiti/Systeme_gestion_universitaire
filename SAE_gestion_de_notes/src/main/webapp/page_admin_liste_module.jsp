@@ -523,6 +523,10 @@
                 <option value="S4" <%= "S4".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 4</option>
                 <option value="S5" <%= "S5".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 5</option>
                 <option value="S6" <%= "S6".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 6</option>
+                <option value="S7" <%= "S7".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 7</option>
+                <option value="S8" <%= "S8".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 8</option>
+                <option value="S9" <%= "S9".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 9</option>
+                <option value="S10" <%= "S10".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 10</option>
             </select>
         </form>
     </div>

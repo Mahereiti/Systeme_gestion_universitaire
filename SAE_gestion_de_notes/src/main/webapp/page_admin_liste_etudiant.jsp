@@ -348,7 +348,7 @@
                 <option value="">Toutes les spécialités</option>
                 <% for (Specialite spe : specialites) { %>
                 <option value="<%= spe.getIdSpe() %>" <%= String.valueOf(spe.getIdSpe()).equals(request.getParameter("specialite")) ? "selected" : "" %>>
-                    <%= spe.getNom() %>
+                    <%= spe.getNom()+" - "+spe.getAnnee() %>
                 </option>
                 <% } %>
             </select>
@@ -377,7 +377,7 @@
             <% } else {
                 for (Etudiant etu : listeEtu) { %>
             <tr>
-                <td><span class="badge badge-info"><%= etu.getSpe().getNom() %></span></td>
+                <td><span class="badge badge-info"><%= etu.getSpe().getNom()+" - "+etu.getSpe().getAnnee() %></span></td>
                 <td><%= etu.getNom() %></td>
                 <td><%= etu.getPrenom() %></td>
                 <td><%= etu.getIne() %></td>

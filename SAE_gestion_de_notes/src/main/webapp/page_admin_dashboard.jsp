@@ -536,7 +536,7 @@
 	
 	    <div class="sidebar-footer">
 	        <div class="user-card">
-	            <div class="user-avatar">AD</div>
+            <div class="user-avatar"><%=u.getPrenom().charAt(0)+""+u.getNom().charAt(0) %></div>
 	            <div class="user-info">
 	                <h4><%= u.getPrenom()+" "+u.getNom()%></h4>
 	                <p>Administrateur</p>
@@ -548,7 +548,7 @@
 	<div class="main-content">
 	    <div class="header">
 	        <div>
-	            <h1>Dashboard</h1>
+	            <h1>Espace admin</h1>
 	        </div>
 	        
 	    </div>
@@ -582,35 +582,7 @@
 	            <div class="stat-value"><%=request.getAttribute("nbNotes") %></div>
 	        </div>
 	    </div>
-	
-	    <h2 class="section-title">Actions rapides</h2>
-	    <div class="actions-grid">
-	        <a href="${pageContext.request.contextPath}/admin/inscrire_etudiant" class="action-card">
-	            <div class="action-header">
-	                <div class="action-icon">ð¤</div>
-	            </div>
-	            <div class="action-title">Inscrire un étudiant</div>
-	            <p class="action-desc">Créer un nouveau profil étudiant et l'assigner à une spécialité</p>
-	        </a>
-	
-	        <a href="${pageContext.request.contextPath}/admin/saisir_note" class="action-card">
-	            <div class="action-header">
-	                <div class="action-icon">ð</div>
-	            </div>
-	            <div class="action-title">Saisir une note</div>
-	            <p class="action-desc">Enregistrer les résultats d'un étudiant pour un module</p>
-	        </a>
-	
-	        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="action-card">
-	            <div class="action-header">
-	                <div class="action-icon">ð</div>
-	            </div>
-	            <div class="action-title">Liste des étudiants</div>
-	            <p class="action-desc">Consulter et gérer tous les étudiants inscrits</p>
-	        </a>
-	    </div>
-		
-		
+
 		<!-- Recupere utilisateur (javabean) -->
 		<%
 		List<Map<String, Object>> listeStats = (List<Map<String, Object>>) request.getAttribute("listeStats");
@@ -636,6 +608,7 @@
 		            if (!spe.equals(derniereSpe)) {
 		                if (!first) { out.print("</div></details>"); } // Ferme le précédent
 		                first = false;
+		                derniereSpe = spe;
 		    %>
 		                <details class="spe-group" open>
 		                    <summary class="row-spe">
@@ -643,22 +616,16 @@
 		                        <span class="chevron">▼</span>
 		                    </summary>
 		                    <div class="spe-content">
-		    <% 
-		                derniereSpe = spe;
-		            } 
-		    %>
+		    			<%}%>
 		                <div class="row-data">
 		                    <span class="col-annee">Année <%= stat.get("annee") %></span>
 		                    <span class="col-nb"><%= stat.get("nbEtu") %> étudiants</span>
 		                </div>
-		    <% 
-		        }
-		        out.print("</div></details>"); // Ferme le dernier
-		    } 
-		    %>
+		    		<%}%>
+		        </div></details>
+		    <%}%>
+			</div>
 		</div>
 		
-		
-	</div>
 	</body>
 </html>

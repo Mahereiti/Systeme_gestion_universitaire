@@ -6,6 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import backend.DbConnect;
 
@@ -272,5 +274,30 @@ public class Note {
 			e.printStackTrace();
 		}
 		return 0;
+	}
+
+	public static Map<String, Double> statsNotesParSpeSemestreMod(String idSpe, String semestre, String idMod) {
+		ArrayList<Note> listeNotes = Note.listerParSpeSemestreMod(idSpe, semestre, idMod);
+		
+		// Calcul des stats
+	    double somme = 0;
+	    double nbValides = 0;
+	    double total = listeNotes.size();
+
+	    for (Note n : listeNotes) {
+	        somme += n.getValeur();
+	        if (n.getValeur() >= 10) {
+	            nbValides++;
+	        }
+	    }
+	    
+	    // On stocke tout dans une Map pour un accès facile
+	    Map<String, Double> stats = new HashMap<>();
+	    stats.put("moyenne", total > 0 ? somme / total : 0.0);
+	    stats.put("nbNotes", total);
+	    stats.put("nbNotesValides", nbValides);
+	    stats.put("tauxReussite", total > 0 ? (nbValides / total) * 100 : 0.0);
+
+	    return stats;
 	}
 }
