@@ -166,7 +166,9 @@
         }
 
         .modules-grid {
-            display: grid;
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 16px;
             margin-bottom: 24px;
@@ -177,13 +179,8 @@
             border: 1px solid #e5e7eb;
             border-radius: 8px;
             padding: 20px;
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-
-        .module-card:hover {
-            border-color: #0ea5e9;
-            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+            min-width: 300px;
+    		flex: 0 0 auto;
         }
 
         .module-header {
@@ -197,7 +194,6 @@
             font-size: 15px;
             font-weight: 600;
             color: #0f172a;
-            margin-bottom: 4px;
         }
 
         .module-code {
@@ -355,9 +351,12 @@
 <!-- Recupere utilisateur (javabean) -->
 <%Utilisateur u = (Utilisateur) session.getAttribute("user");%>
 <div class="sidebar">
-    <div class="logo">
-        <div class="logo-icon">U</div>
-        <span class="logo-text">UPHF</span>
+	
+    <div class="sidebar-header">
+        <div class="logo">
+            <div class="logo-icon">U</div>
+            <span class="logo-text">UPHF</span>
+        </div>
     </div>
 
     <div class="nav-section">
@@ -399,13 +398,13 @@
 				<div class="module-title">Aucun module enseigné...</div>
 			</div>
 		<%} else { %>
-		<%for (int i=0; i<mesModules.size() && i<3; i++) {%>
+		<%for (int i=0; i<mesModules.size(); i++) {%>
         <div class="module-card">
             <div class="module-header">
-				<div>
-					<div class="module-title"><%=mesModules.get(i).getNomMod() %></div>
-					<span class="module-badge"><%=mesModules.get(i).getSemestre() %></span>
-				</div>
+					<div class="module-title">
+						<span class="module-badge"><%=mesModules.get(i).getSemestre() %></span>
+						<%=mesModules.get(i).getNomMod() %>
+					</div>
 			</div>
             <div class="module-stats">
                 <div class="stat">

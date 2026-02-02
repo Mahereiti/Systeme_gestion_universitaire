@@ -299,9 +299,11 @@
 %>
 
 <div class="sidebar">
-    <div class="logo">
-        <div class="logo-icon">U</div>
-        <span class="logo-text">UPHF</span>
+    <div class="sidebar-header">
+        <div class="logo">
+            <div class="logo-icon">U</div>
+            <span class="logo-text">UPHF</span>
+        </div>
     </div>
 
     <div class="nav-section">
@@ -379,7 +381,7 @@
             <tr>
                 <td><%= note.getEtu().getSpe().getNom() %></td>
                 <td><%= note.getMod().getNomMod() %></td>
-                <td><%= note.getEtu().getPrenom() %> <%= note.getEtu().getNom() %></td>
+                <td><%= note.getEtu().getNom().toUpperCase() %> <%= note.getEtu().getPrenom() %></td>
                 <td><%= note.getEtu().getIne() %></td>
                 <td><span class="note-badge <%= classe %>"><%= valeur %></span></td>
                 <td>

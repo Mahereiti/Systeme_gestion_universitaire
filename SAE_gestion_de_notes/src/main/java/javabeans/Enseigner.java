@@ -64,7 +64,11 @@ public class Enseigner {
 		
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT * FROM Enseigner JOIN Module USING(idMod) WHERE idUser=?";
+		String sql = "SELECT M.*, " +
+	             "(SELECT COUNT(*) FROM Etudiant WHERE idSpe=(SELECT idSpe FROM SpeMod WHERE idMod=M.idMod)) as nbEtu, " +
+	             "(SELECT AVG(valeur) FROM Note WHERE idMod=M.idMod) as moy, " +
+	             "(SELECT AVG(qualiteSupport) FROM Evaluation WHERE idMod=M.idMod) as satisfaction " +
+	             "FROM Enseigner JOIN Module M USING(idMod) WHERE idUser=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
@@ -76,6 +80,9 @@ public class Enseigner {
 				mod.setIdMod(rs.getInt("idMod"));
 				mod.setNomMod(rs.getString("nomMod"));
 				mod.setSemestre(rs.getString("semestre"));
+				mod.setNbEtudiants(rs.getInt("nbEtu"));
+				mod.setMoyenne(rs.getDouble("moy"));
+				mod.setSatisfaction(rs.getDouble("satisfaction"));
 				listeMod.add(mod);
 			}
 			
