@@ -274,10 +274,10 @@ public class Servlet extends HttpServlet {
     	
 		// redirige l'étudiant vers ses différentes pages (selon l'action réalisée)
         if (info == null || info.equals("/")) {
-        	request.setAttribute("moyenne", Note.calculerMoyenne(user.getIdUser()));
-        	request.setAttribute("classement", Etudiant.getClassement(user.getIdUser(), user.getIdSpe()));
-        	request.setAttribute("nbModValides", Note.nbModulesValides(user.getIdUser()));
-        	request.setAttribute("nbModSuivis", Note.nbModulesSuivis(user.getIdUser()));
+        	request.setAttribute("moyenne", Note.calculerMoyenne(user.getIdUser(), request.getParameter("semestre")));
+        	request.setAttribute("classement", Etudiant.getClassement(user.getIdUser(), user.getIdSpe(), request.getParameter("semestre")));
+        	request.setAttribute("nbModValides", Note.nbModulesValides(user.getIdUser(), request.getParameter("semestre")));
+        	request.setAttribute("nbModSuivis", Note.nbModulesSuivis(user.getIdUser(), request.getParameter("semestre")));
         	request.setAttribute("listeNotes", Note.listeNotesSem(user.getIdUser(), request.getParameter("semestre")));
             request.getRequestDispatcher("/page_etudiant_dashboard.jsp").forward(request, response);
         } else {

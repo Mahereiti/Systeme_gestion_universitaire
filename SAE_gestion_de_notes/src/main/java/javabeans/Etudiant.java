@@ -243,34 +243,45 @@ public class Etudiant extends Utilisateur {
 		return 0;
 	}
 	
-	static public String getClassement(int idUser, int idSpe) {
-		// Recupere connexion bdd
-		Connection connexion = DbConnect.getConnection();
-		String sqlRang = "SELECT COUNT(*)+1 AS rang FROM (SELECT AVG(valeur) as moy FROM Note "
-				+ "JOIN Etudiant USING(idUser) WHERE idSpe=? GROUP BY idUser) "	//filtre par spe et par etudiant
-				+ "WHERE moy > (SELECT AVG(valeur) FROM Note WHERE idUser=?)";
-		
-		String sqlTotal = "SELECT COUNT(*) AS total FROM Etudiant WHERE idSpe=?";
-		
-		int rang = 1;
-		int total = 1;
-		
-		// cree Preparedstatement, modifie les parametres et exécute les requetes
-        try {
-        	PreparedStatement psRang = connexion.prepareStatement(sqlRang);
-			psRang.setInt(1, idSpe);
-			psRang.setInt(2, idUser);
-			ResultSet rsRang = psRang.executeQuery();
-			
-			PreparedStatement psTot = connexion.prepareStatement(sqlTotal);
-			psTot.setInt(1, idSpe);
-			ResultSet rsTotal = psTot.executeQuery();
-			
-			if (rsRang.next()) rang = rsRang.getInt("rang");
-			if (rsTotal.next()) total = rsTotal.getInt("total");
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-		return rang+"/"+total;
+	static public String getClassement(int idUser, int idSpe, String semestre) {
+	    // Recupere connexion bdd
+	    Connection connexion = DbConnect.getConnection();
+	    
+	    // Filtre pour le semestre
+	    String filtre = (semestre != null && !semestre.equals("Tous")) ? " AND semestre = ?" : "";
+
+	    // Requête pour le rang : on compte combien d'étudiants ont une moyenne strictement supérieure
+	    String sqlRang = "SELECT COUNT(*) + 1 AS rang FROM (" +
+	                     "  SELECT AVG(valeur) as moy FROM Note JOIN Module USING(idMod) JOIN Etudiant USING(idUser) " +
+	                     "  WHERE idSpe = ?" + filtre + " GROUP BY idUser" +
+	                     ") AS t WHERE moy > (SELECT AVG(valeur) FROM Note JOIN Module USING(idMod) WHERE idUser = ?" + filtre + ")";
+	    
+	    String sqlTotal = "SELECT COUNT(*) AS total FROM Etudiant WHERE idSpe=?";
+	    
+	    int rang = 1;
+	    int total = 0;
+	    
+	    // cree Preparedstatement, modifie les parametres et exécute les requetes
+	    try {
+	        PreparedStatement psRang = connexion.prepareStatement(sqlRang);
+	        int i = 1;
+	        psRang.setInt(i++, idSpe);
+	        if (!filtre.isEmpty()) psRang.setString(i++, semestre);
+	        psRang.setInt(i++, idUser);
+	        if (!filtre.isEmpty()) psRang.setString(i++, semestre);
+	        
+	        ResultSet rsRang = psRang.executeQuery();
+	        if (rsRang.next()) rang = rsRang.getInt("rang");
+	        
+	        PreparedStatement psTot = connexion.prepareStatement(sqlTotal);
+	        psTot.setInt(1, idSpe);
+	        ResultSet rsTotal = psTot.executeQuery();
+	        if (rsTotal.next()) total = rsTotal.getInt("total");
+	        
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    
+	    return rang + " / " + total;
 	}
 }

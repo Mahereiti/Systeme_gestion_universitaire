@@ -207,14 +207,21 @@ public class Note {
         return listeNotes;
 	}
 	
-	static public int nbModulesSuivis(int idUser) {
+	static public int nbModulesSuivis(int idUser, String semestre) {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT COUNT(*) AS total FROM Note WHERE idUser=?";
+		String sql = "SELECT COUNT(*) AS total FROM Note JOIN Module USING(idMod) WHERE idUser=?";
+		
+		if (semestre != null && !semestre.equals("Tous")) {
+	        sql += " AND semestre=?";
+	    }
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
 		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
             ps.setInt(1, idUser);
+            if (semestre != null && !semestre.equals("Tous")) {
+                ps.setString(2, semestre);
+    	    }
             ResultSet rs = ps.executeQuery();
             
             if (rs.next()) return rs.getInt("total");
@@ -224,14 +231,21 @@ public class Note {
         return 0;
 	}
 	
-	static public int nbModulesValides(int idUser) {
+	static public int nbModulesValides(int idUser, String semestre) {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT COUNT(*) AS total FROM Note WHERE idUser=? AND valeur>=10";
+		String sql = "SELECT COUNT(*) AS total FROM Note JOIN Module USING(idMod) WHERE idUser=? AND valeur>=10";
+		
+		if (semestre != null && !semestre.equals("Tous")) {
+	        sql += " AND semestre=?";
+	    }
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
 		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
             ps.setInt(1, idUser);
+            if (semestre != null && !semestre.equals("Tous")) {
+                ps.setString(2, semestre);
+    	    }
             ResultSet rs = ps.executeQuery();
             
             if (rs.next()) return rs.getInt("total");
@@ -241,14 +255,21 @@ public class Note {
         return 0;
 	}
 	
-	static public double calculerMoyenne(int idUser) {
+	static public double calculerMoyenne(int idUser, String semestre) {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT AVG(valeur) AS moyenne FROM Note WHERE idUser=?";
+		String sql = "SELECT AVG(valeur) AS moyenne FROM Note JOIN Module USING(idMod) WHERE idUser=?";
+		
+		if (semestre != null && !semestre.equals("Tous")) {
+	        sql += " AND semestre=?";
+	    }
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
 		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
             ps.setInt(1, idUser);
+            if (semestre != null && !semestre.equals("Tous")) {
+                ps.setString(2, semestre);
+    	    }
             ResultSet rs = ps.executeQuery();
             
             if (rs.next()) return rs.getDouble("moyenne");

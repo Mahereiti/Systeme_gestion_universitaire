@@ -414,6 +414,24 @@
         <h1>Bonjour <%= etu.getPrenom()%></h1>
         <p><%=etu.getSpe().getNom()+" - "+etu.getSpe().getAnnee() %></p>
     </div>
+    
+    <div>
+    	<form action="etudiant" method="get">
+		    <select name="semestre" class="filter-select" onchange="this.form.submit()">
+		    	<option value="Tous" ${param.semestre == 'Tous' ? 'selected' : ''}>Tous les semestres</option>
+			    <option value="S1" ${param.semestre == 'S1' ? 'selected' : ''}>Semestre 1</option>
+			    <option value="S2" ${param.semestre == 'S2' ? 'selected' : ''}>Semestre 2</option>
+			    <option value="S3" ${param.semestre == 'S3' ? 'selected' : ''}>Semestre 3</option>
+			    <option value="S4" ${param.semestre == 'S4' ? 'selected' : ''}>Semestre 4</option>
+			    <option value="S5" ${param.semestre == 'S5' ? 'selected' : ''}>Semestre 5</option>
+			    <option value="S6" ${param.semestre == 'S6' ? 'selected' : ''}>Semestre 6</option>
+			    <option value="S7" ${param.semestre == 'S7' ? 'selected' : ''}>Semestre 7</option>
+			    <option value="S8" ${param.semestre == 'S8' ? 'selected' : ''}>Semestre 8</option>
+			    <option value="S9" ${param.semestre == 'S9' ? 'selected' : ''}>Semestre 9</option>
+			    <option value="S10" ${param.semestre == 'S10' ? 'selected' : ''}>Semestre 10</option>
+			</select>
+		</form>
+    </div>
 
     <div class="top-grid">
         <div class="moyenne-card">
@@ -448,21 +466,6 @@
     <div class="table-card">
         <div class="table-header">
             <h3 class="table-title">Notes</h3>
-	        <form action="etudiant" method="get">
-			    <select name="semestre" class="filter-select" onchange="this.form.submit()">
-			    	<option value="Tous" ${param.semestre == 'Tous' ? 'selected' : ''}>Tous les semestres</option>
-				    <option value="S1" ${param.semestre == 'S1' ? 'selected' : ''}>Semestre 1</option>
-				    <option value="S2" ${param.semestre == 'S2' ? 'selected' : ''}>Semestre 2</option>
-				    <option value="S3" ${param.semestre == 'S3' ? 'selected' : ''}>Semestre 3</option>
-				    <option value="S4" ${param.semestre == 'S4' ? 'selected' : ''}>Semestre 4</option>
-				    <option value="S5" ${param.semestre == 'S5' ? 'selected' : ''}>Semestre 5</option>
-				    <option value="S6" ${param.semestre == 'S6' ? 'selected' : ''}>Semestre 6</option>
-				    <option value="S7" ${param.semestre == 'S7' ? 'selected' : ''}>Semestre 7</option>
-				    <option value="S8" ${param.semestre == 'S8' ? 'selected' : ''}>Semestre 8</option>
-				    <option value="S9" ${param.semestre == 'S9' ? 'selected' : ''}>Semestre 9</option>
-				    <option value="S10" ${param.semestre == 'S10' ? 'selected' : ''}>Semestre 10</option>
-				</select>
-			</form>
         </div>
         
 		<!-- Recupere liste de notes -->
