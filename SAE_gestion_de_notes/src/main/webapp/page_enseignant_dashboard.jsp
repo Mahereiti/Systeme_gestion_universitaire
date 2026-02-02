@@ -390,7 +390,7 @@
     </div>
 
     <div class="modules-grid">
-		<!-- Recupere liste de notes -->
+		<!-- Recupere liste de modules -->
 		<%ArrayList<Module> mesModules = (ArrayList<Module>) request.getAttribute("mesModules");%>
 
 		<%if (mesModules.size()==0) {%>

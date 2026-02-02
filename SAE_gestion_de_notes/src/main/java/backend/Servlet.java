@@ -174,6 +174,14 @@ public class Servlet extends HttpServlet {
 	    	request.setAttribute("nbMod", Module.compterMod());
 	    	request.setAttribute("nbNotes", Note.compterNotes());
 	    	request.setAttribute("listeStats", Admin.getStatsDashboard());
+	    	
+	    	int idModEval;
+        	if (request.getParameter("idModEval")==null) idModEval = 0;
+        	else idModEval = Integer.parseInt(request.getParameter("idModEval"));
+        	request.setAttribute("statsMod", Evaluation.calculerStats(user.getIdUser(), idModEval));
+        	request.setAttribute("commentaires", Evaluation.getCommentaires(user.getIdUser(), idModEval));
+        	request.setAttribute("listeMod", Module.toutTrouver());
+        	
 	        request.getRequestDispatcher("/page_admin_dashboard.jsp").forward(request, response);
 	    } else {
 	        switch (info) {

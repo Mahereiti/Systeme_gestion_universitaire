@@ -3,6 +3,7 @@
 <!-- Importer bibliotheques -->
 <%@ page import="java.util.*" %>
 <%@ page import="javabeans.Admin" %>
+<%@ page import="javabeans.Module" %>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -205,11 +206,6 @@
             transition: all 0.2s;
         }
 
-        .stat-card:hover {
-            border-color: #d1d5db;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-
         .stat-header {
             display: flex;
             justify-content: space-between;
@@ -261,11 +257,6 @@
             text-decoration: none;
             transition: all 0.2s;
             display: block;
-        }
-
-        .action-card:hover {
-            border-color: #0ea5e9;
-            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
         }
 
         .action-header {
@@ -347,6 +338,121 @@
         tbody tr:hover {
             background: #fafafa;
         }
+        
+        
+        
+        .evaluations-section {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .filter-select {
+            padding: 6px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .eval-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .eval-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .eval-label {
+            font-size: 14px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 32px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0ea5e9, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            transition: width 0.8s ease;
+        }
+
+        .comments-section {
+            margin-top: 32px;
+        }
+
+        .comment-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .comment-text {
+            font-size: 14px;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .comment-meta {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .eval-item {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        
+        
+        
 
 /* TABLE CARD & HEADER */
 .table-card {
@@ -405,36 +511,7 @@
     color: #111827;
 }
 
-/* PETITE ANIMATION CHEVRON */
-.chevron {
-    font-size: 10px;
-    transition: transform 0.2s;
-    color: #9ca3af;
-}
 
-.spe-group[open] .chevron {
-    transform: rotate(180deg);
-}
-
-.no-data {
-    padding: 30px;
-    text-align: center;
-    color: #9ca3af;
-    font-style: italic;
-}
-
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        .badge.active {
-            background: #dcfce7;
-            color: #16a34a;
-        }
 
         @media (max-width: 1200px) {
             .stats-grid {
@@ -582,6 +659,79 @@
 	            <div class="stat-value"><%=request.getAttribute("nbNotes") %></div>
 	        </div>
 	    </div>
+	    
+	    
+	    
+	<div class="evaluations-section">
+        <%
+		ArrayList<Module> listeMod = (ArrayList<Module>) request.getAttribute("listeMod");
+        // Récupérer le module sélectionné pour les stats
+        String idParam = request.getParameter("idModEval");
+        int idSelected = (idParam != null) ? Integer.parseInt(idParam) : (listeMod.size() > 0 ? listeMod.get(0).getIdMod() : 0);
+        %>
+
+        <div class="section-header">
+            <h2 class="section-title">Évaluations des étudiants</h2>
+            <form method="get" action="">
+                <select name="idModEval" class="filter-select" onchange="this.form.submit()">
+				    <option value="0" ${param.idModEval == '0' ? 'selected' : ''}>Tous les modules</option>
+	                <% String idModEval = request.getParameter("idModEval");
+	                for(Module m : listeMod) { 
+	                	String mIdEval = String.valueOf(m.getIdMod());
+	                    String isSelected = mIdEval.equals(idModEval) ? "selected" : "";
+	                %>
+	                    <option value="<%= mIdEval %>" <%= isSelected %>>
+	                        <%= m.getNomMod() %>
+	                    </option>
+					<% } %>
+				</select>
+            </form>
+        </div>
+        
+        <!-- Recupérer stats du module sélectionné -->
+		<%ArrayList<Double> statsMod = (ArrayList<Double>) request.getAttribute("statsMod");%>
+        <div class="eval-grid">
+            <div class="eval-item">
+                <div class="eval-label">Qualité des supports</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: <%=statsMod.get(0)*20%>%"><%=statsMod.get(0) %>/5</div>
+                </div>
+            </div>
+
+            <div class="eval-item">
+                <div class="eval-label">Qualité pédagogique</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: <%=statsMod.get(1)*20%>%"><%=statsMod.get(1) %>/5</div>
+                </div>
+            </div>
+
+            <div class="eval-item">
+                <div class="eval-label">Temps de travail requis</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: <%=statsMod.get(2)*20%>%"><%=statsMod.get(2) %>/5</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="comments-section">
+            <h3 class="section-title" style="margin-bottom: 16px;">Commentaires</h3>
+            
+	        <!-- Recupérer stats du module sélectionné -->
+			<%ArrayList<String> commentaires = (ArrayList<String>) request.getAttribute("commentaires");%>
+			<% if (commentaires.size()==0) { %>
+				<div class="comment-card">
+					<div class="comment-text">Aucuns commentaires...</div>
+				</div>
+			<% } %>
+			<% for(String com : commentaires) { %>
+				<div class="comment-card">
+					<div class="comment-text"><%= com %></div>
+				</div>
+			<% } %>
+        </div>
+    </div>
+	    
+	    
 
 		<!-- Recupere utilisateur (javabean) -->
 		<%
