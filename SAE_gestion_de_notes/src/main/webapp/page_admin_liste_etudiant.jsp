@@ -378,7 +378,7 @@
                 for (Etudiant etu : listeEtu) { %>
             <tr>
                 <td><span class="badge badge-info"><%= etu.getSpe().getNom()+" - "+etu.getSpe().getAnnee() %></span></td>
-                <td><%= etu.getNom() %></td>
+                <td><%= etu.getNom().toUpperCase() %></td>
                 <td><%= etu.getPrenom() %></td>
                 <td><%= etu.getIne() %></td>
             </tr>

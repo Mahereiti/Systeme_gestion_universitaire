@@ -188,4 +188,47 @@ public class Module {
 		}
 		return 0;
 	}
+
+	public static ArrayList<Module> listerParSemestreMod(String semestre, String idMod) {
+		ArrayList<Module> listeMod = new ArrayList<Module>();
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT * FROM Module WHERE 1=1";
+		
+		// requete selon le semestre et le module sélectionné
+		if (semestre != null && !semestre.equals("Tous")) {
+			sql += " AND semestre=?";
+		}
+		if (idMod != null && !idMod.equals("Tous")) {
+	        sql += " AND idMod=?";
+	    }
+		
+		// trie selon spe, semestre et mod
+		sql += " ORDER BY semestre, idMod";
+		
+		// cree Preparedstatement, modifie les parametres et exécute la requete
+		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            int index = 1;
+            if (semestre != null && !semestre.equals("Tous")) {
+            	ps.setString(index++, semestre);
+            }
+            if (idMod != null && !idMod.equals("Tous")) {
+	            ps.setInt(index++, Integer.parseInt(idMod));
+    	    }
+            
+            ResultSet rs = ps.executeQuery();
+            
+            while (rs.next()) {
+            	Module mod = new Module();
+                mod.setIdMod(rs.getInt("idMod"));
+                mod.setNomMod(rs.getString("nomMod"));
+                mod.setSemestre(rs.getString("semestre"));
+                mod.setEvalOk(rs.getInt("evalOk"));
+                listeMod.add(mod);
+            }
+        } catch (SQLException e) { 
+        	e.printStackTrace(); 
+        }
+        return listeMod;
+	}
 }

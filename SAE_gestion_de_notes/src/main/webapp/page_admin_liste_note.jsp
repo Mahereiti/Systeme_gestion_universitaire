@@ -559,7 +559,7 @@
                 <td><span class="badge badge-info"><%= note.getEtu().getSpe().getNom()+" - "+note.getEtu().getSpe().getAnnee() %></span></td>
                 <td><%= note.getMod().getSemestre() %></td>
                 <td><%= note.getMod().getIdMod() %> - <%= note.getMod().getNomMod() %></td>
-                <td><%= note.getEtu().getPrenom() %> <%= note.getEtu().getNom() %></td>
+                <td><%= note.getEtu().getNom().toUpperCase() %> <%= note.getEtu().getPrenom() %></td>
                 <td><%= note.getEtu().getIne() %></td>
                 <td>
                     <%

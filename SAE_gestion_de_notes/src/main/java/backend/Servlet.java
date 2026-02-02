@@ -208,15 +208,13 @@ public class Servlet extends HttpServlet {
             	request.setAttribute("specialites", Specialite.lister());
             	request.setAttribute("modules", Module.toutTrouver());
             	request.setAttribute("listeNotes", Note.listerParSpeSemestreMod(request.getParameter("specialite"), request.getParameter("semestre"), request.getParameter("module")));
-            	
             	request.setAttribute("statsNotes", Note.statsNotesParSpeSemestreMod(request.getParameter("specialite"), request.getParameter("semestre"), request.getParameter("module")));
-
                 request.getRequestDispatcher("/page_admin_liste_note.jsp").forward(request, response);
                 break;
             case "/gestion_evaluation":
             	request.setAttribute("user", user);
             	request.setAttribute("modules", Module.toutTrouver());
-            	request.setAttribute("listeNotes", Note.listeNotesParModule(user.getIdUser(), request.getParameter("module")));
+            	request.setAttribute("modulesFiltres", Module.listerParSemestreMod(request.getParameter("semestre"), request.getParameter("module")));
                 request.getRequestDispatcher("/page_admin_liste_module.jsp").forward(request, response);
                 break;
             case "/logout":

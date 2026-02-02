@@ -226,14 +226,14 @@
             border-radius: 8px;
             padding: 20px;
             margin-bottom: 24px;
-            display: flex;
+            display: block;
             gap: 16px;
-            align-items: center;
         }
 
         .filter-bar label {
             font-weight: 600;
             font-size: 14px;
+            white-space: nowrap;
         }
 
         .filter-bar select {
@@ -243,6 +243,21 @@
             font-size: 14px;
             min-width: 200px;
         }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            align-items: end;
+            justify-content: space-between;
+        }
+        
+        .filter-group {
+		    display: flex;
+		    flex-direction: row;
+		    align-items: center;
+		    gap: 12px;
+		}
 
         .table-card {
             background: white;
@@ -423,6 +438,11 @@
     if (modules == null) {
         modules = new ArrayList<Module>();
     }
+    
+    ArrayList<Module> modulesFiltres = (ArrayList<Module>) request.getAttribute("modulesFiltres");
+    if (modulesFiltres == null) {
+        modulesFiltres = new ArrayList<Module>();
+    }
 
     int totalModules = modules.size();
     int modulesOuverts = 0;
@@ -493,7 +513,7 @@
 
         <% if (request.getParameter("success") != null) { %>
     <div class="alert alert-success">
-        ✓ Les autorisations d'évaluation ont été mises à jour avec succès.
+        Les autorisations d'évaluation ont été mises à jour avec succès.
     </div>
         <% } %>
 
@@ -513,21 +533,38 @@
     </div>
 
     <div class="filter-bar">
-        <label>Filtrer par semestre:</label>
         <form action="<%= request.getContextPath() %>/admin/gestion_evaluation" method="get">
-            <select name="semestre" onchange="this.form.submit()">
-                <option value="">Tous les semestres</option>
-                <option value="S1" <%= "S1".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 1</option>
-                <option value="S2" <%= "S2".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 2</option>
-                <option value="S3" <%= "S3".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 3</option>
-                <option value="S4" <%= "S4".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 4</option>
-                <option value="S5" <%= "S5".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 5</option>
-                <option value="S6" <%= "S6".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 6</option>
-                <option value="S7" <%= "S7".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 7</option>
-                <option value="S8" <%= "S8".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 8</option>
-                <option value="S9" <%= "S9".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 9</option>
-                <option value="S10" <%= "S10".equals(request.getParameter("semestre")) ? "selected" : "" %>>Semestre 10</option>
-            </select>
+        	<div class="filter-grid">
+                <div class="filter-group">
+                    <label>Semestre : </label>
+                    <select name="semestre" class="filter-select" onchange="this.form.submit()">
+				    	<option value="Tous" ${param.semestre == 'Tous' ? 'selected' : ''}>Tous les semestres</option>
+					    <option value="S1" ${param.semestre == 'S1' ? 'selected' : ''}>Semestre 1</option>
+					    <option value="S2" ${param.semestre == 'S2' ? 'selected' : ''}>Semestre 2</option>
+					    <option value="S3" ${param.semestre == 'S3' ? 'selected' : ''}>Semestre 3</option>
+					    <option value="S4" ${param.semestre == 'S4' ? 'selected' : ''}>Semestre 4</option>
+					    <option value="S5" ${param.semestre == 'S5' ? 'selected' : ''}>Semestre 5</option>
+					    <option value="S6" ${param.semestre == 'S6' ? 'selected' : ''}>Semestre 6</option>
+					    <option value="S7" ${param.semestre == 'S7' ? 'selected' : ''}>Semestre 7</option>
+					    <option value="S8" ${param.semestre == 'S8' ? 'selected' : ''}>Semestre 8</option>
+					    <option value="S9" ${param.semestre == 'S9' ? 'selected' : ''}>Semestre 9</option>
+					    <option value="S10" ${param.semestre == 'S10' ? 'selected' : ''}>Semestre 10</option>
+					</select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Module : </label>
+                    <select name="module" onchange="this.form.submit()">
+                        <option value="Tous">Tous les modules</option>
+                        <% for (Module mod : modules) { %>
+                        <option value="<%= mod.getIdMod() %>"
+                                <%= String.valueOf(mod.getIdMod()).equals(request.getParameter("module")) ? "selected" : "" %>>
+                            <%= mod.getNomMod() %>
+                        </option>
+                        <% } %>
+                    </select>
+                </div>
+            </div>
         </form>
     </div>
 
@@ -537,11 +574,11 @@
             <div class="bulk-actions">
                 <form action="<%= request.getContextPath() %>/admin/gestion_evaluation" method="POST" style="display: inline;">
                     <input type="hidden" name="action" value="ouvrir_tout">
-                    <button type="submit" class="btn btn-success">✓ Tout ouvrir</button>
+                    <button type="submit" class="btn btn-success">Tout ouvrir</button>
                 </form>
                 <form action="<%= request.getContextPath() %>/admin/gestion_evaluation" method="POST" style="display: inline;">
                     <input type="hidden" name="action" value="fermer_tout">
-                    <button type="submit" class="btn btn-danger">✗ Tout fermer</button>
+                    <button type="submit" class="btn btn-danger">Tout fermer</button>
                 </form>
             </div>
 
@@ -549,7 +586,6 @@
         <table>
             <thead>
             <tr>
-                <th>Code</th>
                 <th>Nom du module</th>
                 <th>Semestre</th>
                 <th style="text-align: center;">Statut évaluation</th>
@@ -562,22 +598,17 @@
                 <td colspan="5" style="text-align:center; padding: 40px;">Aucun module trouvé</td>
             </tr>
             <% } else {
-                for (Module mod : modules) {
+                for (Module mod : modulesFiltres) {
                     boolean evalOk = mod.getEvalOk() == 1;
             %>
             <tr>
-                <td><strong><%= mod.getIdMod() %></strong></td>
                 <td><%= mod.getNomMod() %></td>
                 <td><span class="badge badge-info"><%= mod.getSemestre() %></span></td>
                 <td style="text-align: center;">
                     <% if (evalOk) { %>
-                    <span class="badge badge-success">
-<span style="font-size: 14px;">✓</span> Ouvert aux évaluations
-</span>
+                    <span class="badge badge-success">Ouvert aux évaluations</span>
                     <% } else { %>
-                    <span class="badge badge-danger">
-<span style="font-size: 14px;">✗</span> Fermé aux évaluations
-</span>
+                    <span class="badge badge-danger">Fermé aux évaluations</span>
                     <% } %>
                 </td>
                 <td style="text-align: center;">
