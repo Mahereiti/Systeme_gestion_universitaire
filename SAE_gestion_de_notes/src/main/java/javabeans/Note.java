@@ -92,7 +92,7 @@ public class Note {
 	}
 	
 	// methodes specifiques
-	static public ArrayList<Note> listeNotesSem(int idUser, String semestre) {
+	static public ArrayList<Note> listerParSem(int idUser, String semestre) {
 		ArrayList<Note> listeNotes = new ArrayList<Note>();
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
@@ -123,7 +123,7 @@ public class Note {
         return listeNotes;
 	}
 	
-	static public ArrayList<Note> listeNotesParModule(int idEns, String idMod) {
+	static public ArrayList<Note> listerParMod(int idEns, String idMod) {
 		ArrayList<Note> listeNotes = new ArrayList<Note>();
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
@@ -160,7 +160,7 @@ public class Note {
         return listeNotes;
 	}
 	
-	static public ArrayList<Note> listerParSpeSemestreMod(String idSpe, String semestre, String idMod) {
+	static public ArrayList<Note> listerParSpeSemMod(String idSpe, String semestre, String idMod) {
 		ArrayList<Note> listeNotes = new ArrayList<Note>();
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
@@ -297,8 +297,8 @@ public class Note {
 		return 0;
 	}
 
-	public static Map<String, Double> statsNotesParSpeSemestreMod(String idSpe, String semestre, String idMod) {
-		ArrayList<Note> listeNotes = Note.listerParSpeSemestreMod(idSpe, semestre, idMod);
+	public static Map<String, Double> statsNotesParSpeSemMod(String idSpe, String semestre, String idMod) {
+		ArrayList<Note> listeNotes = Note.listerParSpeSemMod(idSpe, semestre, idMod);
 		
 		// Calcul des stats
 	    double somme = 0;

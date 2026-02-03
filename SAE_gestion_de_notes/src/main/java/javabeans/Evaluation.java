@@ -103,33 +103,6 @@ public class Evaluation {
 	}
 	
 	// methodes specifiques
-	static public ArrayList<Evaluation> trouverParModule(int idMod) {
-		ArrayList<Evaluation> listeEval = new ArrayList<Evaluation>();
-		
-		// Recupere connexion bdd
-		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT * FROM Evaluation WHERE idMod=?";
-		
-		// cree statement et exécute la requete
-		try (Statement st = connexion.createStatement()) {
-			ResultSet rs = st.executeQuery(sql);
-			
-			if (rs.next()) {
-				Evaluation eval = new Evaluation();
-				eval.setIdUser(rs.getInt("idUser"));
-				eval.setIdMod(rs.getInt("idMod"));
-				eval.setQualiteSupport(rs.getInt("qualiteSupport"));
-				eval.setQualiteEquipe(rs.getInt("qualiteEquipe"));
-				eval.setTempsTravail(rs.getInt("tempsTravail"));
-				eval.setCommentaire(rs.getString("commentaire"));
-				listeEval.add(eval);
-			}
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-		return listeEval;
-	}
-	
 	static public ArrayList<Double> calculerStats(int idEns, int idMod) {
         ArrayList<Double> stats = new ArrayList<Double>();
 		// Recupere connexion bdd

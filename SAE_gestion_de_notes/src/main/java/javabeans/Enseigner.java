@@ -59,7 +59,7 @@ public class Enseigner {
 	}
 	
 	// methodes specifiques
-	static public ArrayList<Module> trouverMesModules(int id) {
+	static public ArrayList<Module> trouverModulesEnseignant(int id) {
 		ArrayList<Module> listeMod = new ArrayList<Module>();
 		
 		// Recupere connexion bdd
@@ -68,7 +68,7 @@ public class Enseigner {
 	             "(SELECT COUNT(*) FROM Etudiant WHERE idSpe=(SELECT idSpe FROM SpeMod WHERE idMod=M.idMod)) as nbEtu, " +
 	             "(SELECT AVG(valeur) FROM Note WHERE idMod=M.idMod) as moy, " +
 	             "(SELECT AVG(qualiteSupport) FROM Evaluation WHERE idMod=M.idMod) as satisfaction " +
-	             "FROM Enseigner JOIN Module M USING(idMod) WHERE idUser=?";
+	             "FROM Enseigner JOIN Module M USING(idMod) WHERE idUser=? ORDER BY M.nomMod";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {

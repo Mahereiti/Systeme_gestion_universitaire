@@ -239,7 +239,7 @@ public class Module {
         return listeMod;
 	}
 	
-	public static void modifierStatutTous(int nouvelEtat) {
+	public static void setTousStatus(int nouvelEtat) {
 	    Connection connexion = DbConnect.getConnection();
 	    String sql = "UPDATE Module SET evalOk=?;";
 	    

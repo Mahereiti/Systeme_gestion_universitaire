@@ -324,7 +324,7 @@
 	                <% for(Specialite s : (ArrayList<Specialite>)request.getAttribute("listeSpe")) { %>
 	                    <option value="<%= s.getIdSpe() %>" 
 	                        <%= (request.getAttribute("idSpeChoisie") != null && (int)request.getAttribute("idSpeChoisie") == s.getIdSpe()) ? "selected" : "" %>>
-	                        <%= s.getNom() %>
+	                        <%= s.getNom()+" - "+s.getAnnee()%>
 	                    </option>
 	                <% } %>
 	            </select>
