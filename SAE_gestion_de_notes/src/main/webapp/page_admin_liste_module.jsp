@@ -573,11 +573,11 @@
             <span class="table-title">Configuration des modules</span>
             <div class="bulk-actions">
                 <form action="<%= request.getContextPath() %>/admin/gestion_evaluation" method="POST" style="display: inline;">
-                    <input type="hidden" name="action" value="ouvrir_tout">
+                    <input type="hidden" name="action" value="toutOuvrir">
                     <button type="submit" class="btn btn-success">Tout ouvrir</button>
                 </form>
                 <form action="<%= request.getContextPath() %>/admin/gestion_evaluation" method="POST" style="display: inline;">
-                    <input type="hidden" name="action" value="fermer_tout">
+                    <input type="hidden" name="action" value="toutFermer">
                     <button type="submit" class="btn btn-danger">Tout fermer</button>
                 </form>
             </div>
@@ -613,7 +613,7 @@
                 </td>
                 <td style="text-align: center;">
                     <form action="<%= request.getContextPath() %>/admin/gestion_evaluation" method="POST" style="display: inline;">
-                        <input type="hidden" name="module_id" value="<%= mod.getIdMod() %>">
+                        <input type="hidden" name="idMod" value="<%= mod.getIdMod() %>">
                         <input type="hidden" name="action" value="toggle">
                         <label class="toggle-switch">
                             <input type="checkbox" <%= evalOk ? "checked" : "" %> onchange="this.form.submit()">

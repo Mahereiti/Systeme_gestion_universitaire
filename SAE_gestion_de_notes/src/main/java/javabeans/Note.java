@@ -96,7 +96,7 @@ public class Note {
 		ArrayList<Note> listeNotes = new ArrayList<Note>();
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT * FROM Note JOIN Module USING(idMod) WHERE idUser=?";
+		String sql = "SELECT * FROM Note LEFT JOIN Module USING(idMod) WHERE idUser=?";
 		
 		// si on veut un semestre spécifique
 		if (semestre != null && !semestre.equals("Tous")) {
@@ -127,7 +127,7 @@ public class Note {
 		ArrayList<Note> listeNotes = new ArrayList<Note>();
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT * FROM Note JOIN Module USING(idMod) JOIN Enseigner USING(idMod) WHERE Enseigner.idUser=? ";
+		String sql = "SELECT * FROM Note LEFT JOIN Module USING(idMod) LEFT JOIN Enseigner USING(idMod) WHERE Enseigner.idUser=? ";
 		
 		// si on veut un semestre spécifique
 		int idModSelect = 0;
@@ -164,7 +164,7 @@ public class Note {
 		ArrayList<Note> listeNotes = new ArrayList<Note>();
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT * FROM Note JOIN Module USING(idMod) JOIN SpeMod USING(idMod) JOIN Specialite USING(idSpe) WHERE 1=1";
+		String sql = "SELECT * FROM Note LEFT JOIN Module USING(idMod) LEFT JOIN SpeMod USING(idMod) LEFT JOIN Specialite USING(idSpe) WHERE 1=1";
 		
 		// requete selon spe, semestre et module sélectionné
 		if (idMod != null && !idMod.equals("Tous")) {
@@ -210,7 +210,7 @@ public class Note {
 	static public int nbModulesSuivis(int idUser, String semestre) {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT COUNT(*) AS total FROM Note JOIN Module USING(idMod) WHERE idUser=?";
+		String sql = "SELECT COUNT(*) AS total FROM Note LEFT JOIN Module USING(idMod) WHERE idUser=?";
 		
 		if (semestre != null && !semestre.equals("Tous")) {
 	        sql += " AND semestre=?";
@@ -234,7 +234,7 @@ public class Note {
 	static public int nbModulesValides(int idUser, String semestre) {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT COUNT(*) AS total FROM Note JOIN Module USING(idMod) WHERE idUser=? AND valeur>=10";
+		String sql = "SELECT COUNT(*) AS total FROM Note LEFT JOIN Module USING(idMod) WHERE idUser=? AND valeur>=10";
 		
 		if (semestre != null && !semestre.equals("Tous")) {
 	        sql += " AND semestre=?";
@@ -258,7 +258,7 @@ public class Note {
 	static public double calculerMoyenne(int idUser, String semestre) {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "SELECT AVG(valeur) AS moyenne FROM Note JOIN Module USING(idMod) WHERE idUser=?";
+		String sql = "SELECT AVG(valeur) AS moyenne FROM Note LEFT JOIN Module USING(idMod) WHERE idUser=?";
 		
 		if (semestre != null && !semestre.equals("Tous")) {
 	        sql += " AND semestre=?";

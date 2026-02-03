@@ -10,6 +10,9 @@ import javabeans.*;
 import javabeans.Module;
 
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
 
 /**
  * Servlet implementation class Servlet
@@ -127,6 +130,29 @@ public class Servlet extends HttpServlet {
                 }
 	        	// reaffiche formulaire avec message
 	        	gestionAdmin(request, response, info);
+	        
+	        } else if (info.equals("/gestion_evaluation")) {
+	        	
+	        	String action = request.getParameter("action");
+	        	if (action.equals("toggle")) {
+	        		int idMod = Integer.parseInt(request.getParameter("idMod"));
+	        		Module m = Module.trouver(idMod);
+	        		
+	        		if (m != null) {
+	        			int nouvelEtat = (m.getEvalOk() == 0) ? 1 : 0;
+	        			m.setEvalOk(nouvelEtat);
+	        			
+	        			m.update();
+	        		}
+	        	} else if (action.equals("toutOuvrir")) {
+	        		Module.modifierStatutTous(1);
+	        	} else if (action.equals("toutFermer")) {
+	        		Module.modifierStatutTous(0);
+	        	}
+	        	
+	            // reaffiche formulaire
+	        	gestionAdmin(request, response, info);
+	        	
 	        }
 	    } else if (path.equals("/etudiant")) {
 	    	if (request.getPathInfo().equals("/evaluer")) {
@@ -213,6 +239,24 @@ public class Servlet extends HttpServlet {
                 request.getRequestDispatcher("/page_admin_liste_etudiant.jsp").forward(request, response);
             	break;
             case "/liste_notes":
+            	
+            	
+            	
+            	
+            	
+            	System.out.println("Vérification : " + Note.compterNotes() + " notes en BDD");
+            	try (Connection c = DbConnect.getConnection();
+            		     Statement st = c.createStatement();
+            		     ResultSet rs = st.executeQuery("SELECT * FROM Etudiant")) {
+            		    System.out.println("--- DÉBUT DU DUMP BDD ---");
+            		    while(rs.next()) {
+            		        System.out.println("Note en table : Etu=" + rs.getInt(1) + " | Mod=" + rs.getInt(2) + " | Val=" + rs.getDouble(3));
+            		    }
+            		    System.out.println("--- FIN DU DUMP BDD ---");
+            		} catch(Exception e) { e.printStackTrace(); }
+            	
+            	
+            	
             	request.setAttribute("specialites", Specialite.lister());
             	request.setAttribute("modules", Module.toutTrouver());
             	request.setAttribute("listeNotes", Note.listerParSpeSemestreMod(request.getParameter("specialite"), request.getParameter("semestre"), request.getParameter("module")));

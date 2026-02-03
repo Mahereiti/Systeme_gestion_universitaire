@@ -383,14 +383,14 @@
 
         <% if (modules.size() == 0) { %>
         <div class="alert-warning">
-            ⚠ Aucun module n'est actuellement ouvert aux évaluations. Veuillez contacter l'administration.
+            Aucun module n'est actuellement ouvert aux évaluations. Veuillez contacter l'administration.
         </div>
         <% } %>
 
         <form action="<%= request.getContextPath() %>/etudiant/evaluer_module" method="POST">
             <div class="form-group">
                 <label>Module à évaluer</label>
-                <select name="module_id" required <%= modules.size() == 0 ? "disabled" : "" %>>
+                <select name="idMod" required <%= modules.size() == 0 ? "disabled" : "" %>>
                     <option value="">Sélectionner un module</option>
                     <% for (Module mod : modules) { %>
                     <option value="<%= mod.getIdMod() %>"><%= mod.getIdMod() %> – <%= mod.getNomMod() %></option>

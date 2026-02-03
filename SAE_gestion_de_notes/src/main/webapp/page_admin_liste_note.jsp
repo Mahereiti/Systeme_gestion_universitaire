@@ -554,32 +554,42 @@
                 </td>
             </tr>
             <% } else {
-                for (Note note : listeNotes) { %>
-            <tr>
-                <td><span class="badge badge-info"><%= note.getEtu().getSpe().getNom()+" - "+note.getEtu().getSpe().getAnnee() %></span></td>
-                <td><%= note.getMod().getSemestre() %></td>
-                <td><%= note.getMod().getIdMod() %> - <%= note.getMod().getNomMod() %></td>
-                <td><%= note.getEtu().getNom().toUpperCase() %> <%= note.getEtu().getPrenom() %></td>
-                <td><%= note.getEtu().getIne() %></td>
-                <td>
-                    <%
-                        double valeur = note.getValeur();
-                        String classe = "";
-                        if (valeur >= 16) {
-                            classe = "note-excellent";
-                        } else if (valeur >= 14) {
-                            classe = "note-good";
-                        } else if (valeur >= 10) {
-                            classe = "note-average";
-                        } else {
-                            classe = "note-bad";
-                        }
-                    %>
-                    <span class="note-badge <%= classe %>"><%= valeur %>/20</span>
-                </td>
-            </tr>
-            <% }
-            } %>
+            	for (Note note : listeNotes) { %>
+            	<tr>
+            	    <td>
+            	        <span class="badge badge-info">
+            	            <%= (note.getEtu() != null && note.getEtu().getSpe() != null) ? 
+            	                note.getEtu().getSpe().getNom() + " - " + note.getEtu().getSpe().getAnnee() : "-" %>
+            	        </span>
+            	    </td>
+            	    <td><%= (note.getMod() != null) ? note.getMod().getSemestre() : "-" %></td>
+            	    <td><%= (note.getMod() != null) ? note.getMod().getIdMod() + " - " + note.getMod().getNomMod() : "-" %></td>
+            	    <td>
+            	        <% if (note.getEtu() != null) { %>
+            	            <%= note.getEtu().getNom().toUpperCase() %> <%= note.getEtu().getPrenom() %>
+            	        <% } else { %>
+            	            Étudiant supprimé (ID: <%= note.getIdUser() %>)
+            	        <% } %>
+            	    </td>
+            	    <td><%= (note.getEtu() != null) ? note.getEtu().getIne() : "-" %></td>
+            	    <td>
+	                    <%
+	                        double valeur = note.getValeur();
+	                        String classe = "";
+	                        if (valeur >= 16) {
+	                            classe = "note-excellent";
+	                        } else if (valeur >= 14) {
+	                            classe = "note-good";
+	                        } else if (valeur >= 10) {
+	                            classe = "note-average";
+	                        } else {
+	                            classe = "note-bad";
+	                        }
+	                    %>
+	                    <span class="note-badge <%= classe %>"><%= valeur %>/20</span>
+	                </td>
+            	</tr>
+            	<% }} %>
             </tbody>
         </table>
     </div>

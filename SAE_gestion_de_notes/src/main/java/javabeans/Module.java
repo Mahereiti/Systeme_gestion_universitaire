@@ -29,6 +29,13 @@ public class Module {
 		this.evalOk = 0;
 	}
 	
+	public Module(int idMod, String nomMod, String semestre, int evalOk) {
+		this.idMod = idMod;
+		this.nomMod = nomMod;
+		this.semestre = semestre;
+		this.evalOk = evalOk;
+	}
+	
 	// getters/setters
 	public int getIdMod() {return this.idMod;}
 	public String getNomMod() {return this.nomMod;}
@@ -113,7 +120,7 @@ public class Module {
 			ResultSet rs = ps.executeQuery();
 			
 			if (rs.next()) {
-				return new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre"));
+				return new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre"), rs.getInt("evalOk"));
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -230,5 +237,17 @@ public class Module {
         	e.printStackTrace(); 
         }
         return listeMod;
+	}
+	
+	public static void modifierStatutTous(int nouvelEtat) {
+	    Connection connexion = DbConnect.getConnection();
+	    String sql = "UPDATE Module SET evalOk=?;";
+	    
+	    try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+	        ps.setInt(1, nouvelEtat);
+	        ps.executeUpdate();
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
 	}
 }
