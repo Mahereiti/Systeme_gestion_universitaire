@@ -26,7 +26,9 @@ public class Servlet extends HttpServlet {
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
+    // Pour afficher une page
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		// Selon l'adresse on envoie vers le bon dashboard
 		String path = request.getServletPath();
 		String info = request.getPathInfo();	// ../??
 		
@@ -50,10 +52,12 @@ public class Servlet extends HttpServlet {
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
+	// Pour se connecter et enregistrer des données dans la bdd
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-	    // On récupère le chemin pour savoir d'où vient la requête
-	    String path = request.getServletPath();
-
+		// Permet de traiter les actions (connexion, inscription d'un etudiant...)
+	    String path = request.getServletPath();	// On récupère le chemin pour savoir d'où vient la requête
+	    
+	    // action de connexion
 	    if ("/connexion".equals(path)) {
 	        String login = request.getParameter("login");
 	        String pwd = request.getParameter("password");
@@ -81,7 +85,7 @@ public class Servlet extends HttpServlet {
 				request.getRequestDispatcher("/login.jsp").forward(request, response);
 				return;
 			}
-
+		// actions admin
 	    } else if (path.startsWith("/admin")) {
 	        String info = request.getPathInfo();
 	        
@@ -115,19 +119,17 @@ public class Servlet extends HttpServlet {
 	            return;
 	            
 	        } else if (info.equals("/saisir_note")) {
-	        	// si on valide 
+	        	// on vérifie si la note est valide (et que l'etudiant est inscrit grâce à son ine) avant de l'enregistrer 
 	        	if ("enregistrer".equals(request.getParameter("action"))) {
 	        		String selection = request.getParameter("etudiantComplet");
 	        		if (selection != null && selection.contains("INE:")) {
 	        			String ine = selection.substring(selection.indexOf("INE:") + 4).trim();
-	        			
 	        			Etudiant etu = Etudiant.trouverParIne(ine);
 	        			int idMod = Integer.parseInt(request.getParameter("idMod"));
-	        			double noteVal = Double.parseDouble(request.getParameter("valeur"));
 	        			
-	        			// verification si l'etudiant n'a pas déjà une note pour le module chosi
+	        			// verification si l'etudiant est inscrit et qu'il n'a pas déjà une note pour le module chosi
 	        			if (etu != null && Note.trouver(etu.getIdUser(), idMod) == null) {
-	        				Note n = new Note(etu.getIdUser(), idMod, noteVal);
+	        				Note n = new Note(etu.getIdUser(), idMod, Double.parseDouble(request.getParameter("valeur")));
 	        				n.insert();
 	        				request.setAttribute("msgSucces", "Note enregistrée pour "+etu.getNom()+" "+etu.getPrenom());
 	        				request.setAttribute("idSpe", etu.getIdSpe());
@@ -138,8 +140,9 @@ public class Servlet extends HttpServlet {
 	        	gestionAdmin(request, response, info);	// reaffiche formulaire avec message
 	        	
 	        } else if (info.equals("/gestion_evaluation")) {
-	        	
+	        	// permet d'ouvrir ou fermer les évaluations de modules
 	        	String action = request.getParameter("action");
+	        	// si on a appuyé sur le toggle btn (ouvre ou ferme UN module) sinon TOUT
 	        	if (action.equals("toggle")) {
 	        		int idMod = Integer.parseInt(request.getParameter("idMod"));
 	        		Module m = Module.trouver(idMod);
@@ -147,7 +150,6 @@ public class Servlet extends HttpServlet {
 	        		if (m != null) {
 	        			int nouvelEtat = (m.getEvalOk() == 0) ? 1 : 0;
 	        			m.setEvalOk(nouvelEtat);
-	        			
 	        			m.update();
 	        		}
 	        	} else if (action.equals("toutOuvrir")) {
@@ -155,39 +157,37 @@ public class Servlet extends HttpServlet {
 	        	} else if (action.equals("toutFermer")) {
 	        		Module.setTousStatus(0);
 	        	}
-	        	
-	            // reaffiche formulaire
-	        	gestionAdmin(request, response, info);
+	        	gestionAdmin(request, response, info);	// reaffiche formulaire
 	        	
 	        }
+	    // actions etudiant (évaluer un module)
 	    } else if (path.equals("/etudiant")) {
-	    	if (request.getPathInfo().equals("/evaluer")) {
+	    	if (request.getPathInfo().equals("/evaluer_module")) {
 	    		try {
-	    	        // Récupérer les données
+	    	        // Récupère les données
 	    	        int idMod = Integer.parseInt(request.getParameter("idMod"));
 	    	        int qSupport = Integer.parseInt(request.getParameter("qualiteSupport"));
 	    	        int qEquipe = Integer.parseInt(request.getParameter("qualiteEquipe"));
 	    	        int qTemps = Integer.parseInt(request.getParameter("tempsTravail"));
 	    	        String commentaire = request.getParameter("commentaire");
-	    	        
-	    	        // Récupérer etu
 	    	        Etudiant etu = (Etudiant) request.getSession(false).getAttribute("user");
-
-	    	        // Enregistrer eval
+	    	        
 	    	        Evaluation eval = new Evaluation(etu.getIdUser(), idMod, qSupport, qEquipe, qTemps, commentaire);
 	    	        eval.insert(); 
 
 	    	        // Rediriger avec un message de succès
-                    request.setAttribute("msgSucces", "Note enregistrée pour "+etu.getNom()+" "+etu.getPrenom());
-                                        
+                    request.setAttribute("msgSucces", "Note enregistrée pour "+etu.getPrenom()+" "+etu.getNom().toUpperCase());
+    	    		gestionEtudiant(request, response, "/evaluer_module");
+                
 	    	    } catch (Exception e) {
-                    request.setAttribute("msgErreur", "Données invalides : " + e.getMessage());
-	    	        gestionEtudiant(request, response, "/evaluer_module");
+                    request.setAttribute("msgErreur", "Données invalides ");
+    	    		gestionEtudiant(request, response, "/evaluer_module");
 	    	    }
 	    	}
 	    }
 	}
-
+	
+	// Gestion des pages admin (préparations)
 	private void gestionAdmin(HttpServletRequest request, HttpServletResponse response, String info) throws ServletException, IOException {
 		HttpSession session = request.getSession(false);	// recupere la session existante
     	
@@ -196,26 +196,29 @@ public class Servlet extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/connexion");
             return;
     	}
-    	
     	Admin user = (Admin) session.getAttribute("user");
 		
 		// redirige l'admin vers ses différentes pages (selon l'action réalisée)
+    	// Tableau de bord
 	    if (info == null || info.equals("/")) {
+	    	// Prépare les attributs nécessaires
 	    	request.setAttribute("nbEtu", Etudiant.compterEtudiants());
 	    	request.setAttribute("nbEns", Enseignant.compterEnseignants());
 	    	request.setAttribute("nbMod", Module.compterMod());
 	    	request.setAttribute("nbNotes", Note.compterNotes());
+	    	request.setAttribute("nbEvals", Evaluation.compterEvals());
 	    	
 	    	int idModEval;
         	if (request.getParameter("idModEval")==null) idModEval = 0;
         	else idModEval = Integer.parseInt(request.getParameter("idModEval"));
         	
         	request.setAttribute("listeMod", Module.toutTrouver());
-        	request.setAttribute("listeStatsMod", Evaluation.calculerStats(user.getIdUser(), idModEval));
-        	request.setAttribute("listeCommentaires", Evaluation.getCommentaires(user.getIdUser(), idModEval));
+        	request.setAttribute("listeStatsMod", Evaluation.calculerStatsMod(idModEval));
+        	request.setAttribute("listeCommentaires", Evaluation.getCommentairesMod(idModEval));
         	request.setAttribute("listeStatsNbEtuSpe", Admin.getStatsDashboard());
         	
-	        request.getRequestDispatcher("/page_admin_dashboard.jsp").forward(request, response);
+	        request.getRequestDispatcher("/page_admin_dashboard.jsp").forward(request, response);	// page tableau de bord
+	    // Une des pages admin
 	    } else {
 	        switch (info) {
             case "/inscrire_etudiant":
@@ -251,53 +254,6 @@ public class Servlet extends HttpServlet {
             	break;
             	
             case "/liste_notes":
-            	
-            	
-            	
-            	System.out.println("\n\nVérification : users en BDD");
-            	try (Connection c = DbConnect.getConnection();
-        		     Statement st = c.createStatement();
-        		     ResultSet rs = st.executeQuery("SELECT * FROM Utilisateur")) {
-        		    while(rs.next()) {
-        		        System.out.println("User en table : id=" + rs.getInt(1) + " | Nom=" + rs.getString(2) + " | Prenom=" + rs.getString(3)+ " | username=" + rs.getString(4)+ " | pwd=" + rs.getString(5) + " | role=" + rs.getString(6));
-        		    }
-        		} catch(Exception e) { e.printStackTrace(); }
-            	
-            	
-            	
-            	System.out.println("\n\nVérification : etudiants en BDD");
-            	try (Connection c = DbConnect.getConnection();
-        		     Statement st = c.createStatement();
-        		     ResultSet rs = st.executeQuery("SELECT * FROM Etudiant")) {
-        		    while(rs.next()) {
-        		        System.out.println("Etu en table : id=" + rs.getInt(1) + " | ine=" + rs.getString(2) + " | idSpe=" + rs.getInt(3));
-        		    }
-        		} catch(Exception e) { e.printStackTrace(); }
-            	
-            	
-            	System.out.println("\n\nVérification : notes en BDD");
-            	try (Connection c = DbConnect.getConnection();
-        		     Statement st = c.createStatement();
-        		     ResultSet rs = st.executeQuery("SELECT * FROM Note")) {
-        		    while(rs.next()) {
-        		        System.out.println("Notes en table : idMod=" + rs.getInt(1) + " | idUser=" + rs.getInt(2) + " | valeur=" + rs.getDouble(3));
-        		    }
-        		} catch(Exception e) { e.printStackTrace(); }
-            	
-            	
-            	
-            	System.out.println("\n\nVérification : Eval en BDD");
-            	try (Connection c = DbConnect.getConnection();
-        		     Statement st = c.createStatement();
-        		     ResultSet rs = st.executeQuery("SELECT * FROM Evaluation")) {
-        		    while(rs.next()) {
-        		        System.out.println("User en table : idMod=" + rs.getInt(1) + "| idUser"+rs.getInt(2)+ "| qualiteSupp=" + rs.getInt(3) + " | qualiteEquipe=" + rs.getInt(4)+ " | tempsTravail=" + rs.getInt(5)+ " | comm=" + rs.getString(6));
-        		    }
-        		} catch(Exception e) { e.printStackTrace(); }
-            	
-            	
-            	
-            	
             	request.setAttribute("listeSpe", Specialite.toutTrouver());
             	request.setAttribute("listeMod", Module.toutTrouver());
             	request.setAttribute("listeNotes", Note.listerParSpeSemMod(request.getParameter("specialite"), request.getParameter("semestre"), request.getParameter("module")));
@@ -319,7 +275,8 @@ public class Servlet extends HttpServlet {
 	        }
 	    }
 	}
-
+	
+	// Gestion des pages enseignants (préparations)
     private void gestionEnseignant(HttpServletRequest request, HttpServletResponse response, String info) throws ServletException, IOException {
     	HttpSession session = request.getSession(false);	// recupere la session existante
     	
@@ -331,15 +288,17 @@ public class Servlet extends HttpServlet {
     	Enseignant user = (Enseignant) session.getAttribute("user");
     	
     	// redirige l'enseignant vers ses différentes pages (selon l'action réalisée)
+    	// Tbaleau de bord enseignant
         if (info == null || info.equals("/")) {
         	int idModEval;
         	if (request.getParameter("idModEval")==null) idModEval = 0;
         	else idModEval = Integer.parseInt(request.getParameter("idModEval"));
-        	request.setAttribute("listeStatsMod", Evaluation.calculerStats(user.getIdUser(), idModEval));
-        	request.setAttribute("listeCommentaires", Evaluation.getCommentaires(user.getIdUser(), idModEval));
+        	
+        	request.setAttribute("listeStatsMod", Evaluation.calculerStatsModEns(user.getIdUser(), idModEval));
+        	request.setAttribute("listeCommentaires", Evaluation.getCommentairesModEns(user.getIdUser(), idModEval));
         	request.setAttribute("listeMesMod", Enseigner.trouverModulesEnseignant(user.getIdUser()));
             request.getRequestDispatcher("/page_enseignant_dashboard.jsp").forward(request, response);
-        
+        // Une des pages de l'enseignant
         } else {
             switch (info) {
             case "/notes_module":
@@ -356,7 +315,8 @@ public class Servlet extends HttpServlet {
             }
         }
     }
-
+    
+    // Gestion des pages Etudiants (préparations)
     private void gestionEtudiant(HttpServletRequest request, HttpServletResponse response, String info) throws ServletException, IOException {
     	HttpSession session = request.getSession(false);	// recupere la session existante
     	
@@ -365,10 +325,10 @@ public class Servlet extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/connexion");
             return;
     	}
-    	
     	Etudiant user = (Etudiant) session.getAttribute("user");
     	
 		// redirige l'étudiant vers ses différentes pages (selon l'action réalisée)
+    	// Tableau de bord étudiant
         if (info == null || info.equals("/")) {
         	request.setAttribute("moyenne", Note.calculerMoyenne(user.getIdUser(), request.getParameter("semestre")));
         	request.setAttribute("nbModSuivis", Note.nbModulesSuivis(user.getIdUser(), request.getParameter("semestre")));
@@ -376,10 +336,11 @@ public class Servlet extends HttpServlet {
         	request.setAttribute("classement", Etudiant.getClassement(user.getIdUser(), user.getIdSpe(), request.getParameter("semestre")));
         	request.setAttribute("listeNotes", Note.listerParSem(user.getIdUser(), request.getParameter("semestre")));
             request.getRequestDispatcher("/page_etudiant_dashboard.jsp").forward(request, response);
+        // Une des pages etudiant
         } else {
             switch (info) {
             case "/evaluer_module":
-            	request.setAttribute("listeMod", Module.listerParSpe(user.getIdSpe()));
+            	request.setAttribute("listeMod", Module.listerOuvertsParSpe(user.getIdSpe()));
                 request.getRequestDispatcher("/page_etudiant_evaluer.jsp").forward(request, response);
                 break;
                 
@@ -390,5 +351,4 @@ public class Servlet extends HttpServlet {
             }
         }
     }
-	
 }

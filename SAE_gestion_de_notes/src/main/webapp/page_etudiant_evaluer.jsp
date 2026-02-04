@@ -336,23 +336,16 @@
 		    </div>
 		
 		    <div class="form-card">
-		        <% if (request.getParameter("success") != null) { %>
-		        <div class="alert-success">
-		            Votre évaluation a été enregistrée avec succès.
-		        </div>
-		        <% } %>
-		
-		        <% if (request.getParameter("error") != null) { %>
-		        <div class="alert-error">
-		            Une erreur est survenue. Veuillez réessayer.
-		        </div>
-		        <% } %>
-		
-		        <% if (listeMod.size() == 0) { %>
-		        <div class="alert-warning">
-		            Aucun module n'est actuellement ouvert aux évaluations. Veuillez contacter l'administration.
-		        </div>
-		        <% } %>
+		        <!-- Affichage succes ou erreur saisie note -->
+				<% if (request.getAttribute("msgSucces") != null) { %>
+				    <div class="alert alert-success"><%= request.getAttribute("msgSucces") %></div>
+				<% } %>
+				<% if (request.getAttribute("msgErreur") != null) { %>
+				    <div class="alert alert-error"><%= request.getAttribute("msgErreur") %></div>
+				<% } %>
+				<% if (listeMod.size()==0) { %>
+				    <div class="alert alert-warning">Aucun Module ouvert pour le moment...</div>
+				<% } %>
 		
 		        <form action="<%= request.getContextPath() %>/etudiant/evaluer_module" method="POST">
 		            <div class="form-group">
@@ -369,33 +362,33 @@
 		            <div class="form-group">
 		                <label>Qualité des supports pédagogiques</label>
 		                <div class="rating">
-		                    <input type="radio" name="qualite_support" value="5" id="s5" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s5" class="star">★</label>
-		                    <input type="radio" name="qualite_support" value="4" id="s4" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s4" class="star">★</label>
-		                    <input type="radio" name="qualite_support" value="3" id="s3" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s3" class="star">★</label>
-		                    <input type="radio" name="qualite_support" value="2" id="s2" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s2" class="star">★</label>
-		                    <input type="radio" name="qualite_support" value="1" id="s1" required <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s1" class="star">★</label>
+		                    <input type="radio" name="qualiteSupport" value="5" id="s5" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s5" class="star">★</label>
+		                    <input type="radio" name="qualiteSupport" value="4" id="s4" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s4" class="star">★</label>
+		                    <input type="radio" name="qualiteSupport" value="3" id="s3" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s3" class="star">★</label>
+		                    <input type="radio" name="qualiteSupport" value="2" id="s2" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s2" class="star">★</label>
+		                    <input type="radio" name="qualiteSupport" value="1" id="s1" required <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s1" class="star">★</label>
 		                </div>
 		            </div>
 		
 		            <div class="form-group">
 		                <label>Qualité de l'équipe pédagogique</label>
 		                <div class="rating">
-		                    <input type="radio" name="qualite_equipe" value="5" id="e5" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e5" class="star">★</label>
-		                    <input type="radio" name="qualite_equipe" value="4" id="e4" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e4" class="star">★</label>
-		                    <input type="radio" name="qualite_equipe" value="3" id="e3" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e3" class="star">★</label>
-		                    <input type="radio" name="qualite_equipe" value="2" id="e2" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e2" class="star">★</label>
-		                    <input type="radio" name="qualite_equipe" value="1" id="e1" required <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e1" class="star">★</label>
+		                    <input type="radio" name="qualiteEquipe" value="5" id="e5" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e5" class="star">★</label>
+		                    <input type="radio" name="qualiteEquipe" value="4" id="e4" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e4" class="star">★</label>
+		                    <input type="radio" name="qualiteEquipe" value="3" id="e3" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e3" class="star">★</label>
+		                    <input type="radio" name="qualiteEquipe" value="2" id="e2" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e2" class="star">★</label>
+		                    <input type="radio" name="qualiteEquipe" value="1" id="e1" required <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e1" class="star">★</label>
 		                </div>
 		            </div>
 		
 		            <div class="form-group">
 		                <label>Temps consacré au module</label>
 		                <div class="rating">
-		                    <input type="radio" name="temps_consacre" value="5" id="t5" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t5" class="star">★</label>
-		                    <input type="radio" name="temps_consacre" value="4" id="t4" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t4" class="star">★</label>
-		                    <input type="radio" name="temps_consacre" value="3" id="t3" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t3" class="star">★</label>
-		                    <input type="radio" name="temps_consacre" value="2" id="t2" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t2" class="star">★</label>
-		                    <input type="radio" name="temps_consacre" value="1" id="t1" required <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t1" class="star">★</label>
+		                    <input type="radio" name="tempsTravail" value="5" id="t5" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t5" class="star">★</label>
+		                    <input type="radio" name="tempsTravail" value="4" id="t4" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t4" class="star">★</label>
+		                    <input type="radio" name="tempsTravail" value="3" id="t3" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t3" class="star">★</label>
+		                    <input type="radio" name="tempsTravail" value="2" id="t2" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t2" class="star">★</label>
+		                    <input type="radio" name="tempsTravail" value="1" id="t1" required <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t1" class="star">★</label>
 		                </div>
 		            </div>
 		

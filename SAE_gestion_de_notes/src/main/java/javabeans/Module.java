@@ -250,4 +250,31 @@ public class Module {
 	        e.printStackTrace();
 	    }
 	}
+
+	static public ArrayList<Module> listerOuvertsParSpe(int idSpe) {
+		ArrayList<Module> listeMod = new ArrayList<Module>();
+		
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT idMod, nomMod, semestre, evalOk, COUNT(idUser) as nbEtu, " 
+				+ "AVG(valeur) as moyMod FROM Module JOIN SpeMod USING(idMod) LEFT JOIN Note USING(idMod) "
+				+ "WHERE evalOk=1 AND idSpe=? GROUP BY idMod";
+		
+		// cree statement, modifie les parametres et exécute la requete
+		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+	        ps.setInt(1, idSpe);
+	        ResultSet rs = ps.executeQuery();
+			
+			while (rs.next()) {
+				Module mod = new Module(rs.getInt("idMod"), rs.getString("nomMod"), rs.getString("semestre"));
+				mod.setNbEtudiants(rs.getInt("nbEtu"));
+				mod.setMoyenne(rs.getDouble("moyMod"));
+				mod.setEvalOk(rs.getInt("evalOk"));
+				listeMod.add(mod);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return listeMod;
+	}
 }

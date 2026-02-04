@@ -53,8 +53,8 @@ public class Evaluation {
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
-			ps.setInt(1, this.idUser);
-			ps.setInt(2, this.idMod);
+			ps.setInt(1, this.idMod);
+			ps.setInt(2, this.idUser);
 			ps.setInt(3, this.qualiteSupport);
 			ps.setInt(4, this.qualiteEquipe);
 			ps.setInt(5, this.tempsTravail);
@@ -68,8 +68,8 @@ public class Evaluation {
 	public void update() {
 		// Recupere connexion bdd
 		Connection connexion = DbConnect.getConnection();
-		String sql = "UPDATE Evaluation SET qualiteSupport=? AND qualiteEquipe=? AND tempsTravail=? "
-				+ "AND tempsTravail=?  WHERE idUser=? AND idMod=?";
+		String sql = "UPDATE Evaluation SET qualiteSupport=?, qualiteEquipe=?, tempsTravail=?,"
+				+ " commentaire=?  WHERE idUser=? AND idMod=?";
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
@@ -103,7 +103,49 @@ public class Evaluation {
 	}
 	
 	// methodes specifiques
-	static public ArrayList<Double> calculerStats(int idEns, int idMod) {
+	static public int compterEvals() {
+		// Recupere connexion bdd
+        Connection connexion = DbConnect.getConnection();
+        
+        String sql = "SELECT COUNT(*) FROM Evaluation";
+    	
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            ResultSet rs = ps.executeQuery();
+            
+            if (rs.next()) return rs.getInt(1);
+        } catch (SQLException e) { 
+        	e.printStackTrace(); 
+        }
+        return 0;
+    }
+	
+	static public ArrayList<Double> calculerStatsMod(int idMod) {
+        ArrayList<Double> stats = new ArrayList<Double>();
+		// Recupere connexion bdd
+        Connection connexion = DbConnect.getConnection();
+        
+        String sql = "SELECT AVG(qualiteSupport), AVG(qualiteEquipe), AVG(tempsTravail) FROM Evaluation";
+    	
+        if (idMod > 0) {	// un module
+    		sql += " WHERE idMod=?";
+    	}
+    	
+        try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+        	if (idMod > 0) ps.setInt(1, Integer.valueOf(idMod));
+            ResultSet rs = ps.executeQuery();
+            
+            if (rs.next()) {
+                stats.add(rs.getDouble(1));
+                stats.add(rs.getDouble(2));
+                stats.add(rs.getDouble(3));
+            }
+        } catch (SQLException e) { 
+        	e.printStackTrace(); 
+        }
+        return stats;
+    }
+	
+	static public ArrayList<Double> calculerStatsModEns(int idEns, int idMod) {
         ArrayList<Double> stats = new ArrayList<Double>();
 		// Recupere connexion bdd
         Connection connexion = DbConnect.getConnection();
@@ -132,8 +174,35 @@ public class Evaluation {
         }
         return stats;
     }
+	
+	static public ArrayList<String> getCommentairesMod(int idMod) {
+	    ArrayList<String> commentaires = new ArrayList<String>();
+	    
+		// Recupere connexion bdd
+	    Connection connexion = DbConnect.getConnection();
+	    
+	    String sql;
 
-	static public ArrayList<String> getCommentaires(int idUser, int idMod) {
+	    if (idMod == 0) {	//Tous les commentaires des modules
+	        sql = "SELECT commentaire FROM Evaluation WHERE commentaire IS NOT NULL AND commentaire != ''";
+	    } else {	//Tous les commentaires d'un module
+	        sql = "SELECT commentaire FROM Evaluation WHERE idMod = ? " +
+	              "AND commentaire IS NOT NULL AND commentaire != ''";
+	    }
+
+	    try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+	        if (idMod>0) ps.setInt(1, idMod);
+	        ResultSet rs = ps.executeQuery();
+	        while (rs.next()) {
+	            commentaires.add(rs.getString("commentaire"));
+	        }
+	    } catch (SQLException e) { 
+	    	e.printStackTrace(); 
+	    }
+	    return commentaires;
+	}
+
+	static public ArrayList<String> getCommentairesModEns(int idUser, int idMod) {
 	    ArrayList<String> commentaires = new ArrayList<String>();
 	    
 		// Recupere connexion bdd

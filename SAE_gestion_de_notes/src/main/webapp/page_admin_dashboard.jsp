@@ -164,7 +164,7 @@
 	        /* STATS */
 	        .stats-grid {
 	            display: grid;
-	            grid-template-columns: repeat(4, 1fr);
+	            grid-template-columns: repeat(5, 1fr);
 	            gap: 16px;
 	            margin-bottom: 24px;
 	        }
@@ -434,6 +434,13 @@
 		            </div>
 		            <div class="stat-value"><%=request.getAttribute("nbNotes") %></div>
 		        </div>
+		        
+		        <div class="stat-card">
+		            <div class="stat-header">
+		                <span class="stat-label">Evaluations</span>
+		            </div>
+		            <div class="stat-value"><%=request.getAttribute("nbEvals") %></div>
+		        </div>
 		    </div>
 		    
 			<div class="evaluations-section">
@@ -459,26 +466,25 @@
 						</select>
 		            </form>
 		        </div>
-		        
 		        <div class="eval-grid">
 		            <div class="eval-item">
 		                <div class="eval-label">Qualité des supports</div>
 		                <div class="progress-bar">
-		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(0)*20%>%"><%=listeStatsMod.get(0) %>/5</div>
+		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(0)*20%>%"><%=String.format("%.1f", listeStatsMod.get(0)) %>/5</div>
 		                </div>
 		            </div>
 		
 		            <div class="eval-item">
 		                <div class="eval-label">Qualité pédagogique</div>
 		                <div class="progress-bar">
-		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(1)*20%>%"><%=listeStatsMod.get(1) %>/5</div>
+		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(1)*20%>%"><%=String.format("%.1f", listeStatsMod.get(1)) %>/5</div>
 		                </div>
 		            </div>
 		
 		            <div class="eval-item">
 		                <div class="eval-label">Temps de travail requis</div>
 		                <div class="progress-bar">
-		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(2)*20%>%"><%=listeStatsMod.get(2) %>/5</div>
+		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(2)*20%>%"><%=String.format("%.1f", listeStatsMod.get(2)) %>/5</div>
 		                </div>
 		            </div>
 		        </div>

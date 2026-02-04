@@ -370,11 +370,11 @@
 			                    <div class="stat-label">Étudiants</div>
 			                </div>
 			                <div class="stat">
-			                    <div class="stat-value"><%=listeMesMod.get(i).getMoyenne() %></div>
+			                    <div class="stat-value"><%=String.format("%.2f", listeMesMod.get(i).getMoyenne()) %></div>
 			                    <div class="stat-label">Moyenne</div>
 			                </div>
 			                <div class="stat">
-			                    <div class="stat-value"><%=listeMesMod.get(i).getSatisfaction() %>/5</div>
+			                    <div class="stat-value"><%=String.format("%.1f", listeMesMod.get(i).getSatisfaction())%>/5</div>
 			                    <div class="stat-label">Satisfaction</div>
 			                </div>
 			            </div>
@@ -405,21 +405,21 @@
 		            <div class="eval-item">
 		                <div class="eval-label">Qualité des supports</div>
 		                <div class="progress-bar">
-		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(0)*20%>%"><%=listeStatsMod.get(0) %>/5</div>
+		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(0)*20%>%"><%=String.format("%.1f", listeStatsMod.get(0)) %>/5</div>
 		                </div>
 		            </div>
 		
 		            <div class="eval-item">
 		                <div class="eval-label">Qualité pédagogique</div>
 		                <div class="progress-bar">
-		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(1)*20%>%"><%=listeStatsMod.get(1) %>/5</div>
+		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(1)*20%>%"><%=String.format("%.1f", listeStatsMod.get(1)) %>/5</div>
 		                </div>
 		            </div>
 		
 		            <div class="eval-item">
 		                <div class="eval-label">Temps de travail requis</div>
 		                <div class="progress-bar">
-		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(2)*20%>%"><%=listeStatsMod.get(2) %>/5</div>
+		                    <div class="progress-fill" style="width: <%=listeStatsMod.get(2)*20%>%"><%=String.format("%.1f", listeStatsMod.get(2)) %>/5</div>
 		                </div>
 		            </div>
 		        </div>

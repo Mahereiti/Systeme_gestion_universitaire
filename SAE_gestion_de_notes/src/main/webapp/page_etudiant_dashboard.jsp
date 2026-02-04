@@ -352,7 +352,7 @@
 		    <div class="top-grid">
 		        <div class="moyenne-card">
 		            <div class="moyenne-value">
-		            	<%=request.getAttribute("moyenne")%>
+		            	<%=String.format("%.2f", request.getAttribute("moyenne"))%>
 		            </div>
 		            <div class="moyenne-label">Moyenne générale</div>
 		        </div>
