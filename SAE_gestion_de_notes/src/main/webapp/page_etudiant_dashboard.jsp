@@ -287,8 +287,7 @@
 	        }
 	        
 	        /* couleurs de notes */
-	        .note-excellent { background: #dcfce7; color: #16a34a; }
-	        .note-good { background: #dbeafe; color: #0284c7; }
+	        .note-good { background: #dcfce7; color: #16a34a; }
 	        .note-average { background: #fef3c7; color: #ca8a04; }
 	        .note-bad { background: #fee2e2; color: #dc2626; }
 	    </style>
@@ -404,9 +403,7 @@
 								<td><%=note.getMod().getSemestre() %></td>
 								<td><%=note.getMod().getNomMod() %></td>
 								<td>
-									<% if (note.getValeur() >= 16) { %>
-				                        <span class="note-badge note-excellent"><%= note.getValeur() %></span>
-				                    <% } else if (note.getValeur() >= 14) { %>
+									<% if (note.getValeur() >= 15) { %>
 				                        <span class="note-badge note-good"><%= note.getValeur() %></span>
 				                    <% } else if (note.getValeur() >= 10) { %>
 				                        <span class="note-badge note-average"><%= note.getValeur() %></span>

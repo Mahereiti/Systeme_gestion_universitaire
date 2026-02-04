@@ -86,51 +86,57 @@ public class Servlet extends HttpServlet {
 	        String info = request.getPathInfo();
 	        
 	        if (info.equals("/inscrire_etudiant")) {
-	            // Récupération des nouveaux paramètres
-	            String ine = request.getParameter("ine");
+	        	String ine = request.getParameter("ine");
+	        	// verification si l'etudiant n'est pas déjà inscrit (grâce à l'ine)
+	        	if (Etudiant.trouverParIne(ine)!=null) {
+	                request.setAttribute("msgErreur", "Erreur lors de l'inscription : Etudiant déjà inscrit!");
+		        	gestionAdmin(request, response, info);	// reaffiche formulaire avec message
+	                return;		//on n'enregistre pas l'etudiant
+	        	}
+	        	
+	        	// Inscription de l'etudiant dans la bdd
+	        	int idSpe = Integer.parseInt(request.getParameter("idSpe"));
 	            String nom = request.getParameter("nom");
 	            String prenom = request.getParameter("prenom");
 	            String login = prenom.toLowerCase() + "." + nom.toLowerCase();
-	            String pwd = "pass" + ine.substring(0, 3); // Mot de passe par défaut
-	            int idSpe = Integer.parseInt(request.getParameter("idSpe"));
 	            
-	            // Création et sauvegarde de l'étudiant
+	            // creation de mot de passe aléatoire à 12 caracteres
+	            String caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&#()-*$@!";
+	            String pwd = "";
+	            for (int i=0; i<12; i++) {
+	            	pwd += caracteres.charAt((int) (Math.random()*caracteres.length()));
+	            }
+	            
 	            Etudiant newEtu = new Etudiant(nom, prenom, login, pwd, ine, idSpe);
 	            newEtu.insert();
 	            
-	            if (newEtu.getIdUser()>0) {
-	                request.setAttribute("msgSucces", "Étudiant inscrit avec succès !");
-	            } else { 
-	                request.setAttribute("msgErreur", "Erreur lors de l'inscription (INE déjà existant ?)");
-	            }
-	            
-	            response.sendRedirect(request.getContextPath() + "/admin/inscrire_etudiant");
+	            request.setAttribute("msgSucces", "Étudiant inscrit avec succès !");
+	        	gestionAdmin(request, response, info);	// reaffiche formulaire avec message
 	            return;
+	            
 	        } else if (info.equals("/saisir_note")) {
-	        	try {
-                    String selection = request.getParameter("etudiantComplet");
-                    
-                    if (selection != null && selection.contains("INE:")) {
-                        String ine = selection.substring(selection.indexOf("INE:") + 4).trim();
-                        
-                        Etudiant etu = Etudiant.trouverParIne(ine);
-                        int idMod = Integer.parseInt(request.getParameter("idMod"));
-                        double noteVal = Double.parseDouble(request.getParameter("valeur"));
-
-                        if (etu != null) {
-                            Note n = new Note(etu.getIdUser(), idMod, noteVal);
-                            n.insert();
-                            request.setAttribute("msgSucces", "Note enregistrée pour "+etu.getNom()+" "+etu.getPrenom());
-                            
-                            request.setAttribute("idSpe", etu.getIdSpe());
-                        }
-                    }
-                } catch (Exception e) {
-                    request.setAttribute("msgErreur", "Données invalides : " + e.getMessage());
-                }
-	        	// reaffiche formulaire avec message
-	        	gestionAdmin(request, response, info);
-	        
+	        	// si on valide 
+	        	if ("enregistrer".equals(request.getParameter("action"))) {
+	        		String selection = request.getParameter("etudiantComplet");
+	        		if (selection != null && selection.contains("INE:")) {
+	        			String ine = selection.substring(selection.indexOf("INE:") + 4).trim();
+	        			
+	        			Etudiant etu = Etudiant.trouverParIne(ine);
+	        			int idMod = Integer.parseInt(request.getParameter("idMod"));
+	        			double noteVal = Double.parseDouble(request.getParameter("valeur"));
+	        			
+	        			// verification si l'etudiant n'a pas déjà une note pour le module chosi
+	        			if (etu != null && Note.trouver(etu.getIdUser(), idMod) == null) {
+	        				Note n = new Note(etu.getIdUser(), idMod, noteVal);
+	        				n.insert();
+	        				request.setAttribute("msgSucces", "Note enregistrée pour "+etu.getNom()+" "+etu.getPrenom());
+	        				request.setAttribute("idSpe", etu.getIdSpe());
+	        			} else request.setAttribute("msgErreur", "Erreur : Note déjà enregistrée");
+	        		}
+	        		
+	        	}
+	        	gestionAdmin(request, response, info);	// reaffiche formulaire avec message
+	        	
 	        } else if (info.equals("/gestion_evaluation")) {
 	        	
 	        	String action = request.getParameter("action");
@@ -248,16 +254,47 @@ public class Servlet extends HttpServlet {
             	
             	
             	
-            	System.out.println("Vérification : " + Note.compterNotes() + " notes en BDD");
+            	System.out.println("\n\nVérification : users en BDD");
             	try (Connection c = DbConnect.getConnection();
-            		     Statement st = c.createStatement();
-            		     ResultSet rs = st.executeQuery("SELECT * FROM Etudiant")) {
-            		    System.out.println("--- DÉBUT DU DUMP BDD ---");
-            		    while(rs.next()) {
-            		        System.out.println("Note en table : Etu=" + rs.getInt(1) + " | Mod=" + rs.getInt(2) + " | Val=" + rs.getDouble(3));
-            		    }
-            		    System.out.println("--- FIN DU DUMP BDD ---");
-            		} catch(Exception e) { e.printStackTrace(); }
+        		     Statement st = c.createStatement();
+        		     ResultSet rs = st.executeQuery("SELECT * FROM Utilisateur")) {
+        		    while(rs.next()) {
+        		        System.out.println("User en table : id=" + rs.getInt(1) + " | Nom=" + rs.getString(2) + " | Prenom=" + rs.getString(3)+ " | username=" + rs.getString(4)+ " | pwd=" + rs.getString(5) + " | role=" + rs.getString(6));
+        		    }
+        		} catch(Exception e) { e.printStackTrace(); }
+            	
+            	
+            	
+            	System.out.println("\n\nVérification : etudiants en BDD");
+            	try (Connection c = DbConnect.getConnection();
+        		     Statement st = c.createStatement();
+        		     ResultSet rs = st.executeQuery("SELECT * FROM Etudiant")) {
+        		    while(rs.next()) {
+        		        System.out.println("Etu en table : id=" + rs.getInt(1) + " | ine=" + rs.getString(2) + " | idSpe=" + rs.getInt(3));
+        		    }
+        		} catch(Exception e) { e.printStackTrace(); }
+            	
+            	
+            	System.out.println("\n\nVérification : notes en BDD");
+            	try (Connection c = DbConnect.getConnection();
+        		     Statement st = c.createStatement();
+        		     ResultSet rs = st.executeQuery("SELECT * FROM Note")) {
+        		    while(rs.next()) {
+        		        System.out.println("Notes en table : idMod=" + rs.getInt(1) + " | idUser=" + rs.getInt(2) + " | valeur=" + rs.getDouble(3));
+        		    }
+        		} catch(Exception e) { e.printStackTrace(); }
+            	
+            	
+            	
+            	System.out.println("\n\nVérification : Eval en BDD");
+            	try (Connection c = DbConnect.getConnection();
+        		     Statement st = c.createStatement();
+        		     ResultSet rs = st.executeQuery("SELECT * FROM Evaluation")) {
+        		    while(rs.next()) {
+        		        System.out.println("User en table : idMod=" + rs.getInt(1) + "| idUser"+rs.getInt(2)+ "| qualiteSupp=" + rs.getInt(3) + " | qualiteEquipe=" + rs.getInt(4)+ " | tempsTravail=" + rs.getInt(5)+ " | comm=" + rs.getString(6));
+        		    }
+        		} catch(Exception e) { e.printStackTrace(); }
+            	
             	
             	
             	

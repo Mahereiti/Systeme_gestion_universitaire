@@ -144,6 +144,26 @@
             font-size: 12px;
             color: #9ca3af;
         }
+        
+        .alert {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #16a34a;
+            border: 1px solid #86efac;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+        
         .main-content { margin-left: 260px; padding: 24px; flex: 1; }
         .form-card { background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 32px; max-width: 700px; }
         .form-group { margin-bottom: 20px; }
@@ -206,6 +226,14 @@
     <h1>Inscrire un étudiant</h1>
     
     <div class="form-card">
+    	<!-- Affichage succes ou erreur saisie note -->
+		<% if (request.getAttribute("msgSucces") != null) { %>
+		    <div class="alert alert-success"><%= request.getAttribute("msgSucces") %></div>
+		<% } %>
+		<% if (request.getAttribute("msgErreur") != null) { %>
+		    <div class="alert alert-error"><%= request.getAttribute("msgErreur") %></div>
+		<% } %>
+		
         <form action="${pageContext.request.contextPath}/admin/inscrire_etudiant" method="POST">
             
             <div class="form-group">

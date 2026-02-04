@@ -224,8 +224,7 @@
 	            font-size: 13px;
 	        }
 	
-	        .note-excellent { background: #dcfce7; color: #16a34a; }
-	        .note-good { background: #dbeafe; color: #0284c7; }
+	        .note-good { background: #dcfce7; color: #16a34a; }
 	        .note-average { background: #fef3c7; color: #ca8a04; }
 	        .note-bad { background: #fee2e2; color: #dc2626; }
 	    </style>
@@ -311,8 +310,7 @@
 		                for (Note note : listeNotes) {
 		                    double valeur = note.getValeur();
 		                    String classe;
-		                    if (valeur >= 16) classe = "note-excellent";
-		                    else if (valeur >= 14) classe = "note-good";
+		                    if (valeur >= 15) classe = "note-good";
 		                    else if (valeur >= 10) classe = "note-average";
 		                    else classe = "note-bad";
 		            %>

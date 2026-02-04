@@ -22,7 +22,7 @@ public class Etudiant extends Utilisateur {
 	}
 	
 	public Etudiant(String nom, String prenom, String username, String password, String ine, int idSpe) {
-		super(); // Initialise le rôle à "etudiant"
+		this(); // Initialise le rôle à "etudiant"
 	    this.setNom(nom);
 	    this.setPrenom(prenom);
 	    this.setUsername(username);

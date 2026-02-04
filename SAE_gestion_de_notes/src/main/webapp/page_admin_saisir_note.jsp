@@ -314,9 +314,9 @@
 		<% if (request.getAttribute("msgErreur") != null) { %>
 		    <div class="alert alert-error"><%= request.getAttribute("msgErreur") %></div>
 		<% } %>
-		
-		<form method="GET" action="">
-	        <div class="form-group">
+	    
+        <form action="${pageContext.request.contextPath}/admin/saisir_note" method="POST">
+        	<div class="form-group">
 	            <label>Choisir la Spécialité :</label>
 	            <!-- Quand on change la spé, le formulaire s'envoie tout seul -->
 	            <select name="idSpe" onchange="this.form.submit()">
@@ -329,62 +329,57 @@
 	                <% } %>
 	            </select>
 	        </div>
-	    </form>
-	    
-	    <!-- Le reste du formulaire ne s'affiche QUE si une spé est choisie -->
-    	<% if (request.getAttribute("idSpeChoisie") != null) { %>
-	        <form action="${pageContext.request.contextPath}/admin/saisir_note" method="POST">
-	            <div class="form-group">
-	                <label>Module *</label>
-	                <select name="idMod" required>
-	                    <option value="" disabled selected>Sélectionner un module...</option>
-	                    <% 
-			                ArrayList<Module> listeMod = (ArrayList<Module>) request.getAttribute("listeMod");
-			                if (listeMod != null) {
-			                    for (Module mod : listeMod) {
-			            %>
-					                <option value="<%= mod.getIdMod() %>">
-					                    <%= mod.getNomMod() %>
-					                </option>
-			            <% 
-			                    }
-			                } 
-			            %>
-	                </select>
-	            </div>
-	            
-	            <div class="form-group">
-			        <label>Rechercher l'étudiant (Nom/Prénom/INE) *</label>
-			        <!-- L'input où on tape le nom -->
-			        <input list="listeEtu" name="etudiantComplet" id="etudiant_input" 
-			               placeholder="Commencez à taper le nom..." autocomplete="off" required>
-			        
-			        <!-- La liste cachée qui filtre automatiquement -->
-			        <datalist id="listeEtu">
-			            <% 
-			                ArrayList<Etudiant> etus = (ArrayList<Etudiant>) request.getAttribute("listeEtu");
-			                if (etus != null) {
-			                    for (Etudiant e : etus) {
-			            %>
-			                		<option value="<%= e.getNom() %> <%= e.getPrenom() %> - INE: <%= e.getIne() %>">
-			            <% 		}
-			                } 
-			            %>
-			        </datalist>
-			    </div>
-	
-	            <div class="form-group">
-	                <label>Note (sur 20) *</label>
-	                <input type="number" name="valeur" required
-	                       min="0" max="20" step="0.01" placeholder="14.5">
-	            </div>
-	
-	            <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #f3f4f6;">
-	                <button type="submit" class="btn btn-primary">Enregistrer</button>
-	                <a href="${pageContext.request.contextPath}/admin" class="btn btn-secondary">Annuler</a>
-	            </div>
-	        </form>
-	   	<% } %>
+	        
+            <div class="form-group">
+                <label>Module *</label>
+                <select name="idMod" required>
+                    <option value="" disabled selected>Sélectionner un module...</option>
+                    <% 
+		                ArrayList<Module> listeMod = (ArrayList<Module>) request.getAttribute("listeMod");
+		                if (listeMod != null) {
+		                    for (Module mod : listeMod) {
+		            %>
+				                <option value="<%= mod.getIdMod() %>">
+				                    <%= mod.getNomMod() %>
+				                </option>
+		            <% 
+		                    }
+		                } 
+		            %>
+                </select>
+            </div>
+            
+            <div class="form-group">
+		        <label>Rechercher l'étudiant (Nom/Prénom/INE) *</label>
+		        <!-- L'input où on tape le nom -->
+		        <input list="listeEtu" name="etudiantComplet" id="etudiant_input" 
+		               placeholder="Commencez à taper le nom..." autocomplete="off" required>
+		        
+		        <!-- La liste cachée qui filtre automatiquement -->
+		        <datalist id="listeEtu">
+		            <% 
+		                ArrayList<Etudiant> etus = (ArrayList<Etudiant>) request.getAttribute("listeEtu");
+		                if (etus != null) {
+		                    for (Etudiant e : etus) {
+		            %>
+		                		<option value="<%= e.getNom() %> <%= e.getPrenom() %> - INE: <%= e.getIne() %>">
+		            <% 		}
+		                } 
+		            %>
+		        </datalist>
+		    </div>
+
+            <div class="form-group">
+                <label>Note (sur 20) *</label>
+                <input type="number" name="valeur" required
+                       min="0" max="20" step="0.01" placeholder="14.5">
+            </div>
+
+            <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #f3f4f6;">
+                <button type="submit" name="action" value="enregistrer" class="btn btn-primary">Enregistrer</button>
+                <a href="${pageContext.request.contextPath}/admin" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
     </div>
 </div>
 </body>

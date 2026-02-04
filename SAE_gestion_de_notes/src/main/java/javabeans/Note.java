@@ -49,8 +49,8 @@ public class Note {
 		
 		// cree Preparedstatement, modifie les parametres et exécute la requete
         try (PreparedStatement ps = connexion.prepareStatement(sql)) {
-			ps.setInt(1, this.idUser);
-			ps.setInt(2, this.idMod);
+			ps.setInt(1, this.idMod);
+			ps.setInt(2, this.idUser);
 			ps.setDouble(3, this.valeur);
 			ps.executeUpdate();
 		} catch (SQLException e) {
@@ -320,5 +320,25 @@ public class Note {
 	    stats.put("tauxReussite", total > 0 ? (nbValides / total) * 100 : 0.0);
 
 	    return stats;
+	}
+
+	static public Note trouver(int idUser, int idMod) {		
+		// Recupere connexion bdd
+		Connection connexion = DbConnect.getConnection();
+		String sql = "SELECT * FROM Note WHERE idUser=? AND idMod=?";
+		
+		// cree Preparedstatement, modifie les parametres et exécute la requete
+		try (PreparedStatement ps = connexion.prepareStatement(sql)) {
+            ps.setInt(1, idUser);
+            ps.setInt(2, idMod);
+            ResultSet rs = ps.executeQuery();
+			
+			if (rs.next()) {
+				return new Note(rs.getInt("idUser"), rs.getInt("idMod"), rs.getDouble("valeur"));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return null;
 	}
 }
