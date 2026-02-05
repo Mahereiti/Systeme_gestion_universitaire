@@ -5,8 +5,8 @@ Développer une application web de gestion de scolarité. L’objectif était de
 
 ## Documentation
 
-* [Cahier des Charges](./docs/cahier_des_charges.pdf)
-* [Schéma et Requêtes SQL](./sql/init_db.sql)
+* [Cahier des Charges](./Docs/SAE_Cahier_des_charges.pdf)
+* [Schéma et Requêtes SQL](./Docs/requetes_sql)
 
 ## Gestion de projet
-La répartition des tâches est consultable dans la section [Issues](../../issues?scope=all&state=all) de ce dépôt.
+La répartition des tâches est consultable dans la section [Issues](../../issues) de ce dépôt.
