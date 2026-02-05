@@ -227,6 +227,13 @@
 	        .rating input {
 	            display: none;
 	        }
+	        
+	        .rating-legend {
+                font-size: 11px;
+                color: #94a3b8;
+                margin-top: 4px;
+                line-height: 1.4;
+            }
 	
 	        .star {
 	            font-size: 28px;
@@ -368,6 +375,9 @@
 		                    <input type="radio" name="qualiteSupport" value="2" id="s2" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s2" class="star">★</label>
 		                    <input type="radio" name="qualiteSupport" value="1" id="s1" required <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="s1" class="star">★</label>
 		                </div>
+		                <div class="rating-legend">
+						    1: Pas du tout satisfait | 2: Plutôt insatisfait | 3: Moyennement satisfait | 4: Plutôt satisfait | 5: Tout à fait satisfait
+						</div>
 		            </div>
 		
 		            <div class="form-group">
@@ -379,10 +389,13 @@
 		                    <input type="radio" name="qualiteEquipe" value="2" id="e2" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e2" class="star">★</label>
 		                    <input type="radio" name="qualiteEquipe" value="1" id="e1" required <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="e1" class="star">★</label>
 		                </div>
+		                <div class="rating-legend">
+						    1: Pas du tout satisfait | 2: Plutôt insatisfait | 3: Moyennement satisfait | 4: Plutôt satisfait | 5: Tout à fait satisfait
+						</div>
 		            </div>
 		
 		            <div class="form-group">
-		                <label>Temps consacré au module</label>
+		                <label>Temps consacré au module par semaine</label>
 		                <div class="rating">
 		                    <input type="radio" name="tempsTravail" value="5" id="t5" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t5" class="star">★</label>
 		                    <input type="radio" name="tempsTravail" value="4" id="t4" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t4" class="star">★</label>
@@ -390,6 +403,9 @@
 		                    <input type="radio" name="tempsTravail" value="2" id="t2" <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t2" class="star">★</label>
 		                    <input type="radio" name="tempsTravail" value="1" id="t1" required <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t1" class="star">★</label>
 		                </div>
+		                <div class="rating-legend">
+						    1: 0h &emsp;|&emsp; 2: <1h &emsp;|&emsp; 3: 1h à 2h &emsp;|&emsp; 4: 2h à 4h &emsp;|&emsp; 5: >5h
+						</div>
 		            </div>
 		
 		            <div class="form-group">
