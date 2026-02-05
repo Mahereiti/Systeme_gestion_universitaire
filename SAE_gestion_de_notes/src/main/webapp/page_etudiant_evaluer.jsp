@@ -404,7 +404,7 @@
 		                    <input type="radio" name="tempsTravail" value="1" id="t1" required <%= listeMod.size() == 0 ? "disabled" : "" %>><label for="t1" class="star">★</label>
 		                </div>
 		                <div class="rating-legend">
-						    1: 0h &emsp;|&emsp; 2: &lt;1h &emsp;|&emsp; 3: 1h à 2h &emsp;|&emsp; 4: 2h à 4h &emsp;|&emsp; 5: &gt;5h
+						    1: 0h &emsp;|&emsp;2: &lt;1h &emsp;|&emsp; 3: 1h à 2h &emsp;|&emsp; 4: 2h à 4h &emsp;|&emsp; 5: &gt;5h
 						</div>
 		            </div>
 		
