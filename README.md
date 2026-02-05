@@ -9,4 +9,4 @@ Développer une application web de gestion de scolarité. L’objectif était de
 * [Schéma et Requêtes SQL](./Docs/requetes_sql)
 
 ## Gestion de projet
-La répartition des tâches est consultable dans la section [Issues](../../-/issues?sort=due_date&state=all) de ce dépôt.
+La répartition des tâches est consultable dans la section [Issues](../../-/issues) de ce dépôt.
