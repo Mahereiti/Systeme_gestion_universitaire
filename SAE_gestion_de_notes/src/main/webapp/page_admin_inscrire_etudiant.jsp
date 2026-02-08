@@ -205,7 +205,9 @@
 	        <a href="${pageContext.request.contextPath}/admin/gestion_evaluation" class="nav-item">
 	            Gestion des évaluations
 	        </a>
-	
+            <a href="${pageContext.request.contextPath}/admin/aide" class="nav-item">
+                <span style="margin-right: 8px;">❓</span> Aide
+            </a>
 	        <div class="nav-label">Paramètres</div>
 	        <a href="${pageContext.request.contextPath}/admin/logout" class="nav-item">
 	            Déconnexion

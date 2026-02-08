@@ -288,7 +288,9 @@
 		        <a href="${pageContext.request.contextPath}/admin/liste_etudiants" class="nav-item active">Liste étudiants</a>
 		        <a href="${pageContext.request.contextPath}/admin/liste_notes" class="nav-item">Liste des notes</a>
 		        <a href="${pageContext.request.contextPath}/admin/gestion_evaluation" class="nav-item">Gestion des évaluations</a>
-		
+                <a href="${pageContext.request.contextPath}/admin/aide" class="nav-item">
+                    <span style="margin-right: 8px;">❓</span> Aide
+                </a>
 		        <div class="nav-label">Paramètres</div>
 		        <a href="${pageContext.request.contextPath}/admin/logout" class="nav-item">Déconnexion</a>
 		    </div>

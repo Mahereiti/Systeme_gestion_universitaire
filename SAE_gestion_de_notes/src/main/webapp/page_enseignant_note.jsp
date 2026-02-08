@@ -252,6 +252,9 @@
 		    <div class="nav-section">
 		        <a href="${pageContext.request.contextPath}/enseignant" class="nav-item">Dashboard</a>
 		        <a href="${pageContext.request.contextPath}/enseignant/notes_module" class="nav-item active">Notes</a>
+                <a href="${pageContext.request.contextPath}/enseignant/aide" class="nav-item">
+                    <span style="margin-right: 8px;">❓</span> Aide
+                </a>
 		        <a href="${pageContext.request.contextPath}/enseignant/logout" class="nav-item">Déconnexion</a>
 		    </div>
 		    
